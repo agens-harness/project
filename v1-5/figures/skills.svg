@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1110 334" width="1110" height="334" role="img">
 <!-- Organization skills (Agensh 1.5 project page, Figure 4): a vector redrawing of skill.png with the page's fonts.
-     Events on the left trigger a skill function in the middle, which impacts the organization on the right; each arrow
+     Events on the left trigger a skill function in the middle, whose output goes to the organization on the right; each arrow
      is labelled with its verb. The middle block is shifted right by 55 and the right block by 110 to make room. -->
 <defs>
 <style>
@@ -81,9 +81,9 @@ text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ar
 <text class="label" x="426" y="245">custom agent</text>
 </g>
 
-<!-- The skill function impacts the organization -->
+<!-- The skill function outputs to the organization -->
 <path class="wire" d="M623 171H699" marker-end="url(#head)"/>
-<text class="edge" x="661" y="162" text-anchor="middle">impact</text>
+<text class="edge" x="661" y="162" text-anchor="middle">output</text>
 
 <g transform="translate(110 0)">
 

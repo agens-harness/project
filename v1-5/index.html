@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier through Multi-Agent Intelligence</title>
-<meta name="description" content="Agensh 1.5 is our latest scalable, self-organized multi-agent harness. It pushes the cost-performance Pareto frontier at scale with a self-organized agent lifecycle and a revised rationale for agent coordination.">
+<meta name="description" content="Agensh 1.5 is our latest scalable, self-organized multi-agent harness. It pushes the cost-performance Pareto frontier at scale, supports customized Agensh skills, and makes two major updates to Agensh 1.0: a self-organized agent lifecycle and a revised rationale for agent coordination.">
 <meta property="og:title" content="Agensh 1.5: Advancing the Cost-Performance Pareto Frontier through Multi-Agent Intelligence">
 <meta property="og:description" content="Our latest scalable, self-organized multi-agent harness, pushing the cost-performance Pareto frontier at scale.">
 <meta property="og:image" content="figures/infrastructure.svg">
@@ -81,7 +81,6 @@ h2 { font-size:26px; letter-spacing:-.02em; margin:0 0 14px; text-align:center; 
 figure { margin:0 auto 34px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:clamp(12px,2.4vw,26px); }
 figure img { display:block; width:100%; height:auto; margin:auto; }
 figure img[hidden] { display:none; }
-figure.narrow img,figure.narrow svg.agf { max-width:620px; }
 /* An animated figure's header: tabs choose the panel shown (one per model and effort); Replay replays it. */
 .fig-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px; }
 .tabs { display:flex; flex-wrap:wrap; gap:8px; }
@@ -172,14 +171,14 @@ footer p { margin:18px 0 0; }
         <button class="replay-btn" type="button" aria-label="Replay Figure 1 animation">↻ Replay</button>
       </div>
       <div class="panel" role="tabpanel" id="panel-opus" aria-labelledby="tab-opus">
-        <img src="figures/pareto-opus.svg?v=4830b36ff483" data-src="figures/pareto-opus-animated.svg?v=8de244a44951" data-js="figures/pareto-opus-animated.js?v=fe0f616c010a" data-figure="pareto-opus" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags." width="900" height="533">
+        <img src="figures/pareto-opus.svg?v=ce4f72929733" data-src="figures/pareto-opus-animated.svg?v=436c66d8f46d" data-js="figures/pareto-opus-animated.js?v=be839c0f27cf" data-figure="pareto-opus" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags." width="900" height="533">
       </div>
       <div class="panel" role="tabpanel" id="panel-gpt" aria-labelledby="tab-gpt" hidden>
-        <img src="figures/pareto-gpt.svg?v=b2ed92fc7213" data-src="figures/pareto-gpt-animated.svg?v=2f3a07578f89" data-js="figures/pareto-gpt-animated.js?v=8d59a838f9c3" data-figure="pareto-gpt" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with GPT 6.1 Sol and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags." width="900" height="533" loading="lazy">
+        <img src="figures/pareto-gpt.svg?v=c411e5bf2bca" data-src="figures/pareto-gpt-animated.svg?v=9ebaf3c8a0c8" data-js="figures/pareto-gpt-animated.js?v=9bc9a8ad7531" data-figure="pareto-gpt" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with GPT 6.1 Sol and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags." width="900" height="533" loading="lazy">
       </div>
-      <figcaption><b>Figure 1.</b> Test-pass rate against model cost on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a> tasks (<code>FFmpeg</code>,
+      <figcaption><b>Figure 1.</b> Test-pass rate against token budget on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a> tasks (<code>FFmpeg</code>,
         <code>gromacs</code>, <code>pandoc</code>, <code>PHP-src</code>, <code>ctags</code>), for teams of 1 to 16 agents. Every team
-        gets the same 96 agent-hours (1 agent for 96h, 2 for 48h, 4 for 24h, 8 for 12h, 16 for 6h); each dot marks the model spent cost
+        gets the same 96 agent-hours (1 agent for 96h, 2 for 48h, 4 for 24h, 8 for 12h, 16 for 6h); each dot marks the token budget spent
         at each one-sixth agent-hour checkpoint. Multi-agent teams generally improve the cost-performance
         Pareto frontier compared to a single agent.</figcaption>
     </figure>
@@ -204,13 +203,13 @@ footer p { margin:18px 0 0; }
       </div>
       <figcaption><b>Figure 2.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a>
         tasks under a token budget that grows with team size (Claude Opus 5.5: $150, $300, $600, and $1,000; GPT 6.1 Sol: $20,
-        $50, $100, and $200 for 1, 2, 4, and 8 agents). Each run is scored when its model cost reaches its budget; a run that ended
+        $50, $100, and $200 for 1, 2, 4, and 8 agents). Each run is scored when its spending reaches its token budget; a run that ended
         before reaching its budget is scored at its end (hollow dots). With Claude Opus 5.5, Agensh 1.5 underperforms Agensh 1.0 with 4 and 8
         agents because two of its runs had gone wrong partway when they reached their budgets: <code>ctags</code> with 4 agents
         (16.3%) and <code>PHP-src</code> with 8 agents (12.4%). Both recover on their own later in the run, as Figure 1 shows:
         <code>ctags</code> finishes at 83.6% and <code>PHP-src</code> at 90.3%.</figcaption>
     </figure>
-    <figure class="anim-figure narrow">
+    <figure class="anim-figure">
       <div class="fig-head">
         <div class="tabs" role="tablist" aria-label="Model and reasoning effort">
           <button class="tab" type="button" role="tab" id="tab-deepswe-opus" aria-controls="panel-deepswe-opus" aria-selected="true">Claude Opus 5.5 (xhigh)</button>
@@ -218,12 +217,12 @@ footer p { margin:18px 0 0; }
         <button class="replay-btn" type="button" aria-label="Replay Figure 3 animation">↻ Replay</button>
       </div>
       <div class="panel" role="tabpanel" id="panel-deepswe-opus" aria-labelledby="tab-deepswe-opus">
-        <img src="figures/deepswe.svg?v=12fda27e7d72" data-src="figures/deepswe-animated.svg?v=7f9ef5555be5" data-js="figures/deepswe-animated.js?v=01261b915c6c" data-figure="deepswe" alt="Pass rate over the 20 hardest DeepSWE tasks against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5 and 1, 2, 4, and 8 agents. Agensh 1.5 reaches 30.0%, 35.0%, 45.0%, and 46.7% at $10.74, $22.23, $43.26, and $76.35 per task; Agensh 1.0 reaches 26.7%, 35.0%, 28.3%, and 33.3% at $7.86, $14.94, $30.37, and $62.99 per task." width="461" height="353" loading="lazy">
+        <img src="figures/deepswe.svg?v=4d4d0aef46f3" data-src="figures/deepswe-animated.svg?v=09a490234e1b" data-js="figures/deepswe-animated.js?v=27684da51ab8" data-figure="deepswe" alt="Pass rate over the 20 hardest DeepSWE tasks against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5 and 1, 2, 4, and 8 agents. Agensh 1.5 reaches 30.0%, 35.0%, 45.0%, and 46.7% at $10.74, $22.23, $43.26, and $76.35 per task; Agensh 1.0 reaches 26.7%, 35.0%, 28.3%, and 33.3% at $7.86, $14.94, $30.37, and $62.99 per task." width="900" height="389" loading="lazy">
       </div>
       <figcaption><b>Figure 3.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the 20 hardest DeepSWE <a class="cite" href="#ref-deepswe">[3]</a>
-        tasks with a fixed 1.5h budget. We run 3 seeds for each model on each task.</figcaption>
+        tasks with a fixed 1.5h time. We report performance and token budget averaged over 3 seeds for each version on each task.</figcaption>
       <details class="tasks">
-        <summary>The 20 DeepSWE tasks</summary>
+        <summary>The 20 hardest DeepSWE tasks</summary>
         <ul>
           <li><code>vulture-persistent-analysis-cache</code></li>
           <li><code>koota-query-predicates</code></li>
@@ -253,9 +252,9 @@ footer p { margin:18px 0 0; }
   <section class="wrap" id="skills">
     <h2>Skills: Customizing Your Own Agensh</h2>
     <figure>
-      <img src="figures/skills.svg?v=16d05d1c513b" alt="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger a skill function, which is either a deterministic function or the execution of a custom agent. The skill function impacts the agents, connected to one another, and their infrastructure, the multi-agent harness core infrastructure: the shared workspace, message interface, and shared context." width="1110" height="334" loading="lazy">
+      <img src="figures/skills.svg?v=b3a8d500afa6" alt="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger a skill function, which is either a deterministic function or the execution of a custom agent. The skill function outputs to the agents, connected to one another, and their infrastructure, the multi-agent harness core infrastructure: the shared workspace, message interface, and shared context." width="1110" height="334" loading="lazy">
       <figcaption><b>Figure 4.</b> Organization skills. Agent-side events and server-side events trigger a skill function, either
-        a deterministic function or the execution of a custom agent, which impacts the agents and their infrastructure: the shared workspace,
+        a deterministic function or the execution of a custom agent, which outputs to the agents and their infrastructure: the shared workspace,
         message interface, and shared context.</figcaption>
     </figure>
     <div class="prose">
@@ -275,7 +274,7 @@ footer p { margin:18px 0 0; }
   <section class="wrap" id="method">
     <h2>Method Update</h2>
     <figure>
-      <img src="figures/infrastructure.svg" alt="Left, self-organized lifecycle: in Agensh 1.0, Agent 1 and Agent 2 persist from task start for the whole task; in Agensh 1.5, old agents finish and the harness launches new agents (Agent 3 and Agent 4) with the same prompt. Right, coordination rationale: in 1.0, agents ask how others can avoid duplicating their work; in 1.5, agents ask how others can better collaborate with their work." width="504" height="166">
+      <img src="figures/infrastructure.svg?v=6fe8219e9266" alt="Left, self-organized lifecycle: in Agensh 1.0, Agent 1 and Agent 2 persist from task start for the whole task; in Agensh 1.5, old agents finish and the harness launches new agents (Agent 3 and Agent 4) with the same prompt. Right, coordination rationale: in 1.0, agents ask how others can avoid duplicating their work; in 1.5, agents ask how others can better collaborate with their work." width="1000" height="332" loading="lazy">
       <figcaption><b>Figure 5.</b> Agensh 1.5 method updates compared to 1.0. Left: lifecycle update. In 1.0, every agent persists for
         the whole task; in 1.5, each agent organizes its own lifecycle by deciding when to finish, and the harness then
         launches a new agent in its place. Right: coordination update. In 1.0, agents coordinate so that others avoid
