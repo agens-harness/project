@@ -365,9 +365,7 @@ footer p { margin:18px 0 0; }
         message interface, and shared context.</figcaption>
     </figure>
     <div class="prose">
-      <p>We extend the classic definition of a
-        <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">skill</a>
-        to multi-agent organizations: an organization skill is a reusable specification of how to perform a class of
+      <p>We extend the classic definition of a skill <a class="cite" href="#ref-skills">[4]</a> to multi-agent organizations: an organization skill is a reusable specification of how to perform a class of
         tasks with multiple agents. It consists of multi-agent instructions, scripts, and protocols, together with shared
         and private resources.</p>
       <p>Users can steer the Agensh 1.5 organization through a trigger-based skill interface. Agent-side event triggers
@@ -511,6 +509,18 @@ footer p { margin:18px 0 0; }
         “how can others better collaborate with my work?”.</p>
     </div>
   </section>
+
+  <section class="wrap" id="discussion">
+    <h2>Discussion</h2>
+    <div class="prose">
+      <p>We expect multi-agent systems to become the prevailing workhorse of the post-agentic era. The Agensh project aims to
+        uncover the fundamental design principles of these systems and to bring them into practice. In our view,
+        self-organization is one of the key principles: every agent asynchronously discovers and claims its work, works on
+        it, and merges its progress into the team's work, without a central organizer. Agensh 1.5 extends self-organization
+        to each agent's lifecycle and to how agents collaborate. Agensh 1.5 is a step toward multi-agent organizations for huge
+        long-horizon projects while remaining efficient at scale.</p>
+    </div>
+  </section>
 </main>
 
 
@@ -527,6 +537,9 @@ footer p { margin:18px 0 0; }
     <li id="ref-deepswe">Wenqi Huang, Charley Lee, Leonard Tng, and Serena Ge.
       <a href="https://arxiv.org/abs/2607.07946" target="_blank" rel="noopener">DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</a>.
       arXiv preprint arXiv:2607.07946, 2026.</li>
+    <li id="ref-skills">Anthropic.
+      <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Equipping agents for the real world with Agent Skills</a>.
+      Anthropic Engineering Blog, 2025.</li>
   </ol>
 </section>
 
