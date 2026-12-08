@@ -202,11 +202,10 @@ footer p { margin:18px 0 0; }
       <div class="panel" role="tabpanel" id="panel-budget-gpt" aria-labelledby="tab-budget-gpt">
         <img src="figures/budget-gpt.svg?v=204739dbeb8a" data-src="figures/budget-gpt-animated.svg?v=43305a955463" data-js="figures/budget-gpt-animated.js?v=eb348371fd07" data-figure="budget-gpt" alt="Six panels of ProgramBench test-pass rate against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with GPT 6.1 Sol and 1, 2, 4, and 8 agents: the mean over the five hardest tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. In the mean, Agensh 1.5 reaches 26.28%, 31.63%, 37.61%, and 51.15%, and Agensh 1.0 reaches 25.51%, 31.10%, 37.54%, and 40.70%." width="900" height="518" loading="lazy">
       </div>
-      <figcaption><b>Figure 2.</b> Agensh 1.5 compared with Agensh 1.0 on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a>
+      <figcaption><b>Figure 2.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a>
         tasks under a token budget that grows with team size (Claude Opus 5.5: $150, $300, $600, and $1,000; GPT 6.1 Sol: $20,
         $50, $100, and $200 for 1, 2, 4, and 8 agents). Each run is scored when its model cost reaches its budget; a run that ended
-        before reaching its budget is scored at its end (hollow dots). Dot size gives the number of agents; dashed lines are
-        least-squares fits of pass rate on log cost. With Claude Opus 5.5, Agensh 1.5 underperforms Agensh 1.0 with 4 and 8
+        before reaching its budget is scored at its end (hollow dots). With Claude Opus 5.5, Agensh 1.5 underperforms Agensh 1.0 with 4 and 8
         agents because two of its runs had gone wrong partway when they reached their budgets: <code>ctags</code> with 4 agents
         (16.3%) and <code>PHP-src</code> with 8 agents (12.4%). Both recover on their own later in the run, as Figure 1 shows:
         <code>ctags</code> finishes at 83.6% and <code>PHP-src</code> at 90.3%.</figcaption>
@@ -221,9 +220,8 @@ footer p { margin:18px 0 0; }
       <div class="panel" role="tabpanel" id="panel-deepswe-opus" aria-labelledby="tab-deepswe-opus">
         <img src="figures/deepswe.svg?v=12fda27e7d72" data-src="figures/deepswe-animated.svg?v=7f9ef5555be5" data-js="figures/deepswe-animated.js?v=01261b915c6c" data-figure="deepswe" alt="Pass rate over the 20 hardest DeepSWE tasks against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5 and 1, 2, 4, and 8 agents. Agensh 1.5 reaches 30.0%, 35.0%, 45.0%, and 46.7% at $10.74, $22.23, $43.26, and $76.35 per task; Agensh 1.0 reaches 26.7%, 35.0%, 28.3%, and 33.3% at $7.86, $14.94, $30.37, and $62.99 per task." width="461" height="353" loading="lazy">
       </div>
-      <figcaption><b>Figure 3.</b> Agensh 1.5 compared with Agensh 1.0 on the 20 hardest DeepSWE <a class="cite" href="#ref-deepswe">[3]</a>
-        tasks with a fixed 1.5h budget. We run 3 seeds for each model on each task. Dot size gives the number of agents; dashed lines are least-squares fits of pass rate on log cost.
-        Agensh 1.5 matches Agensh 1.0 with 2 agents and outperforms it with 1, 4, and 8 agents.</figcaption>
+      <figcaption><b>Figure 3.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the 20 hardest DeepSWE <a class="cite" href="#ref-deepswe">[3]</a>
+        tasks with a fixed 1.5h budget. We run 3 seeds for each model on each task.</figcaption>
       <details class="tasks">
         <summary>The 20 DeepSWE tasks</summary>
         <ul>
@@ -255,7 +253,7 @@ footer p { margin:18px 0 0; }
   <section class="wrap" id="skills">
     <h2>Skills: Customizing Your Own Agensh</h2>
     <figure>
-      <img src="figures/skills.svg?v=8109876c0d4d" alt="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger a skill function, which is either a deterministic function or the execution of a custom agent. The skill function impacts the agents, connected to one another, and their infrastructure: the shared workspace, message interface, and shared context." width="1110" height="322" loading="lazy">
+      <img src="figures/skills.svg?v=16d05d1c513b" alt="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger a skill function, which is either a deterministic function or the execution of a custom agent. The skill function impacts the agents, connected to one another, and their infrastructure, the multi-agent harness core infrastructure: the shared workspace, message interface, and shared context." width="1110" height="334" loading="lazy">
       <figcaption><b>Figure 4.</b> Organization skills. Agent-side events and server-side events trigger a skill function, either
         a deterministic function or the execution of a custom agent, which impacts the agents and their infrastructure: the shared workspace,
         message interface, and shared context.</figcaption>
