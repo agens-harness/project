@@ -213,10 +213,13 @@ footer p { margin:18px 0 0; }
     </figure>
     <figure class="anim-figure narrow">
       <div class="fig-head">
+        <div class="tabs" role="tablist" aria-label="Model and reasoning effort">
+          <button class="tab" type="button" role="tab" id="tab-deepswe-opus" aria-controls="panel-deepswe-opus" aria-selected="true">Claude Opus 5.5 (xhigh)</button>
+        </div>
         <button class="replay-btn" type="button" aria-label="Replay Figure 3 animation">↻ Replay</button>
       </div>
-      <div class="panel">
-        <img src="figures/deepswe.svg?v=12fda27e7d72" data-src="figures/deepswe-animated.svg?v=7f9ef5555be5" data-js="figures/deepswe-animated.js?v=01261b915c6c" data-figure="deepswe" alt="Pass rate over the 20 hardest DeepSWE tasks against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with 1, 2, 4, and 8 agents. Agensh 1.5 reaches 30.0%, 35.0%, 45.0%, and 46.7% at $10.74, $22.23, $43.26, and $76.35 per task; Agensh 1.0 reaches 26.7%, 35.0%, 28.3%, and 33.3% at $7.86, $14.94, $30.37, and $62.99 per task." width="461" height="353" loading="lazy">
+      <div class="panel" role="tabpanel" id="panel-deepswe-opus" aria-labelledby="tab-deepswe-opus">
+        <img src="figures/deepswe.svg?v=12fda27e7d72" data-src="figures/deepswe-animated.svg?v=7f9ef5555be5" data-js="figures/deepswe-animated.js?v=01261b915c6c" data-figure="deepswe" alt="Pass rate over the 20 hardest DeepSWE tasks against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5 and 1, 2, 4, and 8 agents. Agensh 1.5 reaches 30.0%, 35.0%, 45.0%, and 46.7% at $10.74, $22.23, $43.26, and $76.35 per task; Agensh 1.0 reaches 26.7%, 35.0%, 28.3%, and 33.3% at $7.86, $14.94, $30.37, and $62.99 per task." width="461" height="353" loading="lazy">
       </div>
       <figcaption><b>Figure 3.</b> Agensh 1.5 compared with Agensh 1.0 on the 20 hardest DeepSWE <a class="cite" href="#ref-deepswe">[3]</a>
         tasks with a fixed 1.5h budget. We run 3 seeds for each model on each task. Dot size gives the number of agents; dashed lines are least-squares fits of pass rate on log cost.
