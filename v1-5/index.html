@@ -265,10 +265,10 @@ footer p { margin:18px 0 0; }
     <h2>Skills: Customizing Your Own Agensh</h2>
     <figure>
       <!-- inline:skills (from figures/skills.svg by ~/inline_svg_figures.py; edit the SVG, then re-run) -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1316 334" class="figsvg fig-skills" role="img" aria-label="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger an organization skill, which can combine organization-wide instructions, a programmatic function, and an additional custom agent. The organization skill&#x27;s output goes to the agents&#x27; context and to their infrastructure, the multi-agent harness core infrastructure: the shared workspace, message interface, and shared context. The agents are connected to one another and to that infrastructure.">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1316 334" class="figsvg fig-skills" role="img" aria-label="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger an organization skill, which can combine organization-wide instructions, a programmatic function, and an additional custom agent. The organization skill&#x27;s output goes to the agents&#x27; context and to their infrastructure, the Agensh core infrastructure: the shared workspace, message interface, and shared context. The agents, each with its own agent skills, are connected to one another and to that infrastructure.">
 <!-- Organization skills (Agensh 1.5 project page, Figure 4), written by ~/skills_figure_web.py. -->
 <defs>
-<style>.fig-skills text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; fill:#0f172a; }.fig-skills .title { font-size:20px; font-weight:700; }.fig-skills .item { font-size:15px; }.fig-skills .label { font-size:15px; font-weight:600; }.fig-skills .wire { fill:none; stroke:#1f2a44; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }.fig-skills .edge { font-size:15px; font-style:italic; fill:#334155; }.fig-skills .dash { fill:none; stroke:#1f2a44; stroke-width:1.6; stroke-dasharray:4 3.5; }
+<style>.fig-skills text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; fill:#0f172a; }.fig-skills .title { font-size:20px; font-weight:700; }.fig-skills .item { font-size:15px; }.fig-skills .label { font-size:15px; font-weight:600; }.fig-skills .skill { font-size:13.5px; font-weight:600; }.fig-skills .wire { fill:none; stroke:#1f2a44; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }.fig-skills .edge { font-size:15px; font-style:italic; fill:#334155; }.fig-skills .dash { fill:none; stroke:#1f2a44; stroke-width:1.6; stroke-dasharray:4 3.5; }
 </style>
 <marker id="skills-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
   <path d="M0 1L9 5L0 9z" fill="#1f2a44"/>
@@ -336,29 +336,41 @@ footer p { margin:18px 0 0; }
 <!-- The output splits: to the agents' context (up, into the first agent) and to their infrastructure (down) -->
 <path class="wire" d="M790 171H852"/>
 <text class="edge" x="821" y="162" text-anchor="middle">output</text>
-<path class="wire" d="M852 171V101a8 8 0 0 1 8-8H948" marker-end="url(#skills-head)"/>
-<text class="edge" x="900" y="85" text-anchor="middle">to context</text>
+<path class="wire" d="M852 171V139a8 8 0 0 1 8-8H948" marker-end="url(#skills-head)"/>
+<text class="edge" x="900" y="123" text-anchor="middle">to context</text>
 <path class="wire" d="M852 171V226a8 8 0 0 0 8 8H934" marker-end="url(#skills-head)"/>
 <text class="edge" x="900" y="226" text-anchor="middle">to infra</text>
 
 <!-- Agents, connected to one another and to the infrastructure -->
-<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="973" y="30" width="42" height="42"/>
-<rect x="954" y="79" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="994" y="97.5" text-anchor="middle">Agent</text>
-<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="1091" y="30" width="42" height="42"/>
-<rect x="1072" y="79" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="1112" y="97.5" text-anchor="middle">Agent</text>
-<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="1209" y="30" width="42" height="42"/>
-<rect x="1190" y="79" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="1230" y="97.5" text-anchor="middle">Agent</text>
-<text x="1288" y="96" text-anchor="middle" style="font-size:20px; font-weight:700">…</text>
-<path class="dash" d="M1022 52H1084" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M1140 52H1202" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M994 114V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M1112 114V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M1230 114V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
+<rect x="964" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
+<text class="skill" x="994" y="23" text-anchor="middle">Agent</text>
+<text class="skill" x="994" y="39" text-anchor="middle">skill</text>
+<path class="dash" d="M994 48V70.5"/>
+<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="973" y="68" width="42" height="42"/>
+<rect x="954" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
+<text class="label" x="994" y="135.5" text-anchor="middle">Agent</text>
+<rect x="1082" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
+<text class="skill" x="1112" y="23" text-anchor="middle">Agent</text>
+<text class="skill" x="1112" y="39" text-anchor="middle">skill</text>
+<path class="dash" d="M1112 48V70.5"/>
+<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="1091" y="68" width="42" height="42"/>
+<rect x="1072" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
+<text class="label" x="1112" y="135.5" text-anchor="middle">Agent</text>
+<rect x="1200" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
+<text class="skill" x="1230" y="23" text-anchor="middle">Agent</text>
+<text class="skill" x="1230" y="39" text-anchor="middle">skill</text>
+<path class="dash" d="M1230 48V70.5"/>
+<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="1209" y="68" width="42" height="42"/>
+<rect x="1190" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
+<text class="label" x="1230" y="135.5" text-anchor="middle">Agent</text>
+<text x="1288" y="134" text-anchor="middle" style="font-size:20px; font-weight:700">…</text>
+<path class="dash" d="M1022 90H1084" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
+<path class="dash" d="M1140 90H1202" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
+<path class="dash" d="M994 152V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
+<path class="dash" d="M1112 152V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
+<path class="dash" d="M1230 152V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
 
-<!-- Multi-agent harness core infrastructure -->
+<!-- Agensh core infrastructure -->
 <rect x="940" y="191" width="108" height="86" rx="11" fill="#e4f4e9" stroke="#2f7a4f" stroke-width="1.8"/>
 <use href="#skills-i-folder" xlink:href="#skills-i-folder" x="978" y="198" width="32" height="32"/>
 <text class="label" x="994" y="248" text-anchor="middle">Shared</text>
@@ -372,7 +384,7 @@ footer p { margin:18px 0 0; }
 <text class="label" x="1230" y="248" text-anchor="middle">Shared</text>
 <text class="label" x="1230" y="267" text-anchor="middle">context</text>
 <path class="wire" d="M994 277V302H1230V277M1112 277V302"/>
-<text class="label" x="1112" y="324" text-anchor="middle">Multi-agent harness core infrastructure</text>
+<text class="label" x="1112" y="324" text-anchor="middle">Agensh core infrastructure</text>
 </svg>
 <!-- /inline:skills -->
       <figcaption><b>Figure 4.</b> Organization skills. Agent-side events and server-side events trigger an organization skill,

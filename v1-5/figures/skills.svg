@@ -6,6 +6,7 @@ text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ar
 .title { font-size:20px; font-weight:700; }
 .item { font-size:15px; }
 .label { font-size:15px; font-weight:600; }
+.skill { font-size:13.5px; font-weight:600; }
 .wire { fill:none; stroke:#1f2a44; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .edge { font-size:15px; font-style:italic; fill:#334155; }
 .dash { fill:none; stroke:#1f2a44; stroke-width:1.6; stroke-dasharray:4 3.5; }
@@ -76,29 +77,41 @@ text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ar
 <!-- The output splits: to the agents' context (up, into the first agent) and to their infrastructure (down) -->
 <path class="wire" d="M790 171H852"/>
 <text class="edge" x="821" y="162" text-anchor="middle">output</text>
-<path class="wire" d="M852 171V101a8 8 0 0 1 8-8H948" marker-end="url(#head)"/>
-<text class="edge" x="900" y="85" text-anchor="middle">to context</text>
+<path class="wire" d="M852 171V139a8 8 0 0 1 8-8H948" marker-end="url(#head)"/>
+<text class="edge" x="900" y="123" text-anchor="middle">to context</text>
 <path class="wire" d="M852 171V226a8 8 0 0 0 8 8H934" marker-end="url(#head)"/>
 <text class="edge" x="900" y="226" text-anchor="middle">to infra</text>
 
 <!-- Agents, connected to one another and to the infrastructure -->
-<use href="#i-robot" xlink:href="#i-robot" x="973" y="30" width="42" height="42"/>
-<rect x="954" y="79" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="994" y="97.5" text-anchor="middle">Agent</text>
-<use href="#i-robot" xlink:href="#i-robot" x="1091" y="30" width="42" height="42"/>
-<rect x="1072" y="79" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="1112" y="97.5" text-anchor="middle">Agent</text>
-<use href="#i-robot" xlink:href="#i-robot" x="1209" y="30" width="42" height="42"/>
-<rect x="1190" y="79" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="1230" y="97.5" text-anchor="middle">Agent</text>
-<text x="1288" y="96" text-anchor="middle" style="font-size:20px; font-weight:700">…</text>
-<path class="dash" d="M1022 52H1084" marker-start="url(#head)" marker-end="url(#head)"/>
-<path class="dash" d="M1140 52H1202" marker-start="url(#head)" marker-end="url(#head)"/>
-<path class="dash" d="M994 114V184" marker-start="url(#head)" marker-end="url(#head)"/>
-<path class="dash" d="M1112 114V184" marker-start="url(#head)" marker-end="url(#head)"/>
-<path class="dash" d="M1230 114V184" marker-start="url(#head)" marker-end="url(#head)"/>
+<rect x="964" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
+<text class="skill" x="994" y="23" text-anchor="middle">Agent</text>
+<text class="skill" x="994" y="39" text-anchor="middle">skill</text>
+<path class="dash" d="M994 48V70.5"/>
+<use href="#i-robot" xlink:href="#i-robot" x="973" y="68" width="42" height="42"/>
+<rect x="954" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
+<text class="label" x="994" y="135.5" text-anchor="middle">Agent</text>
+<rect x="1082" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
+<text class="skill" x="1112" y="23" text-anchor="middle">Agent</text>
+<text class="skill" x="1112" y="39" text-anchor="middle">skill</text>
+<path class="dash" d="M1112 48V70.5"/>
+<use href="#i-robot" xlink:href="#i-robot" x="1091" y="68" width="42" height="42"/>
+<rect x="1072" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
+<text class="label" x="1112" y="135.5" text-anchor="middle">Agent</text>
+<rect x="1200" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
+<text class="skill" x="1230" y="23" text-anchor="middle">Agent</text>
+<text class="skill" x="1230" y="39" text-anchor="middle">skill</text>
+<path class="dash" d="M1230 48V70.5"/>
+<use href="#i-robot" xlink:href="#i-robot" x="1209" y="68" width="42" height="42"/>
+<rect x="1190" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
+<text class="label" x="1230" y="135.5" text-anchor="middle">Agent</text>
+<text x="1288" y="134" text-anchor="middle" style="font-size:20px; font-weight:700">…</text>
+<path class="dash" d="M1022 90H1084" marker-start="url(#head)" marker-end="url(#head)"/>
+<path class="dash" d="M1140 90H1202" marker-start="url(#head)" marker-end="url(#head)"/>
+<path class="dash" d="M994 152V184" marker-start="url(#head)" marker-end="url(#head)"/>
+<path class="dash" d="M1112 152V184" marker-start="url(#head)" marker-end="url(#head)"/>
+<path class="dash" d="M1230 152V184" marker-start="url(#head)" marker-end="url(#head)"/>
 
-<!-- Multi-agent harness core infrastructure -->
+<!-- Agensh core infrastructure -->
 <rect x="940" y="191" width="108" height="86" rx="11" fill="#e4f4e9" stroke="#2f7a4f" stroke-width="1.8"/>
 <use href="#i-folder" xlink:href="#i-folder" x="978" y="198" width="32" height="32"/>
 <text class="label" x="994" y="248" text-anchor="middle">Shared</text>
@@ -112,5 +125,5 @@ text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Ar
 <text class="label" x="1230" y="248" text-anchor="middle">Shared</text>
 <text class="label" x="1230" y="267" text-anchor="middle">context</text>
 <path class="wire" d="M994 277V302H1230V277M1112 277V302"/>
-<text class="label" x="1112" y="324" text-anchor="middle">Multi-agent harness core infrastructure</text>
+<text class="label" x="1112" y="324" text-anchor="middle">Agensh core infrastructure</text>
 </svg>
