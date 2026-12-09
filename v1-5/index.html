@@ -119,7 +119,8 @@ figcaption b { color:var(--ink); }
 .compare th,.compare td { text-align:left; vertical-align:top; padding:9px 12px; }
 .compare thead th { color:var(--ink); font-weight:650; border-top:1.5px solid rgba(17,17,17,.55); border-bottom:1px solid rgba(17,17,17,.55); }
 .compare tbody th { color:var(--ink); font-weight:600; white-space:nowrap; }
-@media (min-width:1040px) { .compare td { white-space:nowrap; } }   /* one line per cell where the card is wide enough */
+@media (min-width:1040px) { .compare td { white-space:nowrap; } }
+.compare + figcaption { text-align:center; }   /* one line per cell where the card is wide enough */
 .compare tbody tr + tr > * { border-top:1px solid var(--border); }
 .compare tbody tr:last-child > * { border-bottom:1.5px solid rgba(17,17,17,.55); }
 @media (max-width:640px) { .compare { font-size:13px; } .compare th,.compare td { padding:7px 5px; } .compare tbody th { white-space:normal; } }
@@ -379,16 +380,6 @@ footer p { margin:18px 0 0; }
         to the agents' context and to their infrastructure: the shared workspace,
         message interface, and shared context.</figcaption>
     </figure>
-    <div class="prose">
-      <p>We extend the classic definition of a skill <a class="cite" href="#ref-skills">[4]</a> to multi-agent organizations: an organization skill is a reusable specification of how to perform a class of
-        tasks with multiple agents. It consists of organization-wide agent instructions, scripts, and protocols, together with shared
-        and private resources.</p>
-      <p>Users can steer the Agensh 1.5 organization through a trigger-based skill interface. Agent-side event triggers
-        fire on agent activity, including the start or end of an agent session, turn, or tool call. Server-side event
-        triggers fire on infrastructure events, such as a merge into the Git main branch, a message delivered on the
-        message interface, or a new entry in the shared context. Currently, Agensh 1.5's reusable instructions, hooks, and
-        helper functions are expressed as skill functions.</p>
-    </div>
     <figure>
       <table class="compare">
         <thead>
@@ -404,6 +395,16 @@ footer p { margin:18px 0 0; }
       </table>
       <figcaption><b>Table 1.</b> Agent skills compared with organization skills.</figcaption>
     </figure>
+    <div class="prose">
+      <p>We extend the classic definition of a skill <a class="cite" href="#ref-skills">[4]</a> to multi-agent organizations: an organization skill is a reusable specification of how to perform a class of
+        tasks with multiple agents. It consists of organization-wide agent instructions, scripts, and protocols, together with shared
+        and private resources.</p>
+      <p>Users can steer the Agensh 1.5 organization through a trigger-based skill interface. Agent-side event triggers
+        fire on agent activity, including the start or end of an agent session, turn, or tool call. Server-side event
+        triggers fire on infrastructure events, such as a merge into the Git main branch, a message delivered on the
+        message interface, or a new entry in the shared context. Currently, Agensh 1.5's reusable instructions, hooks, and
+        helper functions are expressed as skill functions.</p>
+    </div>
   </section>
 
   <section class="wrap" id="method">
