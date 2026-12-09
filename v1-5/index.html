@@ -114,6 +114,15 @@ svg.agf .end-labels text { font-family:system-ui,-apple-system,"Segoe UI",sans-s
   paint-order:stroke; stroke:#fff; stroke-linejoin:round; }
 figcaption { color:var(--ink-2); font-size:14.5px; margin-top:14px; }
 figcaption b { color:var(--ink); }
+/* A table in a figure card: caption above, rules above and below the header and below the last row. */
+figcaption.above { margin:0 0 12px; }
+.compare { width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.5; color:var(--ink-2); }
+.compare th,.compare td { text-align:left; vertical-align:top; padding:9px 12px; }
+.compare thead th { color:var(--ink); font-weight:650; border-top:1.5px solid rgba(17,17,17,.55); border-bottom:1px solid rgba(17,17,17,.55); }
+.compare tbody th { color:var(--ink); font-weight:600; width:18%; white-space:nowrap; }
+.compare tbody tr + tr > * { border-top:1px solid var(--border); }
+.compare tbody tr:last-child > * { border-bottom:1.5px solid rgba(17,17,17,.55); }
+@media (max-width:640px) { .compare { font-size:13px; } .compare th,.compare td { padding:7px 5px; } .compare tbody th { white-space:normal; } }
 .tasks { margin-top:12px; color:var(--ink-2); font-size:14px; }
 .tasks summary { cursor:pointer; color:var(--accent); }
 .tasks ul { columns:2 260px; column-gap:32px; margin:8px 0 0; padding-left:1.2em; font-size:13px; line-height:1.7; }
@@ -374,6 +383,21 @@ footer p { margin:18px 0 0; }
         message interface, or a new entry in the shared context. Currently, Agensh 1.5's reusable instructions, hooks, and
         helper functions are expressed as skill functions.</p>
     </div>
+    <figure>
+      <figcaption class="above"><b>Table 1.</b> Agent skills compared with organization skills.</figcaption>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Agent skill <a class="cite" href="#ref-skills">[4]</a> <a class="cite" href="#ref-claude-code-skills">[5]</a></th><th scope="col">Organization skill (Agensh 1.5)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Serves</th><td>One agent</td><td>A multi-agent organization</td></tr>
+          <tr><th scope="row">Contains</th><td>Agent instructions, scripts, resources</td><td>Multi-agent instructions, scripts, protocols</td></tr>
+          <tr><th scope="row">Triggered by</th><td>The agent or the user</td><td>User, agent- and server-side events</td></tr>
+          <tr><th scope="row">Runs as</th><td>Instructions and scripts</td><td>Deterministic function or custom agent</td></tr>
+          <tr><th scope="row">Output to</th><td>The agent's context</td><td>Agents' context and infrastructure</td></tr>
+        </tbody>
+      </table>
+    </figure>
   </section>
 
   <section class="wrap" id="method">
@@ -540,6 +564,9 @@ footer p { margin:18px 0 0; }
     <li id="ref-skills">Anthropic.
       <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Equipping agents for the real world with Agent Skills</a>.
       Anthropic Engineering Blog, 2025.</li>
+    <li id="ref-claude-code-skills">Anthropic.
+      <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Extend Claude with skills</a>.
+      Claude Code documentation, 2026.</li>
   </ol>
 </section>
 
