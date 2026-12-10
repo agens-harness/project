@@ -852,8 +852,8 @@ z
     </g>
    </g>
    <g id="trend-deepswe-v15" class="fade" style="--d:3.50s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f">
-    <path d="M 357.224449 202.828091 
-L 620.744954 52.823899 
+    <path d="M 391.973461 147.523487 
+L 640.084058 122.198547 
 " style="fill: none; stroke-dasharray: 4.8,3.6; stroke-dashoffset: 0; stroke: #36a85f; stroke-opacity: 0.45; stroke-width: 1.2"/>
    </g>
    <g id="trend-deepswe-v10" class="fade" style="--d:3.50s" data-s="v10" data-l="Agensh 1.0" data-c="#4a90e2">
@@ -1321,21 +1321,21 @@ z
     </g>
    </g>
    <g id="seg-deepswe-v15-1" class="draw" style="--d:0.50s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f">
-    <path pathLength="1" d="M 357.224449 200.88 
-L 454.964451 159.408 
+    <path pathLength="1" d="M 391.973461 173.50848 
+L 461.913443 103.83552 
 " style="fill: none; stroke: #36a85f; stroke-width: 1.8"/>
    </g>
    <g id="seg-deepswe-v15-2" class="draw" style="--d:1.30s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f">
-    <path pathLength="1" d="M 454.964451 159.408 
-L 544.417082 76.464 
+    <path pathLength="1" d="M 461.913443 103.83552 
+L 550.815498 132.03648 
 " style="fill: none; stroke: #36a85f; stroke-width: 1.8"/>
    </g>
    <g id="seg-deepswe-v15-4" class="draw" style="--d:2.10s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f">
-    <path pathLength="1" d="M 544.417082 76.464 
-L 620.744954 62.36352 
+    <path pathLength="1" d="M 550.815498 132.03648 
+L 640.084058 132.03648 
 " style="fill: none; stroke: #36a85f; stroke-width: 1.8"/>
    </g>
-   <g id="dot-deepswe-v15-1" class="pop" style="--d:0.30s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="1 agent: 30.0% at $10.74 per task">
+   <g id="dot-deepswe-v15-1" class="pop" style="--d:0.30s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="1 agent: 33.3% at $13.91 per task">
     <defs>
      <path id="md85ca63b4f" d="M 0 2 
 C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
@@ -1350,10 +1350,10 @@ z
 " style="stroke: #ffffff; stroke-width: 1.1"/>
     </defs>
     <g>
-     <use xlink:href="#md85ca63b4f" x="357.224449" y="200.88" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
+     <use xlink:href="#md85ca63b4f" x="391.973461" y="173.50848" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
     </g>
    </g>
-   <g id="dot-deepswe-v15-2" class="pop" style="--d:1.10s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="2 agents: 35.0% at $22.23 per task">
+   <g id="dot-deepswe-v15-2" class="pop" style="--d:1.10s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="2 agents: 41.7% at $23.41 per task">
     <defs>
      <path id="m21f6bb07c6" d="M 0 3 
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
@@ -1368,10 +1368,10 @@ z
 " style="stroke: #ffffff; stroke-width: 1.1"/>
     </defs>
     <g>
-     <use xlink:href="#m21f6bb07c6" x="454.964451" y="159.408" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
+     <use xlink:href="#m21f6bb07c6" x="461.913443" y="103.83552" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
     </g>
    </g>
-   <g id="dot-deepswe-v15-4" class="pop" style="--d:1.90s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="4 agents: 45.0% at $43.26 per task">
+   <g id="dot-deepswe-v15-4" class="pop" style="--d:1.90s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="4 agents: 38.3% at $45.37 per task">
     <defs>
      <path id="m254109197c" d="M 0 4 
 C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
@@ -1386,10 +1386,10 @@ z
 " style="stroke: #ffffff; stroke-width: 1.1"/>
     </defs>
     <g>
-     <use xlink:href="#m254109197c" x="544.417082" y="76.464" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
+     <use xlink:href="#m254109197c" x="550.815498" y="132.03648" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
     </g>
    </g>
-   <g id="dot-deepswe-v15-8" class="pop" style="--d:2.70s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="8 agents: 46.7% at $76.35 per task">
+   <g id="dot-deepswe-v15-8" class="pop" style="--d:2.70s" data-s="v15" data-l="Agensh 1.5" data-c="#36a85f" data-v="8 agents: 38.3% at $88.17 per task">
     <defs>
      <path id="m65ab22f1ab" d="M 0 5.25 
 C 1.392316 5.25 2.727794 4.696827 3.712311 3.712311 
@@ -1404,7 +1404,7 @@ z
 " style="stroke: #ffffff; stroke-width: 1.1"/>
     </defs>
     <g>
-     <use xlink:href="#m65ab22f1ab" x="620.744954" y="62.36352" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
+     <use xlink:href="#m65ab22f1ab" x="640.084058" y="132.03648" style="fill: #36a85f; stroke: #ffffff; stroke-width: 1.1"/>
     </g>
    </g>
    <g id="seg-deepswe-v10-1" class="draw" style="--d:0.50s" data-s="v10" data-l="Agensh 1.0" data-c="#4a90e2">
