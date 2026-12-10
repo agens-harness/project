@@ -141,7 +141,7 @@ figcaption b { color:var(--ink); }
 .prose h3 { font-size:19px; letter-spacing:-.01em; margin:30px 0 8px; }
 .prose h3:first-child { margin-top:0; }
 .prose p { color:var(--ink-2); font-size:16.5px; margin:0 0 14px; }
-pre { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; overflow:auto; font-size:13px; line-height:1.5; }
+pre { max-width:820px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; overflow:auto; font-size:13px; line-height:1.5; }
 footer { color:var(--muted); font-size:13px; text-align:center; padding:28px 0 40px; }
 /* Numbered references, cited in the text as [n] links. */
 .refs { max-width:820px; margin:0 auto; padding:0; list-style:none; counter-reset:ref; color:var(--ink-2); font-size:14.5px; }
@@ -603,16 +603,19 @@ footer p { margin:18px 0 0; }
 <section class="wrap" id="citation">
   <h2>Citation</h2>
 <pre>@misc{song2026agensh15,
-  title        = {Agensh 1.5: Advancing the Cost-Performance Pareto Frontier through Multi-Agent Intelligence},
-  author       = {Song, Ting and Zhan, Zhihao and Dong, Li and Wu, Shundi and Wang, Maoquan and Dong, Hanze and
-                  Xu, Xinxing and Huang, Shaohan and Fu, Rao and Fu, Shengyu and Xia, Yan and Wei, Furu},
+  title        = {Agensh 1.5: Advancing the Cost-Performance Pareto Frontier through
+                  Multi-Agent Intelligence},
+  author       = {Song, Ting and Zhan, Zhihao and Dong, Li and Wu, Shundi and Wang, Maoquan and
+                  Dong, Hanze and Xu, Xinxing and Huang, Shaohan and Fu, Rao and Fu, Shengyu and
+                  Xia, Yan and Wei, Furu},
   howpublished = {\url{https://agens-harness.github.io/project/v1-5}},
   year         = {2026}
 }
 
 @article{zhan2026agensh,
   title   = {Agensh: Scaling Organizational Intelligence to 1,024 Agents},
-  author  = {Zhan, Zhihao and Song, Ting and Dong, Li and Huang, Shaohan and Lian, Jianxun and Xia, Yan and Wei, Furu},
+  author  = {Zhan, Zhihao and Song, Ting and Dong, Li and Huang, Shaohan and Lian, Jianxun and
+             Xia, Yan and Wei, Furu},
   journal = {arXiv preprint arXiv:2609.26781},
   year    = {2026}
 }</pre>
