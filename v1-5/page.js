@@ -57,7 +57,7 @@ const readable = hex => {
 // Dots on a Pareto frontier (data-f, Figure 1) are never dimmed: the frontier stays in view whichever curve is hovered;
 // and the hovered curve (class hot) shows its faded, off-frontier dots in full colour and brings back its segments
 // where they have vanished (class vanish, Figure 1), which keep their hit shapes, so hovering where a curve runs
-// highlights it even while its line is hidden; where they run along the gray frontier curve, the gray gives way
+// highlights it even while its line is hidden; where they run along the golden frontier curve, the gold gives way
 // (class give), so the curve's colour shows over it.
 const interact = (panel, svg) => {
   const groups = [...svg.querySelectorAll("[data-s]")];
