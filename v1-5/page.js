@@ -56,7 +56,8 @@ const readable = hex => {
 // at its end (its rightmost dot) in every panel; hovering a dot also shows the dot's value in a box at the pointer.
 // Dots on a Pareto frontier (data-f, Figure 1) are never dimmed: the frontier stays in view whichever curve is hovered;
 // and the hovered curve (class hot) shows its faded, off-frontier dots in full colour and brings back its segments
-// where they have vanished (class vanish, Figure 1), which have no hit shape of their own.
+// where they have vanished (class vanish, Figure 1), which have no hit shape of their own; where they run along the
+// gray frontier curve, the gray gives way (class give), so the curve's colour shows over it.
 const interact = (panel, svg) => {
   const groups = [...svg.querySelectorAll("[data-s]")];
   const labels = document.createElementNS(NS, "g"), hits = document.createElementNS(NS, "g");
@@ -118,17 +119,25 @@ const interact = (panel, svg) => {
     tip.style.left = `${Math.max(0, x)}px`;
     tip.style.top = `${e.clientY - box.top + 16}px`;
   };
+  // Frontier segments (Figure 1) that a team's own segment runs along name it in data-o: they give way to it.
+  const along = [...svg.querySelectorAll("[data-o]")];
   const show = (shape, e) => {
     for (const g of groups) {
       g.classList.toggle("dim", g.dataset.s !== shape.dataset.s && !g.dataset.f);
       g.classList.toggle("hot", g.dataset.s === shape.dataset.s);
     }
+    for (const f of along) f.classList.toggle("give", f.dataset.o.split(" ").includes(shape.dataset.s));
     nameCurve(shape);
     tip.textContent = shape.dataset.v ?? "";
     tip.hidden = !shape.dataset.v;
     place(e);
   };
-  const clear = () => { for (const g of groups) g.classList.remove("dim", "hot"); labels.replaceChildren(); tip.hidden = true; };
+  const clear = () => {
+    for (const g of groups) g.classList.remove("dim", "hot");
+    for (const f of along) f.classList.remove("give");
+    labels.replaceChildren();
+    tip.hidden = true;
+  };
   hits.addEventListener("pointerover", e => show(e.target, e));
   hits.addEventListener("pointermove", place);
   // A mouse leaving the curves clears; a tap keeps its curve until the next tap elsewhere.

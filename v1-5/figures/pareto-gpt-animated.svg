@@ -1688,27 +1688,27 @@ z
 L 76.7174 132.623066 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-mean-1" class="draw" style="--d:4.77s;--t:0.34s">
+   <g id="front-mean-1" class="draw" style="--d:4.77s;--t:0.34s" data-o="8">
     <path pathLength="1" d="M 76.7174 132.623066 
 L 133.697519 91.713217 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-mean-2" class="draw" style="--d:5.11s;--t:0.21s">
+   <g id="front-mean-2" class="draw" style="--d:5.11s;--t:0.21s" data-o="8">
     <path pathLength="1" d="M 133.697519 91.713217 
 L 168.270912 87.56863 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-mean-3" class="draw" style="--d:5.32s;--t:0.18s">
+   <g id="front-mean-3" class="draw" style="--d:5.32s;--t:0.18s" data-o="8">
     <path pathLength="1" d="M 168.270912 87.56863 
 L 197.780937 82.868879 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-mean-4" class="draw" style="--d:5.50s;--t:0.14s">
+   <g id="front-mean-4" class="draw" style="--d:5.50s;--t:0.14s" data-o="8">
     <path pathLength="1" d="M 197.780937 82.868879 
 L 221.341171 77.948977 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-mean-5" class="draw" style="--d:5.64s;--t:0.10s">
+   <g id="front-mean-5" class="draw" style="--d:5.64s;--t:0.10s" data-o="8">
     <path pathLength="1" d="M 221.341171 77.948977 
 L 238.034522 70.808419 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
@@ -2250,27 +2250,27 @@ L 560.319608 81.256032
 L 398.310797 108.607434 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-ffmpeg-1" class="draw" style="--d:4.76s;--t:0.40s">
+   <g id="front-ffmpeg-1" class="draw" style="--d:4.76s;--t:0.40s" data-o="16">
     <path pathLength="1" d="M 398.310797 108.607434 
 L 460.846281 94.895839 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-ffmpeg-2" class="draw" style="--d:5.16s;--t:0.25s">
+   <g id="front-ffmpeg-2" class="draw" style="--d:5.16s;--t:0.25s" data-o="16">
     <path pathLength="1" d="M 460.846281 94.895839 
 L 499.252952 91.162839 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-ffmpeg-3" class="draw" style="--d:5.41s;--t:0.17s">
+   <g id="front-ffmpeg-3" class="draw" style="--d:5.41s;--t:0.17s" data-o="16">
     <path pathLength="1" d="M 499.252952 91.162839 
 L 525.97952 87.86057 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-ffmpeg-4" class="draw" style="--d:5.58s;--t:0.12s">
+   <g id="front-ffmpeg-4" class="draw" style="--d:5.58s;--t:0.12s" data-o="16">
     <path pathLength="1" d="M 525.97952 87.86057 
 L 545.53271 86.209436 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-ffmpeg-5" class="draw" style="--d:5.70s;--t:0.09s">
+   <g id="front-ffmpeg-5" class="draw" style="--d:5.70s;--t:0.09s" data-o="16">
     <path pathLength="1" d="M 545.53271 86.209436 
 L 560.319608 81.256032 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
@@ -2775,27 +2775,27 @@ L 698.089581 180.443749
 L 704.179294 119.543209 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-gromacs-2" class="draw" style="--d:4.81s;--t:0.34s">
+   <g id="front-gromacs-2" class="draw" style="--d:4.81s;--t:0.34s" data-o="8">
     <path pathLength="1" d="M 704.179294 119.543209 
 L 762.614956 71.062071 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-gromacs-3" class="draw" style="--d:5.15s;--t:0.17s">
+   <g id="front-gromacs-3" class="draw" style="--d:5.15s;--t:0.17s" data-o="8">
     <path pathLength="1" d="M 762.614956 71.062071 
 L 792.574834 64.290027 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-gromacs-4" class="draw" style="--d:5.32s;--t:0.18s">
+   <g id="front-gromacs-4" class="draw" style="--d:5.32s;--t:0.18s" data-o="8">
     <path pathLength="1" d="M 792.574834 64.290027 
 L 823.287751 63.883226 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-gromacs-5" class="draw" style="--d:5.50s;--t:0.14s">
+   <g id="front-gromacs-5" class="draw" style="--d:5.50s;--t:0.14s" data-o="8">
     <path pathLength="1" d="M 823.287751 63.883226 
 L 847.528402 62.136373 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-gromacs-6" class="draw" style="--d:5.64s;--t:0.10s">
+   <g id="front-gromacs-6" class="draw" style="--d:5.64s;--t:0.10s" data-o="8">
     <path pathLength="1" d="M 847.528402 62.136373 
 L 865.43317 60.796322 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
@@ -3309,17 +3309,17 @@ L 143.50178 351.221748
 L 177.752513 343.238872 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-pandoc-4" class="draw" style="--d:5.38s;--t:0.17s">
+   <g id="front-pandoc-4" class="draw" style="--d:5.38s;--t:0.17s" data-o="2">
     <path pathLength="1" d="M 177.752513 343.238872 
 L 203.184519 333.159773 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-pandoc-5" class="draw" style="--d:5.55s;--t:0.12s">
+   <g id="front-pandoc-5" class="draw" style="--d:5.55s;--t:0.12s" data-o="2">
     <path pathLength="1" d="M 203.184519 333.159773 
 L 222.010252 330.230804 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-pandoc-6" class="draw" style="--d:5.67s;--t:0.11s">
+   <g id="front-pandoc-6" class="draw" style="--d:5.67s;--t:0.11s" data-o="2">
     <path pathLength="1" d="M 222.010252 330.230804 
 L 238.888619 329.225765 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
@@ -4332,12 +4332,12 @@ L 758.188652 314.839359
 L 798.364282 311.501196 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-ctags-5" class="draw" style="--d:5.39s;--t:0.15s">
+   <g id="front-ctags-5" class="draw" style="--d:5.39s;--t:0.15s" data-o="1">
     <path pathLength="1" d="M 798.364282 311.501196 
 L 823.215193 300.84061 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
    </g>
-   <g id="front-ctags-6" class="draw" style="--d:5.55s;--t:0.12s">
+   <g id="front-ctags-6" class="draw" style="--d:5.55s;--t:0.12s" data-o="1">
     <path pathLength="1" d="M 823.215193 300.84061 
 L 842.874018 294.774485 
 " style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
