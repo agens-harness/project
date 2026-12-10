@@ -80,9 +80,12 @@ const interact = (panel, svg) => {
   }
   svg.append(labels, hits);
   // The label goes right of the curve's end when it fits inside the panel; otherwise above the end dot, or below it
-  // when the curve comes in from above.
+  // when the curve comes in from above. Its size is 13 screen pixels, or the figure's own label size (data-ls, in the
+  // SVG's units) when it has one. A curve the figure names itself (a .name group, Figure 1) keeps that name; and a
+  // "Pareto Frontier" label (.pf) that a new label lands on fades while the curve is named.
   const nameCurve = shape => {
-    const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width, size = 13 / scale, gap = 5 / scale;
+    const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width, gap = 5 / scale;
+    const size = svg.dataset.ls ? +svg.dataset.ls : 13 / scale;
     const ends = new Map();
     for (const g of groups) {
       if (g.dataset.s !== shape.dataset.s || !g.dataset.v) continue;
@@ -91,7 +94,9 @@ const interact = (panel, svg) => {
       ends.get(axes).push({ x: +at.getAttribute("x"), y: +at.getAttribute("y"), r: at.getBBox().width / 2 });
     }
     labels.replaceChildren();
+    for (const pf of svg.querySelectorAll(".pf")) pf.classList.remove("dim");
     for (const [axes, dots] of ends) {
+      if (axes.querySelector(`.name[data-s="${shape.dataset.s}"]`)) continue;
       dots.sort((a, b) => a.x - b.x);
       const end = dots.at(-1), before = dots.at(-2), area = axes.getBBox();
       const text = document.createElementNS(NS, "text");
@@ -108,6 +113,11 @@ const interact = (panel, svg) => {
         text.setAttribute("x", end.x + end.r);
         text.setAttribute("y", below ? end.y + end.r + gap + size * .75 : end.y - end.r - gap);
         text.setAttribute("text-anchor", "end");
+      }
+      const box = text.getBBox();
+      for (const pf of axes.querySelectorAll(".pf")) {
+        const b = pf.getBBox();
+        if (b.x < box.x + box.width && box.x < b.x + b.width && b.y < box.y + box.height && box.y < b.y + b.height) pf.classList.add("dim");
       }
     }
   };
@@ -135,6 +145,7 @@ const interact = (panel, svg) => {
   const clear = () => {
     for (const g of groups) g.classList.remove("dim", "hot");
     for (const f of along) f.classList.remove("give");
+    for (const pf of svg.querySelectorAll(".pf")) pf.classList.remove("dim");
     labels.replaceChildren();
     tip.hidden = true;
   };

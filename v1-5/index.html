@@ -109,6 +109,7 @@ svg.agf .hot.vanish { opacity:1; }
 svg.agf .dim.vanish { opacity:0; }
 svg.agf [data-o] { transition:opacity .2s; }
 svg.agf .give { opacity:0; }
+svg.agf .pf { transition:opacity .2s; }
 svg.agf .hits * { pointer-events:none; }
 svg.agf .hits path { fill:none; stroke:transparent; stroke-width:10px; }
 svg.agf .hits circle { fill:transparent; }
@@ -192,10 +193,10 @@ footer p { margin:18px 0 0; }
         <button class="replay-btn" type="button" aria-label="Replay Figure 1 animation">↻ Replay</button>
       </div>
       <div class="panel" role="tabpanel" id="panel-opus" aria-labelledby="tab-opus" hidden>
-        <img src="figures/pareto-opus.svg?v=f3bd165ada54" data-src="figures/pareto-opus-animated.svg?v=61f4c7179e18" data-js="figures/pareto-opus-animated.js?v=1fdaa1c6a12f" data-figure="pareto-opus" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A gray curve connects the dots on each panel's cost-performance Pareto frontier, the area under it and to its right is shaded light gray, and dots off it are faded." width="900" height="533" loading="lazy">
+        <img src="figures/pareto-opus.svg?v=b4a1fdef21e6" data-src="figures/pareto-opus-animated.svg?v=b914bce79dc1" data-js="figures/pareto-opus-animated.js?v=07c6a3858948" data-figure="pareto-opus" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A gray curve, labelled Pareto Frontier, connects the dots on each panel's cost-performance Pareto frontier, and the area under it and to its right is shaded light gray; the single-agent curve stays drawn and labelled, and the other dots off the frontier are faded." width="900" height="533" loading="lazy">
       </div>
       <div class="panel" role="tabpanel" id="panel-gpt" aria-labelledby="tab-gpt">
-        <img src="figures/pareto-gpt.svg?v=3186dcd9a38d" data-src="figures/pareto-gpt-animated.svg?v=77540b70d4fe" data-js="figures/pareto-gpt-animated.js?v=e80961bdb69c" data-figure="pareto-gpt" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with GPT 6.1 Sol and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A gray curve connects the dots on each panel's cost-performance Pareto frontier, the area under it and to its right is shaded light gray, and dots off it are faded." width="900" height="533">
+        <img src="figures/pareto-gpt.svg?v=9dc220215210" data-src="figures/pareto-gpt-animated.svg?v=d4eb5d8efcc5" data-js="figures/pareto-gpt-animated.js?v=d005271063fa" data-figure="pareto-gpt" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with GPT 6.1 Sol and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A gray curve, labelled Pareto Frontier, connects the dots on each panel's cost-performance Pareto frontier, and the area under it and to its right is shaded light gray; the single-agent curve stays drawn and labelled, and the other dots off the frontier are faded." width="900" height="533">
       </div>
       <figcaption><b>Figure 1.</b> Test-pass rate against token budget on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a> tasks (<code>FFmpeg</code>,
         <code>gromacs</code>, <code>pandoc</code>, <code>PHP-src</code>, <code>ctags</code>), for teams of 1 to 16 agents. Multi-agent
@@ -623,6 +624,6 @@ footer p { margin:18px 0 0; }
   <p>Microsoft Research &amp; Code|AI · <a href="https://github.com/microsoft/Agensh">github.com/microsoft/Agensh</a></p>
 </footer>
 
-<script src="page.js?v=4638953947de"></script>
+<script src="page.js?v=c24a08bfee4f"></script>
 </body>
 </html>
