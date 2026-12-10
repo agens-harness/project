@@ -56,8 +56,9 @@ const readable = hex => {
 // at its end (its rightmost dot) in every panel; hovering a dot also shows the dot's value in a box at the pointer.
 // Dots on a Pareto frontier (data-f, Figure 1) are never dimmed: the frontier stays in view whichever curve is hovered;
 // and the hovered curve (class hot) shows its faded, off-frontier dots in full colour and brings back its segments
-// where they have vanished (class vanish, Figure 1), which have no hit shape of their own; where they run along the
-// gray frontier curve, the gray gives way (class give), so the curve's colour shows over it.
+// where they have vanished (class vanish, Figure 1), which keep their hit shapes, so hovering where a curve runs
+// highlights it even while its line is hidden; where they run along the gray frontier curve, the gray gives way
+// (class give), so the curve's colour shows over it.
 const interact = (panel, svg) => {
   const groups = [...svg.querySelectorAll("[data-s]")];
   const labels = document.createElementNS(NS, "g"), hits = document.createElementNS(NS, "g");
@@ -65,7 +66,6 @@ const interact = (panel, svg) => {
   hits.setAttribute("class", "hits");
   const keep = (shape, g) => { for (const k of ["s", "l", "c", "v"]) if (g.dataset[k]) shape.dataset[k] = g.dataset[k]; return shape; };
   for (const g of groups) {
-    if (g.classList.contains("vanish")) continue;
     if (g.classList.contains("draw")) {
       const line = document.createElementNS(NS, "path");
       line.setAttribute("d", g.querySelector("path").getAttribute("d"));
@@ -149,11 +149,32 @@ const interact = (panel, svg) => {
     labels.replaceChildren();
     tip.hidden = true;
   };
-  hits.addEventListener("pointerover", e => show(e.target, e));
-  hits.addEventListener("pointermove", place);
+  // The pointer picks, among the hit shapes under it, the dot whose centre is nearest or, off every dot, the segment
+  // whose line is nearest, not the topmost shape: where dots or curves sit close together their hit shapes overlap,
+  // and the topmost would hide its neighbours even right on them.
+  let current = null;
+  const pick = e => {
+    const under = document.elementsFromPoint(e.clientX, e.clientY).filter(el => el.parentNode === hits);
+    const dots = under.filter(el => el.tagName === "circle");
+    const away = dots.length
+      ? el => { const r = el.getBoundingClientRect(); return Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); }
+      : el => {
+          const m = el.getScreenCTM(), a = el.getPointAtLength(0).matrixTransform(m), b = el.getPointAtLength(el.getTotalLength()).matrixTransform(m);
+          const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((e.clientX - a.x) * dx + (e.clientY - a.y) * dy) / (dx * dx + dy * dy || 1)));
+          return Math.hypot(a.x + t * dx - e.clientX, a.y + t * dy - e.clientY);
+        };
+    const shapes = dots.length ? dots : under;
+    return shapes.length ? shapes.reduce((a, b) => away(b) < away(a) ? b : a) : null;
+  };
+  const follow = e => {
+    const shape = pick(e);
+    if (shape && shape !== current) { current = shape; show(shape, e); } else place(e);
+  };
+  hits.addEventListener("pointerover", follow);
+  hits.addEventListener("pointermove", follow);
   // A mouse leaving the curves clears; a tap keeps its curve until the next tap elsewhere.
-  hits.addEventListener("pointerout", e => { if (e.pointerType === "mouse" && !hits.contains(e.relatedTarget)) clear(); });
-  svg.addEventListener("pointerdown", e => { if (!hits.contains(e.target)) clear(); });
+  hits.addEventListener("pointerout", e => { if (e.pointerType === "mouse" && !hits.contains(e.relatedTarget)) { current = null; clear(); } });
+  svg.addEventListener("pointerdown", e => { if (!hits.contains(e.target)) { current = null; clear(); } });
   // Live once every animation is over: an element starts at --d and runs for --t, or settles at --e (Figure 1).
   const time = (el, name) => parseFloat(el.style.getPropertyValue(name)) || 0;
   const end = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0
