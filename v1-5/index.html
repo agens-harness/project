@@ -100,6 +100,12 @@ svg.figsvg { display:block; width:100%; height:auto; margin:auto; }
 svg.agf { display:block; width:100%; height:auto; margin:auto; }
 svg.agf [data-s] { transition:opacity .2s; }
 svg.agf .dim { opacity:.12; }
+/* Figure 1: a hovered curve's faded (off-frontier) dots take their full colour, --c0, back, and its vanished lines
+   return; the lines stay gone when another curve dims them. */
+svg.agf .hot.settle-fill use { fill:var(--c0) !important; }
+svg.agf .hot.settle-stroke use { stroke:var(--c0) !important; }
+svg.agf .hot.vanish { opacity:1; }
+svg.agf .dim.vanish { opacity:0; }
 svg.agf .hits * { pointer-events:none; }
 svg.agf .hits path { fill:none; stroke:transparent; stroke-width:10px; }
 svg.agf .hits circle { fill:transparent; }
@@ -183,16 +189,17 @@ footer p { margin:18px 0 0; }
         <button class="replay-btn" type="button" aria-label="Replay Figure 1 animation">↻ Replay</button>
       </div>
       <div class="panel" role="tabpanel" id="panel-opus" aria-labelledby="tab-opus">
-        <img src="figures/pareto-opus.svg?v=ce4f72929733" data-src="figures/pareto-opus-animated.svg?v=436c66d8f46d" data-js="figures/pareto-opus-animated.js?v=be839c0f27cf" data-figure="pareto-opus" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags." width="900" height="533">
+        <img src="figures/pareto-opus.svg?v=f3bd165ada54" data-src="figures/pareto-opus-animated.svg?v=755a68ba8955" data-js="figures/pareto-opus-animated.js?v=16853654eaec" data-figure="pareto-opus" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A gray curve connects the dots on each panel's cost-performance Pareto frontier, the area under it and to its right is shaded light gray, and dots off it are faded." width="900" height="533">
       </div>
       <div class="panel" role="tabpanel" id="panel-gpt" aria-labelledby="tab-gpt" hidden>
-        <img src="figures/pareto-gpt.svg?v=c411e5bf2bca" data-src="figures/pareto-gpt-animated.svg?v=9ebaf3c8a0c8" data-js="figures/pareto-gpt-animated.js?v=9bc9a8ad7531" data-figure="pareto-gpt" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with GPT 6.1 Sol and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags." width="900" height="533" loading="lazy">
+        <img src="figures/pareto-gpt.svg?v=3186dcd9a38d" data-src="figures/pareto-gpt-animated.svg?v=0b285d386d9f" data-js="figures/pareto-gpt-animated.js?v=f7360cfaa282" data-figure="pareto-gpt" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with GPT 6.1 Sol and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A gray curve connects the dots on each panel's cost-performance Pareto frontier, the area under it and to its right is shaded light gray, and dots off it are faded." width="900" height="533" loading="lazy">
       </div>
       <figcaption><b>Figure 1.</b> Test-pass rate against token budget on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a> tasks (<code>FFmpeg</code>,
-        <code>gromacs</code>, <code>pandoc</code>, <code>PHP-src</code>, <code>ctags</code>), for teams of 1 to 16 agents. Every team
+        <code>gromacs</code>, <code>pandoc</code>, <code>PHP-src</code>, <code>ctags</code>), for teams of 1 to 16 agents. Multi-agent
+        teams generally improve the cost-performance Pareto frontier compared to a single agent. Every team
         gets the same 96 agent-hours (1 agent for 96h, 2 for 48h, 4 for 24h, 8 for 12h, 16 for 6h); each dot marks the token budget spent
-        at each one-sixth agent-hour checkpoint. Multi-agent teams generally improve the cost-performance
-        Pareto frontier compared to a single agent.</figcaption>
+        at each one-sixth agent-hour checkpoint. The gray curve is the cost-performance Pareto frontier derived from these checkpoints,
+        and most dots on it come from multi-agent teams.</figcaption>
     </figure>
   </section>
 
@@ -613,6 +620,6 @@ footer p { margin:18px 0 0; }
   <p>Microsoft Research &amp; Code|AI · <a href="https://github.com/microsoft/Agensh">github.com/microsoft/Agensh</a></p>
 </footer>
 
-<script src="page.js?v=da897390965e"></script>
+<script src="page.js?v=e42db23d18d5"></script>
 </body>
 </html>

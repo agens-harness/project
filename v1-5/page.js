@@ -54,6 +54,9 @@ const readable = hex => {
 // Hit shapes: a wide transparent stroke along each segment, a transparent circle around each dot. They answer the
 // pointer only once the animation is over (class live). Hovering a curve dims the others and names it, in its colour,
 // at its end (its rightmost dot) in every panel; hovering a dot also shows the dot's value in a box at the pointer.
+// Dots on a Pareto frontier (data-f, Figure 1) are never dimmed: the frontier stays in view whichever curve is hovered;
+// and the hovered curve (class hot) shows its faded, off-frontier dots in full colour and brings back its segments
+// where they have vanished (class vanish, Figure 1), which have no hit shape of their own.
 const interact = (panel, svg) => {
   const groups = [...svg.querySelectorAll("[data-s]")];
   const labels = document.createElementNS(NS, "g"), hits = document.createElementNS(NS, "g");
@@ -61,6 +64,7 @@ const interact = (panel, svg) => {
   hits.setAttribute("class", "hits");
   const keep = (shape, g) => { for (const k of ["s", "l", "c", "v"]) if (g.dataset[k]) shape.dataset[k] = g.dataset[k]; return shape; };
   for (const g of groups) {
+    if (g.classList.contains("vanish")) continue;
     if (g.classList.contains("draw")) {
       const line = document.createElementNS(NS, "path");
       line.setAttribute("d", g.querySelector("path").getAttribute("d"));
@@ -115,20 +119,25 @@ const interact = (panel, svg) => {
     tip.style.top = `${e.clientY - box.top + 16}px`;
   };
   const show = (shape, e) => {
-    for (const g of groups) g.classList.toggle("dim", g.dataset.s !== shape.dataset.s);
+    for (const g of groups) {
+      g.classList.toggle("dim", g.dataset.s !== shape.dataset.s && !g.dataset.f);
+      g.classList.toggle("hot", g.dataset.s === shape.dataset.s);
+    }
     nameCurve(shape);
     tip.textContent = shape.dataset.v ?? "";
     tip.hidden = !shape.dataset.v;
     place(e);
   };
-  const clear = () => { for (const g of groups) g.classList.remove("dim"); labels.replaceChildren(); tip.hidden = true; };
+  const clear = () => { for (const g of groups) g.classList.remove("dim", "hot"); labels.replaceChildren(); tip.hidden = true; };
   hits.addEventListener("pointerover", e => show(e.target, e));
   hits.addEventListener("pointermove", place);
   // A mouse leaving the curves clears; a tap keeps its curve until the next tap elsewhere.
   hits.addEventListener("pointerout", e => { if (e.pointerType === "mouse" && !hits.contains(e.relatedTarget)) clear(); });
   svg.addEventListener("pointerdown", e => { if (!hits.contains(e.target)) clear(); });
+  // Live once every animation is over: an element starts at --d and runs for --t, or settles at --e (Figure 1).
+  const time = (el, name) => parseFloat(el.style.getPropertyValue(name)) || 0;
   const end = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0
-    : Math.max(0, ...groups.map(g => parseFloat(g.style.getPropertyValue("--d")) || 0)) + .7;
+    : Math.max(0, ...[...svg.querySelectorAll('[style*="--d"]')].map(el => Math.max(time(el, "--d") + time(el, "--t"), time(el, "--e")))) + .7;
   setTimeout(() => svg.classList.add("live"), end * 1000);
 };
 document.querySelectorAll(".anim-figure").forEach(figure => {

@@ -19,12 +19,20 @@
   <style type="text/css">.agf-pareto-gpt *{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
 <style type="text/css">
-.agf-pareto-gpt .draw path { stroke-dasharray:1; animation:draw 0.5s linear var(--d) backwards; }
+.agf-pareto-gpt .draw path { stroke-dasharray:1; animation:draw var(--t, 0.5s) linear var(--d) backwards; }
 .agf-pareto-gpt .pop { transform-box:fill-box; transform-origin:center; animation:pop 0.35s cubic-bezier(.3,1.6,.5,1) var(--d) backwards; }
 .agf-pareto-gpt .fade { animation:fade 0.6s ease-out var(--d) backwards; }
+.agf-pareto-gpt .wipe { animation:wipe var(--t) linear var(--d) backwards; }
+.agf-pareto-gpt .settle-fill use { animation:settle-fill 0.6s ease-in-out var(--e) backwards; }
+.agf-pareto-gpt .settle-stroke use { animation:settle-stroke 0.6s ease-in-out var(--e) backwards; }
+.agf-pareto-gpt .vanish { opacity:0; animation:vanish 0.6s ease-in-out var(--e) backwards; }
 @keyframes draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 @keyframes pop { from { transform:scale(0); opacity:0; } to { transform:scale(1); opacity:1; } }
 @keyframes fade { from { opacity:0; } to { opacity:1; } }
+@keyframes wipe { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+@keyframes settle-fill { from { fill:var(--c0); } }
+@keyframes settle-stroke { from { stroke:var(--c0); } }
+@keyframes vanish { from { opacity:1; } to { opacity:0; } }
 @media (prefers-reduced-motion: reduce) { .agf-pareto-gpt * { animation:none !important; } }
 </style>
 
@@ -45,6 +53,20 @@ L 267.69098 47.8744
 L 51.829412 47.8744 
 z
 " style="fill: #ffffff"/>
+   </g>
+   <g id="shade-mean" class="wipe" style="--d:4.74s;--t:1.18s">
+    <path d="M 71.092136 191.451313 
+L 71.092136 156.629125 
+L 76.7174 132.623066 
+L 133.697519 91.713217 
+L 168.270912 87.56863 
+L 197.780937 82.868879 
+L 221.341171 77.948977 
+L 238.034522 70.808419 
+L 267.69098 70.808419 
+L 267.69098 191.451313 
+z
+" style="fill: #f3f2ef"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
@@ -895,34 +917,34 @@ z
      </g>
     </g>
    </g>
-   <g id="seg-mean-1-1" class="draw" style="--d:0.45s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-mean-1-1" class="draw vanish" style="--d:0.45s;--e:4.93s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 71.172522 177.88808 
 L 134.935709 144.453803 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-1-2" class="draw" style="--d:1.15s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-mean-1-2" class="draw vanish" style="--d:1.15s;--e:5.24s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 134.935709 144.453803 
 L 174.941239 135.083017 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-1-3" class="draw" style="--d:1.85s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-mean-1-3" class="draw vanish" style="--d:1.85s;--e:5.44s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 174.941239 135.083017 
 L 200.0913 129.129361 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-1-4" class="draw" style="--d:2.55s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-mean-1-4" class="draw vanish" style="--d:2.55s;--e:5.58s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 200.0913 129.129361 
 L 221.373262 123.060843 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-1-5" class="draw" style="--d:3.25s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-mean-1-5" class="draw vanish" style="--d:3.25s;--e:5.69s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 221.373262 123.060843 
 L 237.684103 115.910713 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="dot-mean-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#440154" data-v="32.83% at $86">
+   <g id="dot-mean-1-1" class="pop settle-fill" style="--d:0.30s;--e:4.74s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="32.83% at $86">
     <defs>
-     <path id="m15037dc74c" d="M 0 2.75 
+     <path id="mce9a34c854" d="M 0 2.75 
 C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
 C 2.460243 1.428845 2.75 0.729309 2.75 0 
 C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
@@ -935,32 +957,32 @@ z
 " style="stroke: #ffffff; stroke-width: 0.8"/>
     </defs>
     <g>
-     <use xlink:href="#m15037dc74c" x="71.172522" y="177.88808" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="71.172522" y="177.88808" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-1-2" class="pop" style="--d:1.00s" data-s="1" data-l="1 agent" data-c="#440154" data-v="39.82% at $180">
+   <g id="dot-mean-1-2" class="pop settle-fill" style="--d:1.00s;--e:5.12s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="39.82% at $180">
     <g>
-     <use xlink:href="#m15037dc74c" x="134.935709" y="144.453803" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="134.935709" y="144.453803" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-1-3" class="pop" style="--d:1.70s" data-s="1" data-l="1 agent" data-c="#440154" data-v="41.78% at $286">
+   <g id="dot-mean-1-3" class="pop settle-fill" style="--d:1.70s;--e:5.36s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="41.78% at $286">
     <g>
-     <use xlink:href="#m15037dc74c" x="174.941239" y="135.083017" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="174.941239" y="135.083017" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-1-4" class="pop" style="--d:2.40s" data-s="1" data-l="1 agent" data-c="#440154" data-v="43.02% at $383">
+   <g id="dot-mean-1-4" class="pop settle-fill" style="--d:2.40s;--e:5.51s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="43.02% at $383">
     <g>
-     <use xlink:href="#m15037dc74c" x="200.0913" y="129.129361" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="200.0913" y="129.129361" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-1-5" class="pop" style="--d:3.10s" data-s="1" data-l="1 agent" data-c="#440154" data-v="44.29% at $490">
+   <g id="dot-mean-1-5" class="pop settle-fill" style="--d:3.10s;--e:5.64s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="44.29% at $490">
     <g>
-     <use xlink:href="#m15037dc74c" x="221.373262" y="123.060843" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="221.373262" y="123.060843" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-1-6" class="pop" style="--d:3.80s" data-s="1" data-l="1 agent" data-c="#440154" data-v="45.78% at $592">
+   <g id="dot-mean-1-6" class="pop settle-fill" style="--d:3.80s;--e:5.74s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="45.78% at $592">
     <g>
-     <use xlink:href="#m15037dc74c" x="237.684103" y="115.910713" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="237.684103" y="115.910713" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="patch_3">
@@ -968,30 +990,30 @@ z
 L 267.69098 191.451313 
 " style="fill: none; stroke: #c9c8c3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="seg-mean-2-1" class="draw" style="--d:0.45s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-mean-2-1" class="draw vanish" style="--d:0.45s;--e:4.94s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 71.341089 166.315781 
 L 137.756641 139.017024 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-2-2" class="draw" style="--d:1.15s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-mean-2-2" class="draw vanish" style="--d:1.15s;--e:5.25s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 137.756641 139.017024 
 L 175.820045 127.47344 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-2-3" class="draw" style="--d:1.85s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-mean-2-3" class="draw vanish" style="--d:1.85s;--e:5.45s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 175.820045 127.47344 
 L 203.330459 122.744974 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-2-4" class="draw" style="--d:2.55s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-mean-2-4" class="draw vanish" style="--d:2.55s;--e:5.59s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 203.330459 122.744974 
 L 223.927649 113.852777 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-2-5" class="draw" style="--d:3.25s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-mean-2-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 223.927649 113.852777 
 L 242.090902 73.210939 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
    <g id="text_9">
     <!-- Mean over 5 hardest ProgramBench tasks -->
@@ -1462,9 +1484,9 @@ z
      <use xlink:href="#DejaVuSans-Bold-56" transform="translate(2306.28125 0)"/>
     </g>
    </g>
-   <g id="dot-mean-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="35.25% at $86">
+   <g id="dot-mean-2-1" class="pop settle-fill" style="--d:0.30s;--e:4.74s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="35.25% at $86">
     <defs>
-     <path id="m2617d95322" d="M 0 2.75 
+     <path id="m710023db0f" d="M 0 2.75 
 C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
 C 2.460243 1.428845 2.75 0.729309 2.75 0 
 C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
@@ -1477,62 +1499,62 @@ z
 " style="stroke: #ffffff; stroke-width: 0.8"/>
     </defs>
     <g>
-     <use xlink:href="#m2617d95322" x="71.341089" y="166.315781" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="71.341089" y="166.315781" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-2-2" class="pop" style="--d:1.00s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="40.96% at $186">
+   <g id="dot-mean-2-2" class="pop settle-fill" style="--d:1.00s;--e:5.14s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="40.96% at $186">
     <g>
-     <use xlink:href="#m2617d95322" x="137.756641" y="139.017024" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="137.756641" y="139.017024" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-2-3" class="pop" style="--d:1.70s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="43.37% at $289">
+   <g id="dot-mean-2-3" class="pop settle-fill" style="--d:1.70s;--e:5.37s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="43.37% at $289">
     <g>
-     <use xlink:href="#m2617d95322" x="175.820045" y="127.47344" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="175.820045" y="127.47344" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-2-4" class="pop" style="--d:2.40s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="44.36% at $397">
+   <g id="dot-mean-2-4" class="pop settle-fill" style="--d:2.40s;--e:5.53s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="44.36% at $397">
     <g>
-     <use xlink:href="#m2617d95322" x="203.330459" y="122.744974" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="203.330459" y="122.744974" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-2-5" class="pop" style="--d:3.10s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="46.21% at $504">
+   <g id="dot-mean-2-5" class="pop settle-fill" style="--d:3.10s;--e:5.66s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="46.21% at $504">
     <g>
-     <use xlink:href="#m2617d95322" x="223.927649" y="113.852777" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="223.927649" y="113.852777" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="54.71% at $622">
+   <g id="dot-mean-2-6" class="pop settle-fill" style="--d:3.80s;--e:5.76s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="54.71% at $622">
     <g>
-     <use xlink:href="#m2617d95322" x="242.090902" y="73.210939" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="242.090902" y="73.210939" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="seg-mean-4-1" class="draw" style="--d:0.45s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-mean-4-1" class="draw vanish" style="--d:0.45s;--e:4.93s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 71.092136 156.629125 
 L 136.303873 131.74246 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-4-2" class="draw" style="--d:1.15s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-mean-4-2" class="draw vanish" style="--d:1.15s;--e:5.25s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 136.303873 131.74246 
 L 177.162608 121.644218 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-4-3" class="draw" style="--d:1.85s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-mean-4-3" class="draw vanish" style="--d:1.85s;--e:5.47s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 177.162608 121.644218 
 L 207.623853 118.179228 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-4-4" class="draw" style="--d:2.55s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-mean-4-4" class="draw vanish" style="--d:2.55s;--e:5.62s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 207.623853 118.179228 
 L 227.529509 117.595349 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-4-5" class="draw" style="--d:3.25s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-mean-4-5" class="draw vanish" style="--d:3.25s;--e:5.72s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 227.529509 117.595349 
 L 242.744914 112.761593 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="dot-mean-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="37.28% at $86">
+   <g id="dot-mean-4-2" class="pop settle-fill" style="--d:1.00s;--e:5.13s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="42.48% at $183">
     <defs>
-     <path id="m30250c2ce0" d="M 0 2.75 
+     <path id="m5df5a4057a" d="M 0 2.75 
 C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
 C 2.460243 1.428845 2.75 0.729309 2.75 0 
 C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
@@ -1545,130 +1567,82 @@ z
 " style="stroke: #ffffff; stroke-width: 0.8"/>
     </defs>
     <g>
-     <use xlink:href="#m30250c2ce0" x="71.092136" y="156.629125" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="136.303873" y="131.74246" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="42.48% at $183">
+   <g id="dot-mean-4-3" class="pop settle-fill" style="--d:1.70s;--e:5.37s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="44.59% at $293">
     <g>
-     <use xlink:href="#m30250c2ce0" x="136.303873" y="131.74246" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="177.162608" y="121.644218" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-4-3" class="pop" style="--d:1.70s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="44.59% at $293">
+   <g id="dot-mean-4-4" class="pop settle-fill" style="--d:2.40s;--e:5.56s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="45.31% at $418">
     <g>
-     <use xlink:href="#m30250c2ce0" x="177.162608" y="121.644218" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="207.623853" y="118.179228" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-4-4" class="pop" style="--d:2.40s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="45.31% at $418">
+   <g id="dot-mean-4-5" class="pop settle-fill" style="--d:3.10s;--e:5.68s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="45.43% at $526">
     <g>
-     <use xlink:href="#m30250c2ce0" x="207.623853" y="118.179228" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="227.529509" y="117.595349" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-4-5" class="pop" style="--d:3.10s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="45.43% at $526">
+   <g id="dot-mean-4-6" class="pop settle-fill" style="--d:3.80s;--e:5.77s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="46.44% at $627">
     <g>
-     <use xlink:href="#m30250c2ce0" x="227.529509" y="117.595349" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="242.744914" y="112.761593" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-4-6" class="pop" style="--d:3.80s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="46.44% at $627">
-    <g>
-     <use xlink:href="#m30250c2ce0" x="242.744914" y="112.761593" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-mean-8-1" class="draw" style="--d:0.45s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-mean-8-1" class="draw vanish" style="--d:0.45s;--e:4.94s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 76.7174 132.623066 
 L 133.697519 91.713217 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-8-2" class="draw" style="--d:1.15s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-mean-8-2" class="draw vanish" style="--d:1.15s;--e:5.22s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 133.697519 91.713217 
 L 168.270912 87.56863 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-8-3" class="draw" style="--d:1.85s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-mean-8-3" class="draw vanish" style="--d:1.85s;--e:5.41s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 168.270912 87.56863 
 L 197.780937 82.868879 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-8-4" class="draw" style="--d:2.55s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-mean-8-4" class="draw vanish" style="--d:2.55s;--e:5.57s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 197.780937 82.868879 
 L 221.341171 77.948977 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-8-5" class="draw" style="--d:3.25s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-mean-8-5" class="draw vanish" style="--d:3.25s;--e:5.69s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 221.341171 77.948977 
 L 238.034522 70.808419 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="dot-mean-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="42.29% at $92">
-    <defs>
-     <path id="m0dda95f11a" d="M 0 2.75 
-C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
-C 2.460243 1.428845 2.75 0.729309 2.75 0 
-C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
-C 1.428845 -2.460243 0.729309 -2.75 0 -2.75 
-C -0.729309 -2.75 -1.428845 -2.460243 -1.944544 -1.944544 
-C -2.460243 -1.428845 -2.75 -0.729309 -2.75 0 
-C -2.75 0.729309 -2.460243 1.428845 -1.944544 1.944544 
-C -1.428845 2.460243 -0.729309 2.75 0 2.75 
-z
-" style="stroke: #ffffff; stroke-width: 0.8"/>
-    </defs>
-    <g>
-     <use xlink:href="#m0dda95f11a" x="76.7174" y="132.623066" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-mean-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="50.84% at $177">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="133.697519" y="91.713217" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-mean-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="51.71% at $265">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="168.270912" y="87.56863" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-mean-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="52.69% at $373">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="197.780937" y="82.868879" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-mean-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="53.72% at $489">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="221.341171" y="77.948977" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-mean-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="55.21% at $594">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="238.034522" y="70.808419" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-mean-16-1" class="draw" style="--d:0.45s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-mean-16-1" class="draw vanish" style="--d:0.45s;--e:4.98s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 78.534782 153.355572 
 L 146.059434 129.962107 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-16-2" class="draw" style="--d:1.15s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-mean-16-2" class="draw vanish" style="--d:1.15s;--e:5.31s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 146.059434 129.962107 
 L 185.249076 100.088537 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-16-3" class="draw" style="--d:1.85s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-mean-16-3" class="draw vanish" style="--d:1.85s;--e:5.51s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 185.249076 100.088537 
 L 212.808189 88.937397 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-16-4" class="draw" style="--d:2.55s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-mean-16-4" class="draw vanish" style="--d:2.55s;--e:5.65s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 212.808189 88.937397 
 L 233.849526 84.381223 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-mean-16-5" class="draw" style="--d:3.25s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-mean-16-5" class="draw vanish" style="--d:3.25s;--e:5.76s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 233.849526 84.381223 
 L 248.428256 80.925805 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="dot-mean-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="37.96% at $94">
+   <g id="dot-mean-16-1" class="pop settle-fill" style="--d:0.30s;--e:4.78s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="37.96% at $94">
     <defs>
-     <path id="mdd1fbc4799" d="M 0 2.75 
+     <path id="mf38f732a85" d="M 0 2.75 
 C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
 C 2.460243 1.428845 2.75 0.729309 2.75 0 
 C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
@@ -1681,32 +1655,123 @@ z
 " style="stroke: #ffffff; stroke-width: 0.8"/>
     </defs>
     <g>
-     <use xlink:href="#mdd1fbc4799" x="78.534782" y="153.355572" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="78.534782" y="153.355572" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-16-2" class="pop" style="--d:1.00s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="42.85% at $205">
+   <g id="dot-mean-16-2" class="pop settle-fill" style="--d:1.00s;--e:5.19s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="42.85% at $205">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="146.059434" y="129.962107" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="146.059434" y="129.962107" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-16-3" class="pop" style="--d:1.70s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="49.09% at $322">
+   <g id="dot-mean-16-3" class="pop settle-fill" style="--d:1.70s;--e:5.42s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="49.09% at $322">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="185.249076" y="100.088537" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="185.249076" y="100.088537" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-16-4" class="pop" style="--d:2.40s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="51.42% at $443">
+   <g id="dot-mean-16-4" class="pop settle-fill" style="--d:2.40s;--e:5.59s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="51.42% at $443">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="212.808189" y="88.937397" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="212.808189" y="88.937397" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-16-5" class="pop" style="--d:3.10s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="52.37% at $566">
+   <g id="dot-mean-16-5" class="pop settle-fill" style="--d:3.10s;--e:5.72s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="52.37% at $566">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="233.849526" y="84.381223" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="233.849526" y="84.381223" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-mean-16-6" class="pop" style="--d:3.80s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="53.09% at $670">
+   <g id="dot-mean-16-6" class="pop settle-fill" style="--d:3.80s;--e:5.80s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="53.09% at $670">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="248.428256" y="80.925805" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="248.428256" y="80.925805" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="front-mean-0" class="draw" style="--d:4.74s;--t:0.03s">
+    <path pathLength="1" d="M 71.092136 156.629125 
+L 76.7174 132.623066 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-mean-1" class="draw" style="--d:4.77s;--t:0.34s">
+    <path pathLength="1" d="M 76.7174 132.623066 
+L 133.697519 91.713217 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-mean-2" class="draw" style="--d:5.11s;--t:0.21s">
+    <path pathLength="1" d="M 133.697519 91.713217 
+L 168.270912 87.56863 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-mean-3" class="draw" style="--d:5.32s;--t:0.18s">
+    <path pathLength="1" d="M 168.270912 87.56863 
+L 197.780937 82.868879 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-mean-4" class="draw" style="--d:5.50s;--t:0.14s">
+    <path pathLength="1" d="M 197.780937 82.868879 
+L 221.341171 77.948977 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-mean-5" class="draw" style="--d:5.64s;--t:0.10s">
+    <path pathLength="1" d="M 221.341171 77.948977 
+L 238.034522 70.808419 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="dot-mean-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="37.28% at $86" data-f="1">
+    <defs>
+     <path id="m1132776632" d="M 0 2.75 
+C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
+C 2.460243 1.428845 2.75 0.729309 2.75 0 
+C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
+C 1.428845 -2.460243 0.729309 -2.75 0 -2.75 
+C -0.729309 -2.75 -1.428845 -2.460243 -1.944544 -1.944544 
+C -2.460243 -1.428845 -2.75 -0.729309 -2.75 0 
+C -2.75 0.729309 -2.460243 1.428845 -1.944544 1.944544 
+C -1.428845 2.460243 -0.729309 2.75 0 2.75 
+z
+" style="stroke: #ffffff; stroke-width: 0.8"/>
+    </defs>
+    <g>
+     <use xlink:href="#m1132776632" x="71.092136" y="156.629125" style="fill: #25ab82; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-mean-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="42.29% at $92" data-f="1">
+    <defs>
+     <path id="mc866e03c88" d="M 0 2.75 
+C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
+C 2.460243 1.428845 2.75 0.729309 2.75 0 
+C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
+C 1.428845 -2.460243 0.729309 -2.75 0 -2.75 
+C -0.729309 -2.75 -1.428845 -2.460243 -1.944544 -1.944544 
+C -2.460243 -1.428845 -2.75 -0.729309 -2.75 0 
+C -2.75 0.729309 -2.460243 1.428845 -1.944544 1.944544 
+C -1.428845 2.460243 -0.729309 2.75 0 2.75 
+z
+" style="stroke: #ffffff; stroke-width: 0.8"/>
+    </defs>
+    <g>
+     <use xlink:href="#mc866e03c88" x="76.7174" y="132.623066" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-mean-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="50.84% at $177" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="133.697519" y="91.713217" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-mean-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="51.71% at $265" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="168.270912" y="87.56863" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-mean-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="52.69% at $373" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="197.780937" y="82.868879" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-mean-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="53.72% at $489" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="221.341171" y="77.948977" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-mean-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="55.21% at $594" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="238.034522" y="70.808419" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
@@ -1718,6 +1783,20 @@ L 578.44549 47.8744
 L 362.583922 47.8744 
 z
 " style="fill: #ffffff"/>
+   </g>
+   <g id="shade-ffmpeg" class="wipe" style="--d:4.65s;--t:1.26s">
+    <path d="M 380.709804 191.451313 
+L 380.709804 142.132643 
+L 398.310797 108.607434 
+L 460.846281 94.895839 
+L 499.252952 91.162839 
+L 525.97952 87.86057 
+L 545.53271 86.209436 
+L 560.319608 81.256032 
+L 578.44549 81.256032 
+L 578.44549 191.451313 
+z
+" style="fill: #f3f2ef"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_4">
@@ -1856,59 +1935,59 @@ L 578.44549 47.8744
      </g>
     </g>
    </g>
-   <g id="seg-ffmpeg-1-1" class="draw" style="--d:0.45s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ffmpeg-1-1" class="draw vanish" style="--d:0.45s;--e:4.85s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 383.425225 160.582276 
 L 441.968702 160.582276 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-1-2" class="draw" style="--d:1.15s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ffmpeg-1-2" class="draw vanish" style="--d:1.15s;--e:5.17s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 441.968702 160.582276 
 L 480.998369 160.079757 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-1-3" class="draw" style="--d:1.85s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ffmpeg-1-3" class="draw vanish" style="--d:1.85s;--e:5.37s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 480.998369 160.079757 
 L 506.376912 159.864392 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-1-4" class="draw" style="--d:2.55s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ffmpeg-1-4" class="draw vanish" style="--d:2.55s;--e:5.52s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 506.376912 159.864392 
 L 527.005007 159.577238 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-1-5" class="draw" style="--d:3.25s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ffmpeg-1-5" class="draw vanish" style="--d:3.25s;--e:5.64s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 527.005007 159.577238 
 L 544.19173 158.931142 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ffmpeg-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#440154" data-v="14.30% at $75">
+   <g id="dot-ffmpeg-1-1" class="pop settle-fill" style="--d:0.30s;--e:4.67s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="14.30% at $75">
     <g>
-     <use xlink:href="#m15037dc74c" x="383.425225" y="160.582276" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="383.425225" y="160.582276" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-1-2" class="pop" style="--d:1.00s" data-s="1" data-l="1 agent" data-c="#440154" data-v="14.30% at $154">
+   <g id="dot-ffmpeg-1-2" class="pop settle-fill" style="--d:1.00s;--e:5.04s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="14.30% at $154">
     <g>
-     <use xlink:href="#m15037dc74c" x="441.968702" y="160.582276" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="441.968702" y="160.582276" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-1-3" class="pop" style="--d:1.70s" data-s="1" data-l="1 agent" data-c="#440154" data-v="14.37% at $250">
+   <g id="dot-ffmpeg-1-3" class="pop settle-fill" style="--d:1.70s;--e:5.29s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="14.37% at $250">
     <g>
-     <use xlink:href="#m15037dc74c" x="480.998369" y="160.079757" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="480.998369" y="160.079757" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-1-4" class="pop" style="--d:2.40s" data-s="1" data-l="1 agent" data-c="#440154" data-v="14.40% at $341">
+   <g id="dot-ffmpeg-1-4" class="pop settle-fill" style="--d:2.40s;--e:5.45s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="14.40% at $341">
     <g>
-     <use xlink:href="#m15037dc74c" x="506.376912" y="159.864392" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="506.376912" y="159.864392" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-1-5" class="pop" style="--d:3.10s" data-s="1" data-l="1 agent" data-c="#440154" data-v="14.44% at $440">
+   <g id="dot-ffmpeg-1-5" class="pop settle-fill" style="--d:3.10s;--e:5.58s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="14.44% at $440">
     <g>
-     <use xlink:href="#m15037dc74c" x="527.005007" y="159.577238" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="527.005007" y="159.577238" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-1-6" class="pop" style="--d:3.80s" data-s="1" data-l="1 agent" data-c="#440154" data-v="14.53% at $544">
+   <g id="dot-ffmpeg-1-6" class="pop settle-fill" style="--d:3.80s;--e:5.69s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="14.53% at $544">
     <g>
-     <use xlink:href="#m15037dc74c" x="544.19173" y="158.931142" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="544.19173" y="158.931142" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="patch_5">
@@ -1916,30 +1995,30 @@ L 544.19173 158.931142
 L 578.44549 191.451313 
 " style="fill: none; stroke: #c9c8c3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="seg-ffmpeg-2-1" class="draw" style="--d:0.45s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ffmpeg-2-1" class="draw vanish" style="--d:0.45s;--e:4.86s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 381.941337 166.89966 
 L 445.538795 165.966411 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-2-2" class="draw" style="--d:1.15s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ffmpeg-2-2" class="draw vanish" style="--d:1.15s;--e:5.19s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 445.538795 165.966411 
 L 484.26253 164.099911 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-2-3" class="draw" style="--d:1.85s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ffmpeg-2-3" class="draw vanish" style="--d:1.85s;--e:5.39s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 484.26253 164.099911 
 L 510.213895 187.000428 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-2-4" class="draw" style="--d:2.55s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ffmpeg-2-4" class="draw vanish" style="--d:2.55s;--e:5.54s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 510.213895 187.000428 
 L 530.522087 159.864392 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-2-5" class="draw" style="--d:3.25s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ffmpeg-2-5" class="draw vanish" style="--d:3.25s;--e:5.67s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 530.522087 159.864392 
 L 549.012039 156.992854 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
    <g id="text_18">
     <!-- FFmpeg -->
@@ -1993,199 +2072,255 @@ z
      <use xlink:href="#DejaVuSans-Bold-4a" transform="translate(380.234375 0)"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="13.42% at $74">
+   <g id="dot-ffmpeg-2-1" class="pop settle-fill" style="--d:0.30s;--e:4.66s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="13.42% at $74">
     <g>
-     <use xlink:href="#m2617d95322" x="381.941337" y="166.89966" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="381.941337" y="166.89966" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-2-2" class="pop" style="--d:1.00s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="13.55% at $161">
+   <g id="dot-ffmpeg-2-2" class="pop settle-fill" style="--d:1.00s;--e:5.06s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="13.55% at $161">
     <g>
-     <use xlink:href="#m2617d95322" x="445.538795" y="165.966411" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="445.538795" y="165.966411" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-2-3" class="pop" style="--d:1.70s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="13.81% at $260">
+   <g id="dot-ffmpeg-2-3" class="pop settle-fill" style="--d:1.70s;--e:5.31s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="13.81% at $260">
     <g>
-     <use xlink:href="#m2617d95322" x="484.26253" y="164.099911" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="484.26253" y="164.099911" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-2-4" class="pop" style="--d:2.40s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="10.62% at $358">
+   <g id="dot-ffmpeg-2-4" class="pop settle-fill" style="--d:2.40s;--e:5.48s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="10.62% at $358">
     <g>
-     <use xlink:href="#m2617d95322" x="510.213895" y="187.000428" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="510.213895" y="187.000428" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-2-5" class="pop" style="--d:3.10s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="14.40% at $459">
+   <g id="dot-ffmpeg-2-5" class="pop settle-fill" style="--d:3.10s;--e:5.61s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="14.40% at $459">
     <g>
-     <use xlink:href="#m2617d95322" x="530.522087" y="159.864392" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="530.522087" y="159.864392" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="14.80% at $577">
+   <g id="dot-ffmpeg-2-6" class="pop settle-fill" style="--d:3.80s;--e:5.73s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="14.80% at $577">
     <g>
-     <use xlink:href="#m2617d95322" x="549.012039" y="156.992854" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="549.012039" y="156.992854" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="seg-ffmpeg-4-1" class="draw" style="--d:0.45s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ffmpeg-4-1" class="draw vanish" style="--d:0.45s;--e:4.86s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 380.709804 142.132643 
 L 445.079513 141.414758 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-4-2" class="draw" style="--d:1.15s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ffmpeg-4-2" class="draw vanish" style="--d:1.15s;--e:5.19s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 445.079513 141.414758 
 L 486.88188 140.481509 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-4-3" class="draw" style="--d:1.85s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ffmpeg-4-3" class="draw vanish" style="--d:1.85s;--e:5.43s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 486.88188 140.481509 
 L 517.889022 138.327855 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-4-4" class="draw" style="--d:2.55s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ffmpeg-4-4" class="draw vanish" style="--d:2.55s;--e:5.59s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 517.889022 138.327855 
 L 537.97301 138.327855 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-4-5" class="draw" style="--d:3.25s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ffmpeg-4-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 537.97301 138.327855 
 L 553.719193 138.327855 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ffmpeg-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="16.87% at $73">
+   <g id="dot-ffmpeg-4-2" class="pop settle-fill" style="--d:1.00s;--e:5.06s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="16.97% at $160">
     <g>
-     <use xlink:href="#m30250c2ce0" x="380.709804" y="142.132643" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="445.079513" y="141.414758" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="16.97% at $160">
+   <g id="dot-ffmpeg-4-3" class="pop settle-fill" style="--d:1.70s;--e:5.33s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="17.10% at $268">
     <g>
-     <use xlink:href="#m30250c2ce0" x="445.079513" y="141.414758" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="486.88188" y="140.481509" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-4-3" class="pop" style="--d:1.70s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="17.10% at $268">
+   <g id="dot-ffmpeg-4-4" class="pop settle-fill" style="--d:2.40s;--e:5.53s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="17.40% at $393">
     <g>
-     <use xlink:href="#m30250c2ce0" x="486.88188" y="140.481509" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="517.889022" y="138.327855" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-4-4" class="pop" style="--d:2.40s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="17.40% at $393">
+   <g id="dot-ffmpeg-4-5" class="pop settle-fill" style="--d:3.10s;--e:5.65s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="17.40% at $504">
     <g>
-     <use xlink:href="#m30250c2ce0" x="517.889022" y="138.327855" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="537.97301" y="138.327855" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-4-5" class="pop" style="--d:3.10s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="17.40% at $504">
+   <g id="dot-ffmpeg-4-6" class="pop settle-fill" style="--d:3.80s;--e:5.76s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="17.40% at $611">
     <g>
-     <use xlink:href="#m30250c2ce0" x="537.97301" y="138.327855" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="553.719193" y="138.327855" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-4-6" class="pop" style="--d:3.80s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="17.40% at $611">
-    <g>
-     <use xlink:href="#m30250c2ce0" x="553.719193" y="138.327855" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-ffmpeg-8-1" class="draw" style="--d:0.45s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ffmpeg-8-1" class="draw vanish" style="--d:0.45s;--e:4.96s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 401.833886 120.165375 
 L 455.621342 119.734645 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-8-2" class="draw" style="--d:1.15s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ffmpeg-8-2" class="draw vanish" style="--d:1.15s;--e:5.23s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 455.621342 119.734645 
 L 487.301314 118.801395 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-8-3" class="draw" style="--d:1.85s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ffmpeg-8-3" class="draw vanish" style="--d:1.85s;--e:5.42s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 487.301314 118.801395 
 L 514.929841 118.514241 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-8-4" class="draw" style="--d:2.55s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ffmpeg-8-4" class="draw vanish" style="--d:2.55s;--e:5.58s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 514.929841 118.514241 
 L 536.86712 117.078472 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-8-5" class="draw" style="--d:3.25s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ffmpeg-8-5" class="draw vanish" style="--d:3.25s;--e:5.70s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 536.86712 117.078472 
 L 554.251579 115.714491 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ffmpeg-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="19.93% at $94">
+   <g id="dot-ffmpeg-8-1" class="pop settle-fill" style="--d:0.30s;--e:4.78s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="19.93% at $94">
+    <defs>
+     <path id="mfca8e108f9" d="M 0 2.75 
+C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
+C 2.460243 1.428845 2.75 0.729309 2.75 0 
+C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
+C 1.428845 -2.460243 0.729309 -2.75 0 -2.75 
+C -0.729309 -2.75 -1.428845 -2.460243 -1.944544 -1.944544 
+C -2.460243 -1.428845 -2.75 -0.729309 -2.75 0 
+C -2.75 0.729309 -2.460243 1.428845 -1.944544 1.944544 
+C -1.428845 2.460243 -0.729309 2.75 0 2.75 
+z
+" style="stroke: #ffffff; stroke-width: 0.8"/>
+    </defs>
     <g>
-     <use xlink:href="#m0dda95f11a" x="401.833886" y="120.165375" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="401.833886" y="120.165375" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="19.99% at $183">
+   <g id="dot-ffmpeg-8-2" class="pop settle-fill" style="--d:1.00s;--e:5.13s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="19.99% at $183">
     <g>
-     <use xlink:href="#m0dda95f11a" x="455.621342" y="119.734645" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="455.621342" y="119.734645" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="20.12% at $270">
+   <g id="dot-ffmpeg-8-3" class="pop settle-fill" style="--d:1.70s;--e:5.33s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="20.12% at $270">
     <g>
-     <use xlink:href="#m0dda95f11a" x="487.301314" y="118.801395" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="487.301314" y="118.801395" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="20.16% at $379">
+   <g id="dot-ffmpeg-8-4" class="pop settle-fill" style="--d:2.40s;--e:5.51s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="20.16% at $379">
     <g>
-     <use xlink:href="#m0dda95f11a" x="514.929841" y="118.514241" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="514.929841" y="118.514241" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="20.36% at $497">
+   <g id="dot-ffmpeg-8-5" class="pop settle-fill" style="--d:3.10s;--e:5.65s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="20.36% at $497">
     <g>
-     <use xlink:href="#m0dda95f11a" x="536.86712" y="117.078472" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="536.86712" y="117.078472" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="20.55% at $615">
+   <g id="dot-ffmpeg-8-6" class="pop settle-fill" style="--d:3.80s;--e:5.76s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="20.55% at $615">
     <g>
-     <use xlink:href="#m0dda95f11a" x="554.251579" y="115.714491" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="554.251579" y="115.714491" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="seg-ffmpeg-16-1" class="draw" style="--d:0.45s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ffmpeg-16-1" class="draw vanish" style="--d:0.45s;--e:4.96s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 398.310797 108.607434 
 L 460.846281 94.895839 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-16-2" class="draw" style="--d:1.15s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ffmpeg-16-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 460.846281 94.895839 
 L 499.252952 91.162839 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-16-3" class="draw" style="--d:1.85s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ffmpeg-16-3" class="draw vanish" style="--d:1.85s;--e:5.49s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 499.252952 91.162839 
 L 525.97952 87.86057 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-16-4" class="draw" style="--d:2.55s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ffmpeg-16-4" class="draw vanish" style="--d:2.55s;--e:5.64s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 525.97952 87.86057 
 L 545.53271 86.209436 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ffmpeg-16-5" class="draw" style="--d:3.25s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ffmpeg-16-5" class="draw vanish" style="--d:3.25s;--e:5.75s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 545.53271 86.209436 
 L 560.319608 81.256032 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ffmpeg-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="21.54% at $90">
+   <g id="front-ffmpeg-0" class="draw" style="--d:4.65s;--t:0.11s">
+    <path pathLength="1" d="M 380.709804 142.132643 
+L 398.310797 108.607434 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ffmpeg-1" class="draw" style="--d:4.76s;--t:0.40s">
+    <path pathLength="1" d="M 398.310797 108.607434 
+L 460.846281 94.895839 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ffmpeg-2" class="draw" style="--d:5.16s;--t:0.25s">
+    <path pathLength="1" d="M 460.846281 94.895839 
+L 499.252952 91.162839 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ffmpeg-3" class="draw" style="--d:5.41s;--t:0.17s">
+    <path pathLength="1" d="M 499.252952 91.162839 
+L 525.97952 87.86057 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ffmpeg-4" class="draw" style="--d:5.58s;--t:0.12s">
+    <path pathLength="1" d="M 525.97952 87.86057 
+L 545.53271 86.209436 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ffmpeg-5" class="draw" style="--d:5.70s;--t:0.09s">
+    <path pathLength="1" d="M 545.53271 86.209436 
+L 560.319608 81.256032 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="dot-ffmpeg-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="16.87% at $73" data-f="1">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="398.310797" y="108.607434" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m1132776632" x="380.709804" y="142.132643" style="fill: #25ab82; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-16-2" class="pop" style="--d:1.00s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="23.45% at $195">
+   <g id="dot-ffmpeg-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="21.54% at $90" data-f="1">
+    <defs>
+     <path id="m8b389eb7aa" d="M 0 2.75 
+C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
+C 2.460243 1.428845 2.75 0.729309 2.75 0 
+C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
+C 1.428845 -2.460243 0.729309 -2.75 0 -2.75 
+C -0.729309 -2.75 -1.428845 -2.460243 -1.944544 -1.944544 
+C -2.460243 -1.428845 -2.75 -0.729309 -2.75 0 
+C -2.75 0.729309 -2.460243 1.428845 -1.944544 1.944544 
+C -1.428845 2.460243 -0.729309 2.75 0 2.75 
+z
+" style="stroke: #ffffff; stroke-width: 0.8"/>
+    </defs>
     <g>
-     <use xlink:href="#mdd1fbc4799" x="460.846281" y="94.895839" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m8b389eb7aa" x="398.310797" y="108.607434" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-16-3" class="pop" style="--d:1.70s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="23.97% at $313">
+   <g id="dot-ffmpeg-16-2" class="pop" style="--d:1.00s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="23.45% at $195" data-f="1">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="499.252952" y="91.162839" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m8b389eb7aa" x="460.846281" y="94.895839" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-16-4" class="pop" style="--d:2.40s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="24.43% at $434">
+   <g id="dot-ffmpeg-16-3" class="pop" style="--d:1.70s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="23.97% at $313" data-f="1">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="525.97952" y="87.86057" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m8b389eb7aa" x="499.252952" y="91.162839" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-16-5" class="pop" style="--d:3.10s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="24.66% at $553">
+   <g id="dot-ffmpeg-16-4" class="pop" style="--d:2.40s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="24.43% at $434" data-f="1">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="545.53271" y="86.209436" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m8b389eb7aa" x="525.97952" y="87.86057" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ffmpeg-16-6" class="pop" style="--d:3.80s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="25.35% at $663">
+   <g id="dot-ffmpeg-16-5" class="pop" style="--d:3.10s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="24.66% at $553" data-f="1">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="560.319608" y="81.256032" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m8b389eb7aa" x="545.53271" y="86.209436" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ffmpeg-16-6" class="pop" style="--d:3.80s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="25.35% at $663" data-f="1">
+    <g>
+     <use xlink:href="#m8b389eb7aa" x="560.319608" y="81.256032" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
@@ -2197,6 +2332,22 @@ L 889.2 47.8744
 L 673.338431 47.8744 
 z
 " style="fill: #ffffff"/>
+   </g>
+   <g id="shade-gromacs" class="wipe" style="--d:4.75s;--t:1.14s">
+    <path d="M 693.250891 191.451313 
+L 693.250891 185.875742 
+L 698.089581 180.443749 
+L 704.179294 119.543209 
+L 762.614956 71.062071 
+L 792.574834 64.290027 
+L 823.287751 63.883226 
+L 847.528402 62.136373 
+L 865.43317 60.796322 
+L 868.160951 51.296316 
+L 889.2 51.296316 
+L 889.2 191.451313 
+z
+" style="fill: #f3f2ef"/>
    </g>
    <g id="matplotlib.axis_5">
     <g id="xtick_7">
@@ -2367,59 +2518,59 @@ z
      </g>
     </g>
    </g>
-   <g id="seg-gromacs-1-1" class="draw" style="--d:0.45s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-gromacs-1-1" class="draw vanish" style="--d:0.45s;--e:4.95s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 697.440588 191.09237 
 L 760.083164 162.209481 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-1-2" class="draw" style="--d:1.15s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-gromacs-1-2" class="draw vanish" style="--d:1.15s;--e:5.25s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 760.083164 162.209481 
 L 798.239587 161.443738 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-1-3" class="draw" style="--d:1.85s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-gromacs-1-3" class="draw vanish" style="--d:1.85s;--e:5.44s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 798.239587 161.443738 
 L 825.259018 158.332905 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-1-4" class="draw" style="--d:2.55s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-gromacs-1-4" class="draw vanish" style="--d:2.55s;--e:5.58s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 825.259018 158.332905 
 L 848.956411 147.85179 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-1-5" class="draw" style="--d:3.25s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-gromacs-1-5" class="draw vanish" style="--d:3.25s;--e:5.70s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 848.956411 147.85179 
 L 865.741881 141.845489 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="dot-gromacs-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#440154" data-v="30.15% at $92">
+   <g id="dot-gromacs-1-1" class="pop settle-fill" style="--d:0.30s;--e:4.77s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="30.15% at $92">
     <g>
-     <use xlink:href="#m15037dc74c" x="697.440588" y="191.09237" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="697.440588" y="191.09237" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-1-2" class="pop" style="--d:1.00s" data-s="1" data-l="1 agent" data-c="#440154" data-v="42.22% at $185">
+   <g id="dot-gromacs-1-2" class="pop settle-fill" style="--d:1.00s;--e:5.14s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="42.22% at $185">
     <g>
-     <use xlink:href="#m15037dc74c" x="760.083164" y="162.209481" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="760.083164" y="162.209481" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-1-3" class="pop" style="--d:1.70s" data-s="1" data-l="1 agent" data-c="#440154" data-v="42.54% at $284">
+   <g id="dot-gromacs-1-3" class="pop settle-fill" style="--d:1.70s;--e:5.36s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="42.54% at $284">
     <g>
-     <use xlink:href="#m15037dc74c" x="798.239587" y="161.443738" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="798.239587" y="161.443738" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-1-4" class="pop" style="--d:2.40s" data-s="1" data-l="1 agent" data-c="#440154" data-v="43.84% at $384">
+   <g id="dot-gromacs-1-4" class="pop settle-fill" style="--d:2.40s;--e:5.51s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="43.84% at $384">
     <g>
-     <use xlink:href="#m15037dc74c" x="825.259018" y="158.332905" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="825.259018" y="158.332905" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-1-5" class="pop" style="--d:3.10s" data-s="1" data-l="1 agent" data-c="#440154" data-v="48.22% at $501">
+   <g id="dot-gromacs-1-5" class="pop settle-fill" style="--d:3.10s;--e:5.65s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="48.22% at $501">
     <g>
-     <use xlink:href="#m15037dc74c" x="848.956411" y="147.85179" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="848.956411" y="147.85179" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-1-6" class="pop" style="--d:3.80s" data-s="1" data-l="1 agent" data-c="#440154" data-v="50.73% at $605">
+   <g id="dot-gromacs-1-6" class="pop settle-fill" style="--d:3.80s;--e:5.75s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="50.73% at $605">
     <g>
-     <use xlink:href="#m15037dc74c" x="865.741881" y="141.845489" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="865.741881" y="141.845489" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="patch_7">
@@ -2427,30 +2578,30 @@ L 865.741881 141.845489
 L 889.2 191.451313 
 " style="fill: none; stroke: #c9c8c3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="seg-gromacs-2-1" class="draw" style="--d:0.45s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-gromacs-2-1" class="draw vanish" style="--d:0.45s;--e:4.95s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 693.250891 185.875742 
 L 761.398402 165.51175 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-2-2" class="draw" style="--d:1.15s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-gromacs-2-2" class="draw vanish" style="--d:1.15s;--e:5.26s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 761.398402 165.51175 
 L 800.175761 159.505449 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-2-3" class="draw" style="--d:1.85s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-gromacs-2-3" class="draw vanish" style="--d:1.85s;--e:5.46s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 800.175761 159.505449 
 L 829.92543 153.092347 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-2-4" class="draw" style="--d:2.55s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-gromacs-2-4" class="draw vanish" style="--d:2.55s;--e:5.60s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 829.92543 153.092347 
 L 849.485192 151.728367 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-2-5" class="draw" style="--d:3.25s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-gromacs-2-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 849.485192 151.728367 
 L 868.160951 51.296316 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
    <g id="text_27">
     <!-- gromacs -->
@@ -2464,199 +2615,252 @@ L 868.160951 51.296316
      <use xlink:href="#DejaVuSans-Bold-56" transform="translate(420.5625 0)"/>
     </g>
    </g>
-   <g id="dot-gromacs-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="32.33% at $88">
+   <g id="dot-gromacs-2-2" class="pop settle-fill" style="--d:1.00s;--e:5.14s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="40.84% at $188">
     <g>
-     <use xlink:href="#m2617d95322" x="693.250891" y="185.875742" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="761.398402" y="165.51175" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-2-2" class="pop" style="--d:1.00s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="40.84% at $188">
+   <g id="dot-gromacs-2-3" class="pop settle-fill" style="--d:1.70s;--e:5.37s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="43.35% at $290">
     <g>
-     <use xlink:href="#m2617d95322" x="761.398402" y="165.51175" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="800.175761" y="159.505449" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-2-3" class="pop" style="--d:1.70s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="43.35% at $290">
+   <g id="dot-gromacs-2-4" class="pop settle-fill" style="--d:2.40s;--e:5.54s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="46.03% at $405">
     <g>
-     <use xlink:href="#m2617d95322" x="800.175761" y="159.505449" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="829.92543" y="153.092347" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-2-4" class="pop" style="--d:2.40s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="46.03% at $405">
+   <g id="dot-gromacs-2-5" class="pop settle-fill" style="--d:3.10s;--e:5.66s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="46.60% at $504">
     <g>
-     <use xlink:href="#m2617d95322" x="829.92543" y="153.092347" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="849.485192" y="151.728367" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-2-5" class="pop" style="--d:3.10s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="46.60% at $504">
-    <g>
-     <use xlink:href="#m2617d95322" x="849.485192" y="151.728367" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-gromacs-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="88.57% at $622">
-    <g>
-     <use xlink:href="#m2617d95322" x="868.160951" y="51.296316" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-gromacs-4-1" class="draw" style="--d:0.45s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-gromacs-4-1" class="draw vanish" style="--d:0.45s;--e:4.95s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 694.01182 186.641486 
 L 761.426883 174.030647 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-4-2" class="draw" style="--d:1.15s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-gromacs-4-2" class="draw vanish" style="--d:1.15s;--e:5.26s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 761.426883 174.030647 
 L 800.904473 154.8392 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-4-3" class="draw" style="--d:1.85s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-gromacs-4-3" class="draw vanish" style="--d:1.85s;--e:5.46s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 800.904473 154.8392 
 L 830.952591 152.709476 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-4-4" class="draw" style="--d:2.55s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-gromacs-4-4" class="draw vanish" style="--d:2.55s;--e:5.61s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 830.952591 152.709476 
 L 851.553975 152.709476 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-4-5" class="draw" style="--d:3.25s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-gromacs-4-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 851.553975 152.709476 
 L 867.025771 152.326604 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="dot-gromacs-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="32.01% at $88">
+   <g id="dot-gromacs-4-1" class="pop settle-fill" style="--d:0.30s;--e:4.75s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="32.01% at $88">
     <g>
-     <use xlink:href="#m30250c2ce0" x="694.01182" y="186.641486" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="694.01182" y="186.641486" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="37.28% at $188">
+   <g id="dot-gromacs-4-2" class="pop settle-fill" style="--d:1.00s;--e:5.14s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="37.28% at $188">
     <g>
-     <use xlink:href="#m30250c2ce0" x="761.426883" y="174.030647" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="761.426883" y="174.030647" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-4-3" class="pop" style="--d:1.70s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="45.30% at $293">
+   <g id="dot-gromacs-4-3" class="pop settle-fill" style="--d:1.70s;--e:5.37s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="45.30% at $293">
     <g>
-     <use xlink:href="#m30250c2ce0" x="800.904473" y="154.8392" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="800.904473" y="154.8392" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-4-4" class="pop" style="--d:2.40s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="46.19% at $410">
+   <g id="dot-gromacs-4-4" class="pop settle-fill" style="--d:2.40s;--e:5.55s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="46.19% at $410">
     <g>
-     <use xlink:href="#m30250c2ce0" x="830.952591" y="152.709476" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="830.952591" y="152.709476" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-4-5" class="pop" style="--d:3.10s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="46.19% at $516">
+   <g id="dot-gromacs-4-5" class="pop settle-fill" style="--d:3.10s;--e:5.67s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="46.19% at $516">
     <g>
-     <use xlink:href="#m30250c2ce0" x="851.553975" y="152.709476" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="851.553975" y="152.709476" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-4-6" class="pop" style="--d:3.80s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="46.35% at $614">
+   <g id="dot-gromacs-4-6" class="pop settle-fill" style="--d:3.80s;--e:5.76s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="46.35% at $614">
     <g>
-     <use xlink:href="#m30250c2ce0" x="867.025771" y="152.326604" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="867.025771" y="152.326604" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="seg-gromacs-8-1" class="draw" style="--d:0.45s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-gromacs-8-1" class="draw vanish" style="--d:0.45s;--e:4.98s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 704.179294 119.543209 
 L 762.614956 71.062071 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-8-2" class="draw" style="--d:1.15s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-gromacs-8-2" class="draw vanish" style="--d:1.15s;--e:5.24s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 762.614956 71.062071 
 L 792.574834 64.290027 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-8-3" class="draw" style="--d:1.85s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-gromacs-8-3" class="draw vanish" style="--d:1.85s;--e:5.41s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 792.574834 64.290027 
 L 823.287751 63.883226 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-8-4" class="draw" style="--d:2.55s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-gromacs-8-4" class="draw vanish" style="--d:2.55s;--e:5.57s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 823.287751 63.883226 
 L 847.528402 62.136373 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-8-5" class="draw" style="--d:3.25s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-gromacs-8-5" class="draw vanish" style="--d:3.25s;--e:5.70s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 847.528402 62.136373 
 L 865.43317 60.796322 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="dot-gromacs-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="60.05% at $99">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="704.179294" y="119.543209" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-gromacs-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="80.31% at $191">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="762.614956" y="71.062071" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-gromacs-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="83.14% at $267">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="792.574834" y="64.290027" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-gromacs-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="83.31% at $376">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="823.287751" y="63.883226" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-gromacs-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="84.04% at $493">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="847.528402" y="62.136373" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-gromacs-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="84.60% at $603">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="865.43317" y="60.796322" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-gromacs-16-1" class="draw" style="--d:0.45s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-gromacs-16-1" class="draw vanish" style="--d:0.45s;--e:4.97s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 698.089581 180.443749 
 L 765.42247 169.579763 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-16-2" class="draw" style="--d:1.15s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-gromacs-16-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 765.42247 169.579763 
 L 806.093115 106.740934 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-16-3" class="draw" style="--d:1.85s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-gromacs-16-3" class="draw vanish" style="--d:1.85s;--e:5.49s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 806.093115 106.740934 
 L 835.109201 92.000371 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-16-4" class="draw" style="--d:2.55s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-gromacs-16-4" class="draw vanish" style="--d:2.55s;--e:5.63s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 835.109201 92.000371 
 L 855.737921 82.907167 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-gromacs-16-5" class="draw" style="--d:3.25s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-gromacs-16-5" class="draw vanish" style="--d:3.25s;--e:5.73s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 855.737921 82.907167 
 L 869.28754 81.160314 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="dot-gromacs-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="34.60% at $92">
+   <g id="dot-gromacs-16-2" class="pop settle-fill" style="--d:1.00s;--e:5.17s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="39.14% at $197">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="698.089581" y="180.443749" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="765.42247" y="169.579763" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-16-2" class="pop" style="--d:1.00s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="39.14% at $197">
+   <g id="dot-gromacs-16-3" class="pop settle-fill" style="--d:1.70s;--e:5.40s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="65.40% at $310">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="765.42247" y="169.579763" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="806.093115" y="106.740934" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-16-3" class="pop" style="--d:1.70s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="65.40% at $310">
+   <g id="dot-gromacs-16-4" class="pop settle-fill" style="--d:2.40s;--e:5.57s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="71.56% at $429">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="806.093115" y="106.740934" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="835.109201" y="92.000371" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-16-4" class="pop" style="--d:2.40s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="71.56% at $429">
+   <g id="dot-gromacs-16-5" class="pop settle-fill" style="--d:3.10s;--e:5.69s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="75.36% at $541">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="835.109201" y="92.000371" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="855.737921" y="82.907167" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-16-5" class="pop" style="--d:3.10s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="75.36% at $541">
+   <g id="dot-gromacs-16-6" class="pop settle-fill" style="--d:3.80s;--e:5.77s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="76.09% at $630">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="855.737921" y="82.907167" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="869.28754" y="81.160314" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-gromacs-16-6" class="pop" style="--d:3.80s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="76.09% at $630">
+   <g id="front-gromacs-0" class="draw" style="--d:4.75s;--t:0.03s">
+    <path pathLength="1" d="M 693.250891 185.875742 
+L 698.089581 180.443749 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-gromacs-1" class="draw" style="--d:4.78s;--t:0.04s">
+    <path pathLength="1" d="M 698.089581 180.443749 
+L 704.179294 119.543209 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-gromacs-2" class="draw" style="--d:4.81s;--t:0.34s">
+    <path pathLength="1" d="M 704.179294 119.543209 
+L 762.614956 71.062071 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-gromacs-3" class="draw" style="--d:5.15s;--t:0.17s">
+    <path pathLength="1" d="M 762.614956 71.062071 
+L 792.574834 64.290027 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-gromacs-4" class="draw" style="--d:5.32s;--t:0.18s">
+    <path pathLength="1" d="M 792.574834 64.290027 
+L 823.287751 63.883226 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-gromacs-5" class="draw" style="--d:5.50s;--t:0.14s">
+    <path pathLength="1" d="M 823.287751 63.883226 
+L 847.528402 62.136373 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-gromacs-6" class="draw" style="--d:5.64s;--t:0.10s">
+    <path pathLength="1" d="M 847.528402 62.136373 
+L 865.43317 60.796322 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-gromacs-7" class="draw" style="--d:5.75s;--t:0.02s">
+    <path pathLength="1" d="M 865.43317 60.796322 
+L 868.160951 51.296316 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="dot-gromacs-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="32.33% at $88" data-f="1">
+    <defs>
+     <path id="me253a3a969" d="M 0 2.75 
+C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
+C 2.460243 1.428845 2.75 0.729309 2.75 0 
+C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
+C 1.428845 -2.460243 0.729309 -2.75 0 -2.75 
+C -0.729309 -2.75 -1.428845 -2.460243 -1.944544 -1.944544 
+C -2.460243 -1.428845 -2.75 -0.729309 -2.75 0 
+C -2.75 0.729309 -2.460243 1.428845 -1.944544 1.944544 
+C -1.428845 2.460243 -0.729309 2.75 0 2.75 
+z
+" style="stroke: #ffffff; stroke-width: 0.8"/>
+    </defs>
     <g>
-     <use xlink:href="#mdd1fbc4799" x="869.28754" y="81.160314" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#me253a3a969" x="693.250891" y="185.875742" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="88.57% at $622" data-f="1">
+    <g>
+     <use xlink:href="#me253a3a969" x="868.160951" y="51.296316" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="60.05% at $99" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="704.179294" y="119.543209" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="80.31% at $191" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="762.614956" y="71.062071" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="83.14% at $267" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="792.574834" y="64.290027" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="83.31% at $376" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="823.287751" y="63.883226" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="84.04% at $493" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="847.528402" y="62.136373" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="84.60% at $603" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="865.43317" y="60.796322" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-gromacs-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="34.60% at $92" data-f="1">
+    <g>
+     <use xlink:href="#m8b389eb7aa" x="698.089581" y="180.443749" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
@@ -2668,6 +2872,21 @@ L 267.69098 278.5144
 L 51.829412 278.5144 
 z
 " style="fill: #ffffff"/>
+   </g>
+   <g id="shade-pandoc" class="wipe" style="--d:4.68s;--t:1.29s">
+    <path d="M 69.650886 422.091313 
+L 69.650886 404.747221 
+L 84.199961 373.246447 
+L 127.863635 369.341155 
+L 143.50178 351.221748 
+L 177.752513 343.238872 
+L 203.184519 333.159773 
+L 222.010252 330.230804 
+L 238.888619 329.225765 
+L 267.69098 329.225765 
+L 267.69098 422.091313 
+z
+" style="fill: #f3f2ef"/>
    </g>
    <g id="matplotlib.axis_7">
     <g id="xtick_10">
@@ -2819,59 +3038,59 @@ L 267.69098 278.5144
      </g>
     </g>
    </g>
-   <g id="seg-pandoc-1-1" class="draw" style="--d:0.45s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-pandoc-1-1" class="draw vanish" style="--d:0.45s;--e:4.96s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 81.207136 413.27569 
 L 143.266377 387.77643 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-1-2" class="draw" style="--d:1.15s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-pandoc-1-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 143.266377 387.77643 
 L 179.77319 367.905386 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-1-3" class="draw" style="--d:1.85s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-pandoc-1-3" class="draw vanish" style="--d:1.85s;--e:5.47s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 179.77319 367.905386 
 L 202.037591 362.679186 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-1-4" class="draw" style="--d:2.55s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-pandoc-1-4" class="draw vanish" style="--d:2.55s;--e:5.60s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 202.037591 362.679186 
 L 220.985286 362.047448 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-1-5" class="draw" style="--d:3.25s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-pandoc-1-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 220.985286 362.047448 
 L 234.722204 357.596563 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="dot-pandoc-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#440154" data-v="53.07% at $89">
+   <g id="dot-pandoc-1-1" class="pop settle-fill" style="--d:0.30s;--e:4.75s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="53.07% at $89">
     <g>
-     <use xlink:href="#m15037dc74c" x="81.207136" y="413.27569" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="81.207136" y="413.27569" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-1-2" class="pop" style="--d:1.00s" data-s="1" data-l="1 agent" data-c="#440154" data-v="61.95% at $193">
+   <g id="dot-pandoc-1-2" class="pop settle-fill" style="--d:1.00s;--e:5.16s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="61.95% at $193">
     <g>
-     <use xlink:href="#m15037dc74c" x="143.266377" y="387.77643" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="143.266377" y="387.77643" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-1-3" class="pop" style="--d:1.70s" data-s="1" data-l="1 agent" data-c="#440154" data-v="68.87% at $305">
+   <g id="dot-pandoc-1-3" class="pop settle-fill" style="--d:1.70s;--e:5.39s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="68.87% at $305">
     <g>
-     <use xlink:href="#m15037dc74c" x="179.77319" y="367.905386" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="179.77319" y="367.905386" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-1-4" class="pop" style="--d:2.40s" data-s="1" data-l="1 agent" data-c="#440154" data-v="70.69% at $403">
+   <g id="dot-pandoc-1-4" class="pop settle-fill" style="--d:2.40s;--e:5.54s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="70.69% at $403">
     <g>
-     <use xlink:href="#m15037dc74c" x="202.037591" y="362.679186" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="202.037591" y="362.679186" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-1-5" class="pop" style="--d:3.10s" data-s="1" data-l="1 agent" data-c="#440154" data-v="70.91% at $511">
+   <g id="dot-pandoc-1-5" class="pop settle-fill" style="--d:3.10s;--e:5.66s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="70.91% at $511">
     <g>
-     <use xlink:href="#m15037dc74c" x="220.985286" y="362.047448" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="220.985286" y="362.047448" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-1-6" class="pop" style="--d:3.80s" data-s="1" data-l="1 agent" data-c="#440154" data-v="72.46% at $607">
+   <g id="dot-pandoc-1-6" class="pop settle-fill" style="--d:3.80s;--e:5.75s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="72.46% at $607">
     <g>
-     <use xlink:href="#m15037dc74c" x="234.722204" y="357.596563" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="234.722204" y="357.596563" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="patch_9">
@@ -2879,30 +3098,30 @@ L 234.722204 357.596563
 L 267.69098 422.091313 
 " style="fill: none; stroke: #c9c8c3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="seg-pandoc-2-1" class="draw" style="--d:0.45s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-pandoc-2-1" class="draw vanish" style="--d:0.45s;--e:4.97s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 84.199961 373.246447 
 L 145.291912 359.147194 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-2-2" class="draw" style="--d:1.15s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-pandoc-2-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 145.291912 359.147194 
 L 177.752513 343.238872 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-2-3" class="draw" style="--d:1.85s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-pandoc-2-3" class="draw vanish" style="--d:1.85s;--e:5.46s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 177.752513 343.238872 
 L 203.184519 333.159773 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-2-4" class="draw" style="--d:2.55s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-pandoc-2-4" class="draw vanish" style="--d:2.55s;--e:5.61s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 203.184519 333.159773 
 L 222.010252 330.230804 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-2-5" class="draw" style="--d:3.25s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-pandoc-2-5" class="draw vanish" style="--d:3.25s;--e:5.72s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 222.010252 330.230804 
 L 238.888619 329.225765 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
    <g id="text_36">
     <!-- pandoc -->
@@ -2915,199 +3134,234 @@ L 238.888619 329.225765
      <use xlink:href="#DejaVuSans-Bold-46" transform="translate(350.53125 0)"/>
     </g>
    </g>
-   <g id="dot-pandoc-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="67.01% at $92">
+   <g id="dot-pandoc-2-2" class="pop settle-fill" style="--d:1.00s;--e:5.17s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="71.92% at $198">
     <g>
-     <use xlink:href="#m2617d95322" x="84.199961" y="373.246447" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="145.291912" y="359.147194" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-2-2" class="pop" style="--d:1.00s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="71.92% at $198">
-    <g>
-     <use xlink:href="#m2617d95322" x="145.291912" y="359.147194" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-pandoc-2-3" class="pop" style="--d:1.70s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="77.46% at $297">
-    <g>
-     <use xlink:href="#m2617d95322" x="177.752513" y="343.238872" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-pandoc-2-4" class="pop" style="--d:2.40s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="80.97% at $409">
-    <g>
-     <use xlink:href="#m2617d95322" x="203.184519" y="333.159773" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-pandoc-2-5" class="pop" style="--d:3.10s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="81.99% at $518">
-    <g>
-     <use xlink:href="#m2617d95322" x="222.010252" y="330.230804" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-pandoc-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="82.34% at $639">
-    <g>
-     <use xlink:href="#m2617d95322" x="238.888619" y="329.225765" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-pandoc-4-1" class="draw" style="--d:0.45s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-pandoc-4-1" class="draw vanish" style="--d:0.45s;--e:4.97s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 85.480724 393.404645 
 L 143.50178 351.221748 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-4-2" class="draw" style="--d:1.15s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-pandoc-4-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 143.50178 351.221748 
 L 179.83601 350.101849 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-4-3" class="draw" style="--d:1.85s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-pandoc-4-3" class="draw vanish" style="--d:1.85s;--e:5.48s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 179.83601 350.101849 
 L 207.460774 348.780941 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-4-4" class="draw" style="--d:2.55s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-pandoc-4-4" class="draw vanish" style="--d:2.55s;--e:5.64s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 207.460774 348.780941 
 L 226.725801 348.72351 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-4-5" class="draw" style="--d:3.25s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-pandoc-4-5" class="draw vanish" style="--d:3.25s;--e:5.75s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 226.725801 348.72351 
 L 241.997553 344.100334 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="dot-pandoc-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="59.99% at $94">
+   <g id="dot-pandoc-4-1" class="pop settle-fill" style="--d:0.30s;--e:4.78s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="59.99% at $94">
     <g>
-     <use xlink:href="#m30250c2ce0" x="85.480724" y="393.404645" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="85.480724" y="393.404645" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="74.68% at $194">
+   <g id="dot-pandoc-4-3" class="pop settle-fill" style="--d:1.70s;--e:5.39s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="75.07% at $305">
     <g>
-     <use xlink:href="#m30250c2ce0" x="143.50178" y="351.221748" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="179.83601" y="350.101849" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-4-3" class="pop" style="--d:1.70s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="75.07% at $305">
+   <g id="dot-pandoc-4-4" class="pop settle-fill" style="--d:2.40s;--e:5.57s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="75.53% at $431">
     <g>
-     <use xlink:href="#m30250c2ce0" x="179.83601" y="350.101849" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="207.460774" y="348.780941" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-4-4" class="pop" style="--d:2.40s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="75.53% at $431">
+   <g id="dot-pandoc-4-5" class="pop settle-fill" style="--d:3.10s;--e:5.70s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="75.55% at $549">
     <g>
-     <use xlink:href="#m30250c2ce0" x="207.460774" y="348.780941" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="226.725801" y="348.72351" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-4-5" class="pop" style="--d:3.10s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="75.55% at $549">
+   <g id="dot-pandoc-4-6" class="pop settle-fill" style="--d:3.80s;--e:5.80s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="77.16% at $665">
     <g>
-     <use xlink:href="#m30250c2ce0" x="226.725801" y="348.72351" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="241.997553" y="344.100334" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-4-6" class="pop" style="--d:3.80s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="77.16% at $665">
-    <g>
-     <use xlink:href="#m30250c2ce0" x="241.997553" y="344.100334" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-pandoc-8-1" class="draw" style="--d:0.45s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-pandoc-8-1" class="draw vanish" style="--d:0.45s;--e:4.87s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 69.650886 404.747221 
 L 127.863635 369.341155 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-8-2" class="draw" style="--d:1.15s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-pandoc-8-2" class="draw vanish" style="--d:1.15s;--e:5.19s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 127.863635 369.341155 
 L 169.405848 355.184471 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-8-3" class="draw" style="--d:1.85s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-pandoc-8-3" class="draw vanish" style="--d:1.85s;--e:5.42s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 169.405848 355.184471 
 L 197.265096 348.953233 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-8-4" class="draw" style="--d:2.55s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-pandoc-8-4" class="draw vanish" style="--d:2.55s;--e:5.58s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 197.265096 348.953233 
 L 219.09533 339.879172 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-8-5" class="draw" style="--d:3.25s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-pandoc-8-5" class="draw vanish" style="--d:3.25s;--e:5.69s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 219.09533 339.879172 
 L 232.327055 338.701842 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="dot-pandoc-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="56.04% at $77">
+   <g id="dot-pandoc-8-3" class="pop settle-fill" style="--d:1.70s;--e:5.33s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="73.30% at $268">
     <g>
-     <use xlink:href="#m0dda95f11a" x="69.650886" y="404.747221" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="169.405848" y="355.184471" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="68.37% at $159">
+   <g id="dot-pandoc-8-4" class="pop settle-fill" style="--d:2.40s;--e:5.51s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="75.47% at $380">
     <g>
-     <use xlink:href="#m0dda95f11a" x="127.863635" y="369.341155" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="197.265096" y="348.953233" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="73.30% at $268">
+   <g id="dot-pandoc-8-5" class="pop settle-fill" style="--d:3.10s;--e:5.65s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="78.63% at $499">
     <g>
-     <use xlink:href="#m0dda95f11a" x="169.405848" y="355.184471" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="219.09533" y="339.879172" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="75.47% at $380">
+   <g id="dot-pandoc-8-6" class="pop settle-fill" style="--d:3.80s;--e:5.74s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="79.04% at $589">
     <g>
-     <use xlink:href="#m0dda95f11a" x="197.265096" y="348.953233" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="232.327055" y="338.701842" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="78.63% at $499">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="219.09533" y="339.879172" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-pandoc-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="79.04% at $589">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="232.327055" y="338.701842" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-pandoc-16-1" class="draw" style="--d:0.45s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-pandoc-16-1" class="draw vanish" style="--d:0.45s;--e:5.01s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 88.468342 384.100861 
 L 154.243102 358.48674 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-16-2" class="draw" style="--d:1.15s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-pandoc-16-2" class="draw vanish" style="--d:1.15s;--e:5.35s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 154.243102 358.48674 
 L 190.551895 351.537618 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-16-3" class="draw" style="--d:1.85s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-pandoc-16-3" class="draw vanish" style="--d:1.85s;--e:5.55s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 190.551895 351.537618 
 L 216.257584 347.029303 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-16-4" class="draw" style="--d:2.55s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-pandoc-16-4" class="draw vanish" style="--d:2.55s;--e:5.70s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 216.257584 347.029303 
 L 236.453583 343.841895 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-pandoc-16-5" class="draw" style="--d:3.25s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-pandoc-16-5" class="draw vanish" style="--d:3.25s;--e:5.81s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 236.453583 343.841895 
 L 249.869506 338.988996 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="dot-pandoc-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="63.23% at $97">
+   <g id="dot-pandoc-16-1" class="pop settle-fill" style="--d:0.30s;--e:4.80s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="63.23% at $97">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="88.468342" y="384.100861" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="88.468342" y="384.100861" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-16-2" class="pop" style="--d:1.00s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="72.15% at $222">
+   <g id="dot-pandoc-16-2" class="pop settle-fill" style="--d:1.00s;--e:5.23s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="72.15% at $222">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="154.243102" y="358.48674" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="154.243102" y="358.48674" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-16-3" class="pop" style="--d:1.70s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="74.57% at $349">
+   <g id="dot-pandoc-16-3" class="pop settle-fill" style="--d:1.70s;--e:5.46s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="74.57% at $349">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="190.551895" y="351.537618" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="190.551895" y="351.537618" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-16-4" class="pop" style="--d:2.40s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="76.14% at $482">
+   <g id="dot-pandoc-16-4" class="pop settle-fill" style="--d:2.40s;--e:5.63s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="76.14% at $482">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="216.257584" y="347.029303" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="216.257584" y="347.029303" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-16-5" class="pop" style="--d:3.10s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="77.25% at $620">
+   <g id="dot-pandoc-16-5" class="pop settle-fill" style="--d:3.10s;--e:5.76s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="77.25% at $620">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="236.453583" y="343.841895" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="236.453583" y="343.841895" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-pandoc-16-6" class="pop" style="--d:3.80s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="78.94% at $734">
+   <g id="dot-pandoc-16-6" class="pop settle-fill" style="--d:3.80s;--e:5.85s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="78.94% at $734">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="249.869506" y="338.988996" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="249.869506" y="338.988996" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="front-pandoc-0" class="draw" style="--d:4.68s;--t:0.09s">
+    <path pathLength="1" d="M 69.650886 404.747221 
+L 84.199961 373.246447 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-pandoc-1" class="draw" style="--d:4.77s;--t:0.28s">
+    <path pathLength="1" d="M 84.199961 373.246447 
+L 127.863635 369.341155 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-pandoc-2" class="draw" style="--d:5.06s;--t:0.10s">
+    <path pathLength="1" d="M 127.863635 369.341155 
+L 143.50178 351.221748 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-pandoc-3" class="draw" style="--d:5.16s;--t:0.22s">
+    <path pathLength="1" d="M 143.50178 351.221748 
+L 177.752513 343.238872 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-pandoc-4" class="draw" style="--d:5.38s;--t:0.17s">
+    <path pathLength="1" d="M 177.752513 343.238872 
+L 203.184519 333.159773 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-pandoc-5" class="draw" style="--d:5.55s;--t:0.12s">
+    <path pathLength="1" d="M 203.184519 333.159773 
+L 222.010252 330.230804 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-pandoc-6" class="draw" style="--d:5.67s;--t:0.11s">
+    <path pathLength="1" d="M 222.010252 330.230804 
+L 238.888619 329.225765 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="dot-pandoc-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="67.01% at $92" data-f="1">
+    <g>
+     <use xlink:href="#me253a3a969" x="84.199961" y="373.246447" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-pandoc-2-3" class="pop" style="--d:1.70s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="77.46% at $297" data-f="1">
+    <g>
+     <use xlink:href="#me253a3a969" x="177.752513" y="343.238872" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-pandoc-2-4" class="pop" style="--d:2.40s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="80.97% at $409" data-f="1">
+    <g>
+     <use xlink:href="#me253a3a969" x="203.184519" y="333.159773" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-pandoc-2-5" class="pop" style="--d:3.10s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="81.99% at $518" data-f="1">
+    <g>
+     <use xlink:href="#me253a3a969" x="222.010252" y="330.230804" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-pandoc-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="82.34% at $639" data-f="1">
+    <g>
+     <use xlink:href="#me253a3a969" x="238.888619" y="329.225765" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-pandoc-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="74.68% at $194" data-f="1">
+    <g>
+     <use xlink:href="#m1132776632" x="143.50178" y="351.221748" style="fill: #25ab82; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-pandoc-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="56.04% at $77" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="69.650886" y="404.747221" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-pandoc-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="68.37% at $159" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="127.863635" y="369.341155" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
@@ -3119,6 +3373,17 @@ L 578.44549 278.5144
 L 362.583922 278.5144 
 z
 " style="fill: #ffffff"/>
+   </g>
+   <g id="shade-php-src" class="wipe" style="--d:4.72s;--t:1.16s">
+    <path d="M 382.18847 422.091313 
+L 382.18847 380.597585 
+L 390.977934 375.285239 
+L 447.271518 322.018204 
+L 552.652338 289.713399 
+L 578.44549 289.713399 
+L 578.44549 422.091313 
+z
+" style="fill: #f3f2ef"/>
    </g>
    <g id="matplotlib.axis_9">
     <g id="xtick_13">
@@ -3257,59 +3522,54 @@ L 578.44549 278.5144
      </g>
     </g>
    </g>
-   <g id="seg-php-src-1-1" class="draw" style="--d:0.45s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-php-src-1-1" class="draw vanish" style="--d:0.45s;--e:4.92s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 382.18847 380.597585 
 L 448.387373 371.98297 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-1-2" class="draw" style="--d:1.15s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-php-src-1-2" class="draw vanish" style="--d:1.15s;--e:5.24s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 448.387373 371.98297 
 L 489.834593 389.068623 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-1-3" class="draw" style="--d:1.85s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-php-src-1-3" class="draw vanish" style="--d:1.85s;--e:5.43s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 489.834593 389.068623 
 L 514.056069 387.632854 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-1-4" class="draw" style="--d:2.55s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-php-src-1-4" class="draw vanish" style="--d:2.55s;--e:5.57s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 514.056069 387.632854 
 L 535.870194 387.489277 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-1-5" class="draw" style="--d:3.25s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-php-src-1-5" class="draw vanish" style="--d:3.25s;--e:5.68s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 535.870194 387.489277 
 L 552.617738 387.489277 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="dot-php-src-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#440154" data-v="12.89% at $84">
+   <g id="dot-php-src-1-2" class="pop settle-fill" style="--d:1.00s;--e:5.12s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="13.49% at $178">
     <g>
-     <use xlink:href="#m15037dc74c" x="382.18847" y="380.597585" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="448.387373" y="371.98297" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-1-2" class="pop" style="--d:1.00s" data-s="1" data-l="1 agent" data-c="#440154" data-v="13.49% at $178">
+   <g id="dot-php-src-1-3" class="pop settle-fill" style="--d:1.70s;--e:5.36s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="12.30% at $286">
     <g>
-     <use xlink:href="#m15037dc74c" x="448.387373" y="371.98297" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="489.834593" y="389.068623" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-1-3" class="pop" style="--d:1.70s" data-s="1" data-l="1 agent" data-c="#440154" data-v="12.30% at $286">
+   <g id="dot-php-src-1-4" class="pop settle-fill" style="--d:2.40s;--e:5.50s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="12.40% at $376">
     <g>
-     <use xlink:href="#m15037dc74c" x="489.834593" y="389.068623" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="514.056069" y="387.632854" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-1-4" class="pop" style="--d:2.40s" data-s="1" data-l="1 agent" data-c="#440154" data-v="12.40% at $376">
+   <g id="dot-php-src-1-5" class="pop settle-fill" style="--d:3.10s;--e:5.63s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="12.41% at $483">
     <g>
-     <use xlink:href="#m15037dc74c" x="514.056069" y="387.632854" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="535.870194" y="387.489277" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-1-5" class="pop" style="--d:3.10s" data-s="1" data-l="1 agent" data-c="#440154" data-v="12.41% at $483">
+   <g id="dot-php-src-1-6" class="pop settle-fill" style="--d:3.80s;--e:5.73s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="12.41% at $584">
     <g>
-     <use xlink:href="#m15037dc74c" x="535.870194" y="387.489277" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-php-src-1-6" class="pop" style="--d:3.80s" data-s="1" data-l="1 agent" data-c="#440154" data-v="12.41% at $584">
-    <g>
-     <use xlink:href="#m15037dc74c" x="552.617738" y="387.489277" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="552.617738" y="387.489277" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="patch_11">
@@ -3317,30 +3577,30 @@ L 552.617738 387.489277
 L 578.44549 422.091313 
 " style="fill: none; stroke: #c9c8c3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="seg-php-src-2-1" class="draw" style="--d:0.45s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-php-src-2-1" class="draw vanish" style="--d:0.45s;--e:4.95s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 386.817307 389.068623 
 L 452.479373 372.413701 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-2-2" class="draw" style="--d:1.15s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-php-src-2-2" class="draw vanish" style="--d:1.15s;--e:5.25s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 452.479373 372.413701 
 L 491.337436 371.408662 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-2-3" class="draw" style="--d:1.85s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-php-src-2-3" class="draw vanish" style="--d:1.85s;--e:5.45s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 491.337436 371.408662 
 L 518.179519 387.3457 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-2-4" class="draw" style="--d:2.55s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-php-src-2-4" class="draw vanish" style="--d:2.55s;--e:5.59s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 518.179519 387.3457 
 L 540.215993 373.131585 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-2-5" class="draw" style="--d:3.25s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-php-src-2-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 540.215993 373.131585 
 L 558.840942 387.058546 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
    <g id="text_45">
     <!-- PHP-src -->
@@ -3378,199 +3638,232 @@ z
      <use xlink:href="#DejaVuSans-Bold-46" transform="translate(378.859375 0)"/>
     </g>
    </g>
-   <g id="dot-php-src-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="12.30% at $88">
+   <g id="dot-php-src-2-1" class="pop settle-fill" style="--d:0.30s;--e:4.75s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="12.30% at $88">
     <g>
-     <use xlink:href="#m2617d95322" x="386.817307" y="389.068623" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="386.817307" y="389.068623" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-2-2" class="pop" style="--d:1.00s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="13.46% at $187">
+   <g id="dot-php-src-2-2" class="pop settle-fill" style="--d:1.00s;--e:5.14s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="13.46% at $187">
     <g>
-     <use xlink:href="#m2617d95322" x="452.479373" y="372.413701" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="452.479373" y="372.413701" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-2-3" class="pop" style="--d:1.70s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="13.53% at $291">
+   <g id="dot-php-src-2-3" class="pop settle-fill" style="--d:1.70s;--e:5.37s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="13.53% at $291">
     <g>
-     <use xlink:href="#m2617d95322" x="491.337436" y="371.408662" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="491.337436" y="371.408662" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-2-4" class="pop" style="--d:2.40s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="12.42% at $395">
+   <g id="dot-php-src-2-4" class="pop settle-fill" style="--d:2.40s;--e:5.53s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="12.42% at $395">
     <g>
-     <use xlink:href="#m2617d95322" x="518.179519" y="387.3457" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="518.179519" y="387.3457" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-2-5" class="pop" style="--d:3.10s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="13.41% at $507">
+   <g id="dot-php-src-2-5" class="pop settle-fill" style="--d:3.10s;--e:5.66s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="13.41% at $507">
     <g>
-     <use xlink:href="#m2617d95322" x="540.215993" y="373.131585" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="540.215993" y="373.131585" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="12.44% at $627">
+   <g id="dot-php-src-2-6" class="pop settle-fill" style="--d:3.80s;--e:5.77s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="12.44% at $627">
     <g>
-     <use xlink:href="#m2617d95322" x="558.840942" y="387.058546" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="558.840942" y="387.058546" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="seg-php-src-4-1" class="draw" style="--d:0.45s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-php-src-4-1" class="draw vanish" style="--d:0.45s;--e:4.93s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 382.616656 388.781469 
 L 449.596231 370.834355 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-4-2" class="draw" style="--d:1.15s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-php-src-4-2" class="draw vanish" style="--d:1.15s;--e:5.24s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 449.596231 370.834355 
 L 490.187461 354.753741 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-4-3" class="draw" style="--d:1.85s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-php-src-4-3" class="draw vanish" style="--d:1.85s;--e:5.45s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 490.187461 354.753741 
 L 519.116419 369.685739 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-4-4" class="draw" style="--d:2.55s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-php-src-4-4" class="draw vanish" style="--d:2.55s;--e:5.59s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 519.116419 369.685739 
 L 539.333061 386.627815 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-4-5" class="draw" style="--d:3.25s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-php-src-4-5" class="draw vanish" style="--d:3.25s;--e:5.70s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 539.333061 386.627815 
 L 555.255994 386.627815 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="dot-php-src-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="12.32% at $84">
+   <g id="dot-php-src-4-1" class="pop settle-fill" style="--d:0.30s;--e:4.73s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="12.32% at $84">
     <g>
-     <use xlink:href="#m30250c2ce0" x="382.616656" y="388.781469" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="382.616656" y="388.781469" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="13.57% at $181">
+   <g id="dot-php-src-4-2" class="pop settle-fill" style="--d:1.00s;--e:5.12s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="13.57% at $181">
     <g>
-     <use xlink:href="#m30250c2ce0" x="449.596231" y="370.834355" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="449.596231" y="370.834355" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-4-3" class="pop" style="--d:1.70s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="14.69% at $287">
+   <g id="dot-php-src-4-3" class="pop settle-fill" style="--d:1.70s;--e:5.36s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="14.69% at $287">
     <g>
-     <use xlink:href="#m30250c2ce0" x="490.187461" y="354.753741" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="490.187461" y="354.753741" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-4-4" class="pop" style="--d:2.40s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="13.65% at $399">
+   <g id="dot-php-src-4-4" class="pop settle-fill" style="--d:2.40s;--e:5.53s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="13.65% at $399">
     <g>
-     <use xlink:href="#m30250c2ce0" x="519.116419" y="369.685739" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="519.116419" y="369.685739" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-4-5" class="pop" style="--d:3.10s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="12.47% at $502">
+   <g id="dot-php-src-4-5" class="pop settle-fill" style="--d:3.10s;--e:5.65s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="12.47% at $502">
     <g>
-     <use xlink:href="#m30250c2ce0" x="539.333061" y="386.627815" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="539.333061" y="386.627815" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-4-6" class="pop" style="--d:3.80s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="12.47% at $602">
+   <g id="dot-php-src-4-6" class="pop settle-fill" style="--d:3.80s;--e:5.75s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="12.47% at $602">
     <g>
-     <use xlink:href="#m30250c2ce0" x="555.255994" y="386.627815" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="555.255994" y="386.627815" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="seg-php-src-8-1" class="draw" style="--d:0.45s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-php-src-8-1" class="draw vanish" style="--d:0.45s;--e:4.94s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 389.42021 389.930084 
 L 447.271518 322.018204 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-8-2" class="draw" style="--d:1.15s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-php-src-8-2" class="draw vanish" style="--d:1.15s;--e:5.21s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 447.271518 322.018204 
 L 481.328079 386.484238 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-8-3" class="draw" style="--d:1.85s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-php-src-8-3" class="draw vanish" style="--d:1.85s;--e:5.40s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 481.328079 386.484238 
 L 511.49636 367.962816 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-8-4" class="draw" style="--d:2.55s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-php-src-8-4" class="draw vanish" style="--d:2.55s;--e:5.56s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 511.49636 367.962816 
 L 535.877476 368.680701 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-8-5" class="draw" style="--d:3.25s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-php-src-8-5" class="draw vanish" style="--d:3.25s;--e:5.68s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 535.877476 368.680701 
 L 552.652338 289.713399 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="dot-php-src-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="12.24% at $91">
+   <g id="dot-php-src-8-1" class="pop settle-fill" style="--d:0.30s;--e:4.77s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="12.24% at $91">
     <g>
-     <use xlink:href="#m0dda95f11a" x="389.42021" y="389.930084" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="389.42021" y="389.930084" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="16.97% at $176">
+   <g id="dot-php-src-8-3" class="pop settle-fill" style="--d:1.70s;--e:5.31s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="12.48% at $259">
     <g>
-     <use xlink:href="#m0dda95f11a" x="447.271518" y="322.018204" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="481.328079" y="386.484238" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="12.48% at $259">
+   <g id="dot-php-src-8-4" class="pop settle-fill" style="--d:2.40s;--e:5.49s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="13.77% at $366">
     <g>
-     <use xlink:href="#m0dda95f11a" x="481.328079" y="386.484238" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="511.49636" y="367.962816" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="13.77% at $366">
+   <g id="dot-php-src-8-5" class="pop settle-fill" style="--d:3.10s;--e:5.63s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="13.72% at $483">
     <g>
-     <use xlink:href="#m0dda95f11a" x="511.49636" y="367.962816" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="535.877476" y="368.680701" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="13.72% at $483">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="535.877476" y="368.680701" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-php-src-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="19.22% at $584">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="552.652338" y="289.713399" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-php-src-16-1" class="draw" style="--d:0.45s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-php-src-16-1" class="draw vanish" style="--d:0.45s;--e:4.97s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 390.977934 375.285239 
 L 457.177511 383.038392 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-16-2" class="draw" style="--d:1.15s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-php-src-16-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 457.177511 383.038392 
 L 495.340252 386.627815 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-16-3" class="draw" style="--d:1.85s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-php-src-16-3" class="draw vanish" style="--d:1.85s;--e:5.47s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 495.340252 386.627815 
 L 521.163325 366.814201 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-16-4" class="draw" style="--d:2.55s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-php-src-16-4" class="draw vanish" style="--d:2.55s;--e:5.61s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 521.163325 366.814201 
 L 541.880897 386.340661 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-php-src-16-5" class="draw" style="--d:3.25s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-php-src-16-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 541.880897 386.340661 
 L 557.550307 385.4792 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="dot-php-src-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="13.26% at $93">
+   <g id="dot-php-src-16-2" class="pop settle-fill" style="--d:1.00s;--e:5.17s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="12.72% at $197">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="390.977934" y="375.285239" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="457.177511" y="383.038392" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-16-2" class="pop" style="--d:1.00s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="12.72% at $197">
+   <g id="dot-php-src-16-3" class="pop settle-fill" style="--d:1.70s;--e:5.39s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="12.47% at $304">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="457.177511" y="383.038392" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="495.340252" y="386.627815" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-16-3" class="pop" style="--d:1.70s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="12.47% at $304">
+   <g id="dot-php-src-16-4" class="pop settle-fill" style="--d:2.40s;--e:5.55s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="13.85% at $408">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="495.340252" y="386.627815" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="521.163325" y="366.814201" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-16-4" class="pop" style="--d:2.40s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="13.85% at $408">
+   <g id="dot-php-src-16-5" class="pop settle-fill" style="--d:3.10s;--e:5.67s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="12.49% at $517">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="521.163325" y="366.814201" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="541.880897" y="386.340661" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-16-5" class="pop" style="--d:3.10s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="12.49% at $517">
+   <g id="dot-php-src-16-6" class="pop settle-fill" style="--d:3.80s;--e:5.76s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="12.55% at $618">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="541.880897" y="386.340661" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="557.550307" y="385.4792" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-php-src-16-6" class="pop" style="--d:3.80s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="12.55% at $618">
+   <g id="front-php-src-0" class="draw" style="--d:4.72s;--t:0.05s">
+    <path pathLength="1" d="M 382.18847 380.597585 
+L 390.977934 375.285239 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-php-src-1" class="draw" style="--d:4.78s;--t:0.33s">
+    <path pathLength="1" d="M 390.977934 375.285239 
+L 447.271518 322.018204 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-php-src-2" class="draw" style="--d:5.11s;--t:0.62s">
+    <path pathLength="1" d="M 447.271518 322.018204 
+L 552.652338 289.713399 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="dot-php-src-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="12.89% at $84" data-f="1">
+    <defs>
+     <path id="maa4c47b0e3" d="M 0 2.75 
+C 0.729309 2.75 1.428845 2.460243 1.944544 1.944544 
+C 2.460243 1.428845 2.75 0.729309 2.75 0 
+C 2.75 -0.729309 2.460243 -1.428845 1.944544 -1.944544 
+C 1.428845 -2.460243 0.729309 -2.75 0 -2.75 
+C -0.729309 -2.75 -1.428845 -2.460243 -1.944544 -1.944544 
+C -2.460243 -1.428845 -2.75 -0.729309 -2.75 0 
+C -2.75 0.729309 -2.460243 1.428845 -1.944544 1.944544 
+C -1.428845 2.460243 -0.729309 2.75 0 2.75 
+z
+" style="stroke: #ffffff; stroke-width: 0.8"/>
+    </defs>
     <g>
-     <use xlink:href="#mdd1fbc4799" x="557.550307" y="385.4792" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#maa4c47b0e3" x="382.18847" y="380.597585" style="fill: #1f3a73; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-php-src-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="16.97% at $176" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="447.271518" y="322.018204" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-php-src-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="19.22% at $584" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="552.652338" y="289.713399" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-php-src-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="13.26% at $93" data-f="1">
+    <g>
+     <use xlink:href="#m8b389eb7aa" x="390.977934" y="375.285239" style="fill: #ece51b; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
@@ -3582,6 +3875,24 @@ L 889.2 278.5144
 L 673.338431 278.5144 
 z
 " style="fill: #ffffff"/>
+   </g>
+   <g id="shade-ctags" class="wipe" style="--d:4.75s;--t:1.19s">
+    <path d="M 692.445889 422.091313 
+L 692.445889 381.889777 
+L 693.90229 372.700855 
+L 694.13 331.673752 
+L 752.256866 319.577397 
+L 758.188652 314.839359 
+L 798.364282 311.501196 
+L 823.215193 300.84061 
+L 842.874018 294.774485 
+L 850.081223 294.487332 
+L 858.740767 282.857602 
+L 862.331367 282.714025 
+L 889.2 282.714025 
+L 889.2 422.091313 
+z
+" style="fill: #f3f2ef"/>
    </g>
    <g id="matplotlib.axis_11">
     <g id="xtick_16">
@@ -3761,59 +4072,34 @@ z
      </g>
     </g>
    </g>
-   <g id="seg-ctags-1-1" class="draw" style="--d:0.45s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ctags-1-1" class="draw vanish" style="--d:0.45s;--e:4.95s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 693.90229 372.700855 
 L 757.064706 324.674377 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-1-2" class="draw" style="--d:1.15s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ctags-1-2" class="draw vanish" style="--d:1.15s;--e:5.27s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 757.064706 324.674377 
 L 798.364282 311.501196 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-1-3" class="draw" style="--d:1.85s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ctags-1-3" class="draw vanish" style="--d:1.85s;--e:5.47s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 798.364282 311.501196 
 L 823.215193 300.84061 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-1-4" class="draw" style="--d:2.55s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ctags-1-4" class="draw vanish" style="--d:2.55s;--e:5.61s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 823.215193 300.84061 
 L 842.874018 294.774485 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-1-5" class="draw" style="--d:3.25s" data-s="1" data-l="1 agent" data-c="#440154">
+   <g id="seg-ctags-1-5" class="draw vanish" style="--d:3.25s;--e:5.71s" data-s="1" data-l="1 agent" data-c="#1f3a73">
     <path pathLength="1" d="M 842.874018 294.774485 
 L 858.740767 282.857602 
-" style="fill: none; stroke: #440154; stroke-width: 1.6"/>
+" style="fill: none; stroke: #1f3a73; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ctags-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#440154" data-v="53.76% at $90">
+   <g id="dot-ctags-1-2" class="pop settle-fill" style="--d:1.00s;--e:5.14s;--c0:#1f3a73" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="67.14% at $188">
     <g>
-     <use xlink:href="#m15037dc74c" x="693.90229" y="372.700855" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-1-2" class="pop" style="--d:1.00s" data-s="1" data-l="1 agent" data-c="#440154" data-v="67.14% at $188">
-    <g>
-     <use xlink:href="#m15037dc74c" x="757.064706" y="324.674377" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-1-3" class="pop" style="--d:1.70s" data-s="1" data-l="1 agent" data-c="#440154" data-v="70.81% at $305">
-    <g>
-     <use xlink:href="#m15037dc74c" x="798.364282" y="311.501196" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-1-4" class="pop" style="--d:2.40s" data-s="1" data-l="1 agent" data-c="#440154" data-v="73.78% at $408">
-    <g>
-     <use xlink:href="#m15037dc74c" x="823.215193" y="300.84061" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-1-5" class="pop" style="--d:3.10s" data-s="1" data-l="1 agent" data-c="#440154" data-v="75.47% at $513">
-    <g>
-     <use xlink:href="#m15037dc74c" x="842.874018" y="294.774485" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-1-6" class="pop" style="--d:3.80s" data-s="1" data-l="1 agent" data-c="#440154" data-v="78.79% at $618">
-    <g>
-     <use xlink:href="#m15037dc74c" x="858.740767" y="282.857602" style="fill: #440154; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mce9a34c854" x="757.064706" y="324.674377" style="fill: #b1bace; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
    <g id="patch_13">
@@ -3821,30 +4107,30 @@ L 858.740767 282.857602
 L 889.2 422.091313 
 " style="fill: none; stroke: #c9c8c3; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="seg-ctags-2-1" class="draw" style="--d:0.45s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ctags-2-1" class="draw vanish" style="--d:0.45s;--e:4.96s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 692.445889 381.889777 
 L 760.069211 332.319848 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-2-2" class="draw" style="--d:1.15s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ctags-2-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 760.069211 332.319848 
 L 798.602377 319.110772 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-2-3" class="draw" style="--d:1.85s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ctags-2-3" class="draw vanish" style="--d:1.85s;--e:5.48s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 798.602377 319.110772 
 L 825.715338 308.163032 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-2-4" class="draw" style="--d:2.55s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ctags-2-4" class="draw vanish" style="--d:2.55s;--e:5.62s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 825.715338 308.163032 
 L 846.148221 297.646024 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-2-5" class="draw" style="--d:3.25s" data-s="2" data-l="2 agents" data-c="#355f8d">
+   <g id="seg-ctags-2-5" class="draw vanish" style="--d:3.25s;--e:5.73s" data-s="2" data-l="2 agents" data-c="#3d8fc6">
     <path pathLength="1" d="M 846.148221 297.646024 
 L 862.756896 295.097533 
-" style="fill: none; stroke: #355f8d; stroke-width: 1.6"/>
+" style="fill: none; stroke: #3d8fc6; stroke-width: 1.6"/>
    </g>
    <g id="text_54">
     <!-- ctags -->
@@ -3856,199 +4142,274 @@ L 862.756896 295.097533
      <use xlink:href="#DejaVuSans-Bold-56" transform="translate(246.140625 0)"/>
     </g>
    </g>
-   <g id="dot-ctags-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="51.20% at $89">
+   <g id="dot-ctags-2-2" class="pop settle-fill" style="--d:1.00s;--e:5.16s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="65.01% at $195">
     <g>
-     <use xlink:href="#m2617d95322" x="692.445889" y="381.889777" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="760.069211" y="332.319848" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-2-2" class="pop" style="--d:1.00s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="65.01% at $195">
+   <g id="dot-ctags-2-3" class="pop settle-fill" style="--d:1.70s;--e:5.40s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="68.69% at $306">
     <g>
-     <use xlink:href="#m2617d95322" x="760.069211" y="332.319848" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="798.602377" y="319.110772" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-2-3" class="pop" style="--d:1.70s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="68.69% at $306">
+   <g id="dot-ctags-2-4" class="pop settle-fill" style="--d:2.40s;--e:5.56s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="71.74% at $420">
     <g>
-     <use xlink:href="#m2617d95322" x="798.602377" y="319.110772" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="825.715338" y="308.163032" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-2-4" class="pop" style="--d:2.40s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="71.74% at $420">
+   <g id="dot-ctags-2-5" class="pop settle-fill" style="--d:3.10s;--e:5.68s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="74.67% at $533">
     <g>
-     <use xlink:href="#m2617d95322" x="825.715338" y="308.163032" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="846.148221" y="297.646024" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-2-5" class="pop" style="--d:3.10s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="74.67% at $533">
+   <g id="dot-ctags-2-6" class="pop settle-fill" style="--d:3.80s;--e:5.79s;--c0:#3d8fc6" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="75.38% at $648">
     <g>
-     <use xlink:href="#m2617d95322" x="846.148221" y="297.646024" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m710023db0f" x="862.756896" y="295.097533" style="fill: #bbd8eb; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-2-6" class="pop" style="--d:3.80s" data-s="2" data-l="2 agents" data-c="#355f8d" data-v="75.38% at $648">
-    <g>
-     <use xlink:href="#m2617d95322" x="862.756896" y="295.097533" style="fill: #355f8d; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-ctags-4-1" class="draw" style="--d:0.45s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ctags-4-1" class="draw vanish" style="--d:0.45s;--e:4.96s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 694.13 331.673752 
 L 758.188652 314.839359 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-4-2" class="draw" style="--d:1.15s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ctags-4-2" class="draw vanish" style="--d:1.15s;--e:5.28s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 758.188652 314.839359 
 L 800.71868 311.644773 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-4-3" class="draw" style="--d:1.85s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ctags-4-3" class="draw vanish" style="--d:1.85s;--e:5.51s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 800.71868 311.644773 
 L 832.459624 300.84061 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-4-4" class="draw" style="--d:2.55s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ctags-4-4" class="draw vanish" style="--d:2.55s;--e:5.66s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 832.459624 300.84061 
 L 850.081223 294.487332 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-4-5" class="draw" style="--d:3.25s" data-s="4" data-l="4 agents" data-c="#1f948c">
+   <g id="seg-ctags-4-5" class="draw vanish" style="--d:3.25s;--e:5.75s" data-s="4" data-l="4 agents" data-c="#25ab82">
     <path pathLength="1" d="M 850.081223 294.487332 
 L 862.331367 282.714025 
-" style="fill: none; stroke: #1f948c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #25ab82; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ctags-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="65.19% at $90">
+   <g id="dot-ctags-4-3" class="pop settle-fill" style="--d:1.70s;--e:5.41s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="70.77% at $314">
     <g>
-     <use xlink:href="#m30250c2ce0" x="694.13" y="331.673752" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="800.71868" y="311.644773" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="69.88% at $191">
+   <g id="dot-ctags-4-4" class="pop settle-fill" style="--d:2.40s;--e:5.60s;--c0:#25ab82" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="73.78% at $455">
     <g>
-     <use xlink:href="#m30250c2ce0" x="758.188652" y="314.839359" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#m5df5a4057a" x="832.459624" y="300.84061" style="fill: #b3e2d3; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-4-3" class="pop" style="--d:1.70s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="70.77% at $314">
-    <g>
-     <use xlink:href="#m30250c2ce0" x="800.71868" y="311.644773" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-4-4" class="pop" style="--d:2.40s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="73.78% at $455">
-    <g>
-     <use xlink:href="#m30250c2ce0" x="832.459624" y="300.84061" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-4-5" class="pop" style="--d:3.10s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="75.55% at $558">
-    <g>
-     <use xlink:href="#m30250c2ce0" x="850.081223" y="294.487332" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="dot-ctags-4-6" class="pop" style="--d:3.80s" data-s="4" data-l="4 agents" data-c="#1f948c" data-v="78.83% at $644">
-    <g>
-     <use xlink:href="#m30250c2ce0" x="862.331367" y="282.714025" style="fill: #1f948c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-ctags-8-1" class="draw" style="--d:0.45s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ctags-8-1" class="draw vanish" style="--d:0.45s;--e:4.96s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 700.271796 338.816703 
 L 752.256866 319.577397 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-8-2" class="draw" style="--d:1.15s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ctags-8-2" class="draw vanish" style="--d:1.15s;--e:5.21s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 752.256866 319.577397 
 L 784.543835 316.239234 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-8-3" class="draw" style="--d:1.85s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ctags-8-3" class="draw vanish" style="--d:1.85s;--e:5.40s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 784.543835 316.239234 
 L 813.011485 311.788349 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-8-4" class="draw" style="--d:2.55s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ctags-8-4" class="draw vanish" style="--d:2.55s;--e:5.55s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 813.011485 311.788349 
 L 836.317709 307.839984 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-8-5" class="draw" style="--d:3.25s" data-s="8" data-l="8 agents" data-c="#4cc26c">
+   <g id="seg-ctags-8-5" class="draw vanish" style="--d:3.25s;--e:5.68s" data-s="8" data-l="8 agents" data-c="#7ad151">
     <path pathLength="1" d="M 836.317709 307.839984 
 L 853.03056 304.968446 
-" style="fill: none; stroke: #4cc26c; stroke-width: 1.6"/>
+" style="fill: none; stroke: #7ad151; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ctags-8-1" class="pop" style="--d:0.30s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="63.20% at $97">
+   <g id="dot-ctags-8-1" class="pop settle-fill" style="--d:0.30s;--e:4.80s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="63.20% at $97">
     <g>
-     <use xlink:href="#m0dda95f11a" x="700.271796" y="338.816703" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="700.271796" y="338.816703" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="68.56% at $178">
+   <g id="dot-ctags-8-3" class="pop settle-fill" style="--d:1.70s;--e:5.31s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="69.49% at $260">
     <g>
-     <use xlink:href="#m0dda95f11a" x="752.256866" y="319.577397" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="784.543835" y="316.239234" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-8-3" class="pop" style="--d:1.70s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="69.49% at $260">
+   <g id="dot-ctags-8-4" class="pop settle-fill" style="--d:2.40s;--e:5.48s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="70.73% at $362">
     <g>
-     <use xlink:href="#m0dda95f11a" x="784.543835" y="316.239234" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="813.011485" y="311.788349" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-8-4" class="pop" style="--d:2.40s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="70.73% at $362">
+   <g id="dot-ctags-8-5" class="pop settle-fill" style="--d:3.10s;--e:5.62s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="71.83% at $476">
     <g>
-     <use xlink:href="#m0dda95f11a" x="813.011485" y="311.788349" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="836.317709" y="307.839984" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-8-5" class="pop" style="--d:3.10s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="71.83% at $476">
+   <g id="dot-ctags-8-6" class="pop settle-fill" style="--d:3.80s;--e:5.73s;--c0:#7ad151" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="72.63% at $578">
     <g>
-     <use xlink:href="#m0dda95f11a" x="836.317709" y="307.839984" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mfca8e108f9" x="853.03056" y="304.968446" style="fill: #d0efc2; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-8-6" class="pop" style="--d:3.80s" data-s="8" data-l="8 agents" data-c="#4cc26c" data-v="72.63% at $578">
-    <g>
-     <use xlink:href="#m0dda95f11a" x="853.03056" y="304.968446" style="fill: #4cc26c; stroke: #ffffff; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="seg-ctags-16-1" class="draw" style="--d:0.45s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ctags-16-1" class="draw vanish" style="--d:0.45s;--e:5.00s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 698.705322 360.460923 
 L 767.598432 325.96657 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-16-2" class="draw" style="--d:1.15s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ctags-16-2" class="draw vanish" style="--d:1.15s;--e:5.33s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 767.598432 325.96657 
 L 806.322077 317.854474 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-16-3" class="draw" style="--d:1.85s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ctags-16-3" class="draw vanish" style="--d:1.85s;--e:5.53s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 806.322077 317.854474 
 L 834.114361 310.388475 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-16-4" class="draw" style="--d:2.55s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ctags-16-4" class="draw vanish" style="--d:2.55s;--e:5.68s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 834.114361 310.388475 
 L 855.994809 306.87084 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="seg-ctags-16-5" class="draw" style="--d:3.25s" data-s="16" data-l="16 agents" data-c="#bddf26">
+   <g id="seg-ctags-16-5" class="draw vanish" style="--d:3.25s;--e:5.79s" data-s="16" data-l="16 agents" data-c="#ece51b">
     <path pathLength="1" d="M 855.994809 306.87084 
 L 870.092542 305.291494 
-" style="fill: none; stroke: #bddf26; stroke-width: 1.6"/>
+" style="fill: none; stroke: #ece51b; stroke-width: 1.6"/>
    </g>
-   <g id="dot-ctags-16-1" class="pop" style="--d:0.30s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="57.17% at $95">
+   <g id="dot-ctags-16-1" class="pop settle-fill" style="--d:0.30s;--e:4.79s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="57.17% at $95">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="698.705322" y="360.460923" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="698.705322" y="360.460923" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-16-2" class="pop" style="--d:1.00s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="66.78% at $213">
+   <g id="dot-ctags-16-2" class="pop settle-fill" style="--d:1.00s;--e:5.21s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="66.78% at $213">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="767.598432" y="325.96657" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="767.598432" y="325.96657" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-16-3" class="pop" style="--d:1.70s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="69.04% at $335">
+   <g id="dot-ctags-16-3" class="pop settle-fill" style="--d:1.70s;--e:5.44s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="69.04% at $335">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="806.322077" y="317.854474" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="806.322077" y="317.854474" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-16-4" class="pop" style="--d:2.40s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="71.12% at $463">
+   <g id="dot-ctags-16-4" class="pop settle-fill" style="--d:2.40s;--e:5.61s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="71.12% at $463">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="834.114361" y="310.388475" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="834.114361" y="310.388475" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-16-5" class="pop" style="--d:3.10s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="72.10% at $598">
+   <g id="dot-ctags-16-5" class="pop settle-fill" style="--d:3.10s;--e:5.74s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="72.10% at $598">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="855.994809" y="306.87084" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="855.994809" y="306.87084" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
-   <g id="dot-ctags-16-6" class="pop" style="--d:3.80s" data-s="16" data-l="16 agents" data-c="#bddf26" data-v="72.54% at $705">
+   <g id="dot-ctags-16-6" class="pop settle-fill" style="--d:3.80s;--e:5.83s;--c0:#ece51b" data-s="16" data-l="16 agents" data-c="#ece51b" data-v="72.54% at $705">
     <g>
-     <use xlink:href="#mdd1fbc4799" x="870.092542" y="305.291494" style="fill: #bddf26; stroke: #ffffff; stroke-width: 0.8"/>
+     <use xlink:href="#mf38f732a85" x="870.092542" y="305.291494" style="fill: #f8f6af; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="front-ctags-0" class="draw" style="--d:4.75s;--t:0.01s">
+    <path pathLength="1" d="M 692.445889 381.889777 
+L 693.90229 372.700855 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-1" class="draw" style="--d:4.76s;--t:0.00s">
+    <path pathLength="1" d="M 693.90229 372.700855 
+L 694.13 331.673752 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-2" class="draw" style="--d:4.76s;--t:0.35s">
+    <path pathLength="1" d="M 694.13 331.673752 
+L 752.256866 319.577397 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-3" class="draw" style="--d:5.12s;--t:0.04s">
+    <path pathLength="1" d="M 752.256866 319.577397 
+L 758.188652 314.839359 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-4" class="draw" style="--d:5.15s;--t:0.24s">
+    <path pathLength="1" d="M 758.188652 314.839359 
+L 798.364282 311.501196 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-5" class="draw" style="--d:5.39s;--t:0.15s">
+    <path pathLength="1" d="M 798.364282 311.501196 
+L 823.215193 300.84061 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-6" class="draw" style="--d:5.55s;--t:0.12s">
+    <path pathLength="1" d="M 823.215193 300.84061 
+L 842.874018 294.774485 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-7" class="draw" style="--d:5.66s;--t:0.04s">
+    <path pathLength="1" d="M 842.874018 294.774485 
+L 850.081223 294.487332 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-8" class="draw" style="--d:5.71s;--t:0.05s">
+    <path pathLength="1" d="M 850.081223 294.487332 
+L 858.740767 282.857602 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="front-ctags-9" class="draw" style="--d:5.76s;--t:0.02s">
+    <path pathLength="1" d="M 858.740767 282.857602 
+L 862.331367 282.714025 
+" style="fill: none; stroke: #a5a49f; stroke-width: 2"/>
+   </g>
+   <g id="dot-ctags-1-1" class="pop" style="--d:0.30s" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="53.76% at $90" data-f="1">
+    <g>
+     <use xlink:href="#maa4c47b0e3" x="693.90229" y="372.700855" style="fill: #1f3a73; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-1-3" class="pop" style="--d:1.70s" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="70.81% at $305" data-f="1">
+    <g>
+     <use xlink:href="#maa4c47b0e3" x="798.364282" y="311.501196" style="fill: #1f3a73; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-1-4" class="pop" style="--d:2.40s" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="73.78% at $408" data-f="1">
+    <g>
+     <use xlink:href="#maa4c47b0e3" x="823.215193" y="300.84061" style="fill: #1f3a73; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-1-5" class="pop" style="--d:3.10s" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="75.47% at $513" data-f="1">
+    <g>
+     <use xlink:href="#maa4c47b0e3" x="842.874018" y="294.774485" style="fill: #1f3a73; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-1-6" class="pop" style="--d:3.80s" data-s="1" data-l="1 agent" data-c="#1f3a73" data-v="78.79% at $618" data-f="1">
+    <g>
+     <use xlink:href="#maa4c47b0e3" x="858.740767" y="282.857602" style="fill: #1f3a73; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-2-1" class="pop" style="--d:0.30s" data-s="2" data-l="2 agents" data-c="#3d8fc6" data-v="51.20% at $89" data-f="1">
+    <g>
+     <use xlink:href="#me253a3a969" x="692.445889" y="381.889777" style="fill: #3d8fc6; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-4-1" class="pop" style="--d:0.30s" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="65.19% at $90" data-f="1">
+    <g>
+     <use xlink:href="#m1132776632" x="694.13" y="331.673752" style="fill: #25ab82; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-4-2" class="pop" style="--d:1.00s" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="69.88% at $191" data-f="1">
+    <g>
+     <use xlink:href="#m1132776632" x="758.188652" y="314.839359" style="fill: #25ab82; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-4-5" class="pop" style="--d:3.10s" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="75.55% at $558" data-f="1">
+    <g>
+     <use xlink:href="#m1132776632" x="850.081223" y="294.487332" style="fill: #25ab82; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-4-6" class="pop" style="--d:3.80s" data-s="4" data-l="4 agents" data-c="#25ab82" data-v="78.83% at $644" data-f="1">
+    <g>
+     <use xlink:href="#m1132776632" x="862.331367" y="282.714025" style="fill: #25ab82; stroke: #ffffff; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="dot-ctags-8-2" class="pop" style="--d:1.00s" data-s="8" data-l="8 agents" data-c="#7ad151" data-v="68.56% at $178" data-f="1">
+    <g>
+     <use xlink:href="#mc866e03c88" x="752.256866" y="319.577397" style="fill: #7ad151; stroke: #ffffff; stroke-width: 0.8"/>
     </g>
    </g>
   </g>
@@ -4063,7 +4424,7 @@ z
    </g>
    <g clip-path="url(#p88f870b877)">
     <image xlink:href="data:image/png;base64,
-iVBORw0KGgoAAAANSUhEUgAAAV4AAAALCAYAAAA3H+XqAAABUElEQVR4nO2UQZLFIAhEu8nV5ghz/6PILEREY2bpql/Vrwg0oCYf/vDXQQJmoD3gY4DFjwTjCRJ45nrxR/60kbYPmwSMS44Pfz4Jt2IDaz43G0i97xrg4O8+gHN91H/7Hcj+HuG1dtFGr2Mcb/3L3mIOlvXUnPK+9vTSV+1XrZNmuQuf9ravY9+jxtfcz3vxKdj3c6gx8/3g91VTajNr+3iFrz2yxiKerzy03GpWP8t+uu3lU5+9CE89j3qHlfMRgJV46hF/9bEuMSu1eo3QosfG2zVOf9Uax7Nrcw+YtbNX+EYN1trw0nOexdDyrowOY+v56WswAERb+g2d1T7FfqJuP9P/2m63klvP75k/7sXiLPV8w2cQQghxFQ1eIYS4jAavEEJcRoNXCCEuo8ErhBCX0eAVQojLaPAKIcRlNHiFEOIyGrxCCHEZDV4hhLjMH4ODi9ZK8fzsAAAAAElFTkSuQmCC" id="imageb720199a86" transform="scale(1 -1) translate(0 -7.92)" x="324" y="-503.28" width="252" height="7.92"/>
+iVBORw0KGgoAAAANSUhEUgAAAV4AAAALCAYAAAA3H+XqAAABXklEQVR4nO2aQW7DMAwEZ+l/9CH9Vv9v9WBKoh03NQpUp52LSJpcUkKQOIn18fnVBCCBhHKt9l3sbJN2FPthLUJRbAGKvM7D/n+f8ZEGaUexR06fMW7nRQANaLRio0aDYh8eytyRx/THtZl31W1KnZNudio1iNLjVXf2o+je6Pyi+/M+OO3pqvO6x/tZpL4yzk8ZH7Hul+uUHNFzD63j5Th1gFEb1/qxzn5RfNH7Hna8yY3cq065M6f3DFpZU+cUmzNHxkL7OIu4aFzrY9S3kdvZtM89AaF91PQ8pdZWZhaNjZwh91r9jf3NTPv0aWxlvsPf536Z+ceZ5nzlXLo/+uR8p74Zr30DRm+ALWPzbPItYMzSZ1Dq9LhOdcYYYxYQKp9mxhhj/p/8fmyMMWYV4ftdY4xZS/h+1xhj1uI/14wxZjF+4zXGmMUEfqrBGGOW4qcajDFmMf6pwRhjFvMNrdnBAEyOIkYAAAAASUVORK5CYII=" id="image1ebbaa7609" transform="scale(1 -1) translate(0 -7.92)" x="324" y="-503.28" width="252" height="7.92"/>
    </g>
    <g id="matplotlib.axis_13">
     <g id="xtick_19">
@@ -4115,8 +4476,8 @@ iVBORw0KGgoAAAANSUhEUgAAAV4AAAALCAYAAAA3H+XqAAABUElEQVR4nO2UQZLFIAhEu8nV5ghz/6PI
    </g>
    <g id="matplotlib.axis_14"/>
    <g id="text_60">
-    <!-- line color indicates the number of agents -->
-    <g style="fill: #52514e" transform="translate(352.118086 498.9632) scale(0.095 -0.095)">
+    <!-- color indicates the number of agents -->
+    <g style="fill: #52514e" transform="translate(362.199961 498.9632) scale(0.095 -0.095)">
      <defs>
       <path id="DejaVuSans-4c" d="M 603 3500 
 L 1178 3500 
@@ -4202,47 +4563,42 @@ L 2375 4863
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#DejaVuSans-4f"/>
-     <use xlink:href="#DejaVuSans-4c" transform="translate(27.78125 0)"/>
-     <use xlink:href="#DejaVuSans-51" transform="translate(55.5625 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(118.9375 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(180.46875 0)"/>
-     <use xlink:href="#DejaVuSans-46" transform="translate(212.25 0)"/>
-     <use xlink:href="#DejaVuSans-52" transform="translate(267.234375 0)"/>
-     <use xlink:href="#DejaVuSans-4f" transform="translate(328.421875 0)"/>
-     <use xlink:href="#DejaVuSans-52" transform="translate(356.203125 0)"/>
-     <use xlink:href="#DejaVuSans-55" transform="translate(417.390625 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(458.5 0)"/>
-     <use xlink:href="#DejaVuSans-4c" transform="translate(490.28125 0)"/>
-     <use xlink:href="#DejaVuSans-51" transform="translate(518.0625 0)"/>
-     <use xlink:href="#DejaVuSans-47" transform="translate(581.4375 0)"/>
-     <use xlink:href="#DejaVuSans-4c" transform="translate(644.921875 0)"/>
-     <use xlink:href="#DejaVuSans-46" transform="translate(672.703125 0)"/>
-     <use xlink:href="#DejaVuSans-44" transform="translate(727.6875 0)"/>
-     <use xlink:href="#DejaVuSans-57" transform="translate(788.96875 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(828.171875 0)"/>
-     <use xlink:href="#DejaVuSans-56" transform="translate(889.703125 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(941.796875 0)"/>
-     <use xlink:href="#DejaVuSans-57" transform="translate(973.578125 0)"/>
-     <use xlink:href="#DejaVuSans-4b" transform="translate(1012.78125 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(1076.15625 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(1137.6875 0)"/>
-     <use xlink:href="#DejaVuSans-51" transform="translate(1169.46875 0)"/>
-     <use xlink:href="#DejaVuSans-58" transform="translate(1232.84375 0)"/>
-     <use xlink:href="#DejaVuSans-50" transform="translate(1296.21875 0)"/>
-     <use xlink:href="#DejaVuSans-45" transform="translate(1393.625 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(1457.109375 0)"/>
-     <use xlink:href="#DejaVuSans-55" transform="translate(1518.640625 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(1559.75 0)"/>
-     <use xlink:href="#DejaVuSans-52" transform="translate(1591.53125 0)"/>
-     <use xlink:href="#DejaVuSans-49" transform="translate(1652.71875 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(1687.921875 0)"/>
-     <use xlink:href="#DejaVuSans-44" transform="translate(1719.703125 0)"/>
-     <use xlink:href="#DejaVuSans-4a" transform="translate(1780.984375 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(1844.46875 0)"/>
-     <use xlink:href="#DejaVuSans-51" transform="translate(1906 0)"/>
-     <use xlink:href="#DejaVuSans-57" transform="translate(1969.375 0)"/>
-     <use xlink:href="#DejaVuSans-56" transform="translate(2008.578125 0)"/>
+     <use xlink:href="#DejaVuSans-46"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(54.984375 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(116.171875 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(143.953125 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(205.140625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(246.25 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(278.03125 0)"/>
+     <use xlink:href="#DejaVuSans-51" transform="translate(305.8125 0)"/>
+     <use xlink:href="#DejaVuSans-47" transform="translate(369.1875 0)"/>
+     <use xlink:href="#DejaVuSans-4c" transform="translate(432.671875 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(460.453125 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(515.4375 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(576.71875 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(615.921875 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(677.453125 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(729.546875 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(761.328125 0)"/>
+     <use xlink:href="#DejaVuSans-4b" transform="translate(800.53125 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(863.90625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(925.4375 0)"/>
+     <use xlink:href="#DejaVuSans-51" transform="translate(957.21875 0)"/>
+     <use xlink:href="#DejaVuSans-58" transform="translate(1020.59375 0)"/>
+     <use xlink:href="#DejaVuSans-50" transform="translate(1083.96875 0)"/>
+     <use xlink:href="#DejaVuSans-45" transform="translate(1181.375 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(1244.859375 0)"/>
+     <use xlink:href="#DejaVuSans-55" transform="translate(1306.390625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1347.5 0)"/>
+     <use xlink:href="#DejaVuSans-52" transform="translate(1379.28125 0)"/>
+     <use xlink:href="#DejaVuSans-49" transform="translate(1440.46875 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(1475.671875 0)"/>
+     <use xlink:href="#DejaVuSans-44" transform="translate(1507.453125 0)"/>
+     <use xlink:href="#DejaVuSans-4a" transform="translate(1568.734375 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(1632.21875 0)"/>
+     <use xlink:href="#DejaVuSans-51" transform="translate(1693.75 0)"/>
+     <use xlink:href="#DejaVuSans-57" transform="translate(1757.125 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(1796.328125 0)"/>
     </g>
    </g>
   </g>
