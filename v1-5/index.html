@@ -176,7 +176,7 @@ footer p { margin:18px 0 0; }
     <p class="lead lead-lines">
       <a href="#top">Releasing Agensh 1.5, our latest <i>scalable, self-organized</i> multi-agent harness.</a>
       <a class="indent" href="#pareto">Our most exciting finding is that Agensh 1.5 <b>pushes the cost-performance Pareto frontier at scale</b>.</a>
-      <a href="#skills">We newly support customized Agensh skills and make two major updates based on Agensh 1.0.</a>
+      <a href="#method">We newly support customized Agensh skills and make two major updates based on Agensh 1.0.</a>
       <a class="indent" href="#comparison">On the hardest tasks of ProgramBench and DeepSWE, Agensh 1.5 outperforms Agensh 1.0 in general.</a></p>
     <!-- TODO: KPI row (as on the Agensh 1.0 page) once the experiments finish. -->
   </section>
@@ -272,12 +272,146 @@ footer p { margin:18px 0 0; }
     </figure>
   </section>
 
+  <section class="wrap" id="method">
+    <h2>Method Update</h2>
+    <figure>
+      <!-- inline:infrastructure (from figures/infrastructure.svg by ~/inline_svg_figures.py; edit the SVG, then re-run) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 332" class="figsvg fig-infrastructure" role="img" aria-label="Left, self-organized lifecycle: in Agensh 1.0, Agent 1 and Agent 2 persist from task start for the whole task; in Agensh 1.5, old agents finish and the harness launches new agents (Agent 3 and Agent 4) with the same prompt. Right, coordination rationale: in 1.0, agents ask how others can avoid duplicating their work; in 1.5, agents ask how others can better collaborate with their work.">
+<!-- Agensh 1.5 method updates (Agensh 1.5 project page, Figure 4), written by ~/method_figure_web.py: a vector
+     redrawing of the paper draft's figures/infrastructure.pdf with the page's fonts. -->
+<defs>
+<style>.fig-infrastructure text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; fill:#0f172a; }.fig-infrastructure .col { font-size:18px; font-weight:700; }.fig-infrastructure .row { font-size:20px; font-weight:700; }.fig-infrastructure .agent { font-size:13.5px; font-weight:650; }.fig-infrastructure .note { font-size:14px; }.fig-infrastructure .line { fill:none; stroke:#111; stroke-width:1.2; stroke-linecap:round; }.fig-infrastructure .rule { fill:none; stroke:#bfbfbf; stroke-width:1.2; stroke-dasharray:2 3; }
+</style>
+<marker id="infrastructure-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+  <path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- Columns and rows -->
+<text class="col" x="268" y="24" text-anchor="middle">Self-organized lifecycle</text>
+<text class="col" x="768" y="24" text-anchor="middle">Coordination rationale</text>
+<path class="rule" d="M526 6V328M8 176H992"/>
+<text class="row" x="10" y="122">Agensh 1.0</text>
+<text class="row" x="10" y="261">Agensh 1.5</text>
+
+<!-- Lifecycle, Agensh 1.0: persistent agents from task start to the end -->
+<text class="note" x="152" y="52" text-anchor="middle">Task start</text>
+<rect x="158" y="60" width="3" height="104" fill="#111"/>
+<rect x="161" y="82" width="279" height="18" rx="9" fill="#c2f1c8"/>
+<text class="agent" x="300.5" y="95.5" text-anchor="middle">Agent 1</text>
+<rect x="161" y="132" width="279" height="18" rx="9" fill="#ccccff"/>
+<text class="agent" x="300.5" y="145.5" text-anchor="middle">Agent 2</text>
+<text class="note" x="414" y="62" text-anchor="middle">persistent agents</text>
+<path class="line" d="M414 67L392 84M414 67L396 134"/>
+<text class="note" x="489" y="111" text-anchor="middle">time</text>
+<path class="line" d="M467 118H509" marker-end="url(#infrastructure-open)"/>
+
+<!-- Lifecycle, Agensh 1.5: agents finish, and the harness launches new ones -->
+<rect x="158" y="196" width="3" height="104" fill="#111"/>
+<rect x="161" y="212" width="147" height="18" rx="9" fill="#c2f1c8"/>
+<text class="agent" x="234.5" y="225.5" text-anchor="middle">Agent 1</text>
+<rect x="310" y="212" width="130" height="18" rx="9" fill="#f2cfee"/>
+<text class="agent" x="375.0" y="225.5" text-anchor="middle">Agent 4</text>
+<rect x="161" y="262" width="119" height="18" rx="9" fill="#ccccff"/>
+<text class="agent" x="220.5" y="275.5" text-anchor="middle">Agent 2</text>
+<rect x="282" y="262" width="158" height="18" rx="9" fill="#c1e5f5"/>
+<text class="agent" x="361.0" y="275.5" text-anchor="middle">Agent 3</text>
+<path class="line" d="M294 310L309 231M290 310L281 281"/>
+<text class="note" x="282" y="326" text-anchor="middle" style="font-size:12.5px">Old agents finish and harness launches new agents with the same prompt.</text>
+<text class="note" x="489" y="248" text-anchor="middle">time</text>
+<path class="line" d="M467 255H509" marker-end="url(#infrastructure-open)"/>
+
+<!-- Coordination, Agensh 1.0: avoid duplicating each other's work -->
+<path d="M876.0 94.0A15.3 15.3 0 0 1 861.5 114.0A26.1 26.1 0 0 1 822.0 128.6A33.6 33.6 0 0 1 768.0 134.0A33.6 33.6 0 0 1 714.0 128.6A26.1 26.1 0 0 1 674.5 114.0A15.3 15.3 0 0 1 660.0 94.0A15.3 15.3 0 0 1 674.5 74.0A26.1 26.1 0 0 1 714.0 59.4A33.6 33.6 0 0 1 768.0 54.0A33.6 33.6 0 0 1 822.0 59.4A26.1 26.1 0 0 1 861.5 74.0A15.3 15.3 0 0 1 876.0 94.0Z" fill="#fff" stroke="#042433" stroke-width="1.3"/>
+<text class="note" x="768" y="82" text-anchor="middle">How can others</text>
+<text class="note" x="768" y="99" text-anchor="middle">avoid duplicating</text>
+<text class="note" x="768" y="116" text-anchor="middle">my work?</text>
+
+<rect x="626" y="150" width="100" height="22" rx="5" fill="#c2f1c8"/>
+<text class="agent" x="676.0" y="165.5" text-anchor="middle">Agent 1</text>
+<rect x="810" y="150" width="100" height="22" rx="5" fill="#ccccff"/>
+<text class="agent" x="860.0" y="165.5" text-anchor="middle">Agent 2</text>
+<path class="line" d="M680 148L690.5 134.3" marker-end="url(#infrastructure-open)"/>
+<path class="line" d="M856 148L845.5 134.3" marker-end="url(#infrastructure-open)"/>
+
+<!-- Coordination, Agensh 1.5: better collaborate with each other's work -->
+<path d="M876.0 236.0A15.3 15.3 0 0 1 861.5 256.0A26.1 26.1 0 0 1 822.0 270.6A33.6 33.6 0 0 1 768.0 276.0A33.6 33.6 0 0 1 714.0 270.6A26.1 26.1 0 0 1 674.5 256.0A15.3 15.3 0 0 1 660.0 236.0A15.3 15.3 0 0 1 674.5 216.0A26.1 26.1 0 0 1 714.0 201.4A33.6 33.6 0 0 1 768.0 196.0A33.6 33.6 0 0 1 822.0 201.4A26.1 26.1 0 0 1 861.5 216.0A15.3 15.3 0 0 1 876.0 236.0Z" fill="#fff" stroke="#042433" stroke-width="1.3"/>
+<text class="note" x="768" y="224" text-anchor="middle">How can others</text>
+<text class="note" x="768" y="241" text-anchor="middle">better collaborate</text>
+<text class="note" x="768" y="258" text-anchor="middle">with my work?</text>
+
+<rect x="538" y="304" width="100" height="22" rx="5" fill="#c2f1c8"/>
+<text class="agent" x="588.0" y="319.5" text-anchor="middle">Agent 1</text>
+<rect x="654" y="304" width="100" height="22" rx="5" fill="#ccccff"/>
+<text class="agent" x="704.0" y="319.5" text-anchor="middle">Agent 2</text>
+<rect x="770" y="304" width="100" height="22" rx="5" fill="#c1e5f5"/>
+<text class="agent" x="820.0" y="319.5" text-anchor="middle">Agent 3</text>
+<rect x="886" y="304" width="100" height="22" rx="5" fill="#f2cfee"/>
+<text class="agent" x="936.0" y="319.5" text-anchor="middle">Agent 4</text>
+<path class="line" d="M600 302L678.8 268.8" marker-end="url(#infrastructure-open)"/>
+<path class="line" d="M710 302L720.0 282.0" marker-end="url(#infrastructure-open)"/>
+<path class="line" d="M818 302L813.4 283.7" marker-end="url(#infrastructure-open)"/>
+<path class="line" d="M930 302L858.0 268.1" marker-end="url(#infrastructure-open)"/>
+</svg>
+<!-- /inline:infrastructure -->
+      <figcaption><b>Figure 4.</b> Agensh 1.5 method updates compared to 1.0. Left: lifecycle update. In 1.0, every agent persists for
+        the whole task; in 1.5, each agent organizes its own lifecycle by deciding when to finish, and the harness then
+        launches a new agent in its place. Right: coordination update. In 1.0, agents coordinate so that others avoid
+        duplicating their work; in 1.5, we expand this scope by allowing agents to send others suggestions based on
+        their own work.</figcaption>
+    </figure>
+    <div class="prose">
+      <h3>Recap: Agensh 1.0</h3>
+      <p><a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> is a self-organized multi-agent organization harness without a central orchestrator.
+        Every agent receives the same prompt and runs the same cooperation loop concurrently and asynchronously. In each
+        iteration of the loop, an agent discovers and claims an unfinished sub-task for the team, takes action on it, and
+        merges the result into the team's progress. The loop runs on a lightweight organization infrastructure with three
+        components: a shared <a href="https://about.gitea.com/" target="_blank" rel="noopener">Gitea</a> workspace, a
+        <a href="https://mattermost.com/" target="_blank" rel="noopener">Mattermost</a> message interface, and a shared
+        context. The harness
+        is built on top of an arbitrary agentic loop for each agent, and it currently supports
+        <a href="https://github.com/github/copilot-cli" target="_blank" rel="noopener">Copilot</a>,
+        <a href="https://github.com/openai/codex" target="_blank" rel="noopener">Codex</a>,
+        <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code</a>, and
+        <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">Pi</a>.</p>
+
+      <h3>Lifecycle Update</h3>
+      <p>In Agensh 1.0, every agent persists for the whole task. It keeps one session from its kickoff to the deadline:
+        an idle detector prompts an agent to continue working, which returns it to the same accumulated context. On
+        long-horizon tasks, we observe that persistent agents tend to remain anchored to their starting point. They mostly
+        make incremental refinements to the area they first claimed, while unfinished work elsewhere, often more critical
+        to the goal, receives less attention.</p>
+      <p>Agensh 1.5 lets each agent organize its own lifecycle. An agent decides when to finish its session. Once it has
+        completed its claimed work or explicitly handed it over to a peer, it commits its code, publishes its durable
+        findings to the shared context, and retires. A new agent with a fresh context then takes its place and starts from
+        the organization's current state, which consists of the integrated work in the shared workspace and the findings
+        accumulated in the shared context. The number of concurrent agents therefore stays constant, while the length of
+        each session is set by the agent's own judgment of when its work is complete.</p>
+      <p>A new agent is not anchored to any earlier contribution. It therefore avoids the incremental refinement that
+        persistent agents fall into. This keeps the organization pursuing the critical unfinished work.</p>
+      <!-- TODO: lifecycle ablation result, with numbers, once the experiment finishes. -->
+
+      <h3>Coordination Update</h3>
+      <p>In Agensh 1.0, each agent is told to focus on the work it has claimed, and coordination mostly keeps agents from
+        duplicating each other's work. We observe that an agent's scope is therefore bounded by its own claims. An agent
+        can learn something essential to the whole project by exploring the shared workspace from its own perspective, but
+        when the area it concerns belongs to a peer, the agent neither changes it nor tells the owner, and the problem
+        remains in the project.</p>
+      <p>Agensh 1.5 expands the scope of coordination with suggestions. An agent may find an improvement to an area it
+        does not own and publish it as a suggestion on the shared context, where every agent sees it. The owner of the
+        area responds: it adopts the suggestion, or it answers the author with the reason it does not. Claim ownership is
+        unchanged, but knowledge now crosses claim boundaries, and each suggestion ends in either a change or a reasoned
+        answer. The rationale of inter-agent organization thus widens from “how can others avoid duplicating my work?” to
+        “how can others better collaborate with my work?”.</p>
+    </div>
+  </section>
+
   <section class="wrap" id="skills">
     <h2>Skills: Customizing Your Own Agensh</h2>
     <figure>
       <!-- inline:skills (from figures/skills.svg by ~/inline_svg_figures.py; edit the SVG, then re-run) -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1316 334" class="figsvg fig-skills" role="img" aria-label="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger an organization skill, which can combine organization-wide instructions, a programmatic function, and an additional custom agent. The organization skill&#x27;s output goes to the agents&#x27; context and to their infrastructure, the Agensh core infrastructure: the shared workspace, message interface, and shared context. The agents, each with its own agent skills, are connected to one another and to that infrastructure.">
-<!-- Organization skills (Agensh 1.5 project page, Figure 4), written by ~/skills_figure_web.py. -->
+<!-- Organization skills (Agensh 1.5 project page, Figure 5), written by ~/skills_figure_web.py. -->
 <defs>
 <style>.fig-skills text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; fill:#0f172a; }.fig-skills .title { font-size:20px; font-weight:700; }.fig-skills .item { font-size:15px; }.fig-skills .label { font-size:15px; font-weight:600; }.fig-skills .skill { font-size:13.5px; font-weight:600; }.fig-skills .wire { fill:none; stroke:#1f2a44; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }.fig-skills .edge { font-size:15px; font-style:italic; fill:#334155; }.fig-skills .dash { fill:none; stroke:#1f2a44; stroke-width:1.6; stroke-dasharray:4 3.5; }
 </style>
@@ -398,7 +532,7 @@ footer p { margin:18px 0 0; }
 <text class="label" x="1112" y="324" text-anchor="middle">Agensh core infrastructure</text>
 </svg>
 <!-- /inline:skills -->
-      <figcaption><b>Figure 4.</b> Organization skills. Agent-side events and server-side events trigger an organization skill,
+      <figcaption><b>Figure 5.</b> Organization skills. Agent-side events and server-side events trigger an organization skill,
         which can combine organization-wide instructions, programmatic functions, and additional custom agents; its output goes
         to the agents' context and to their infrastructure: the shared workspace,
         message interface, and shared context.</figcaption>
@@ -427,140 +561,6 @@ footer p { margin:18px 0 0; }
         triggers fire on infrastructure events, such as a merge into the Git main branch, a message delivered on the
         message interface, or a new entry in the shared context. Currently, Agensh 1.5's reusable instructions, hooks, and
         helper functions are expressed as skill functions.</p>
-    </div>
-  </section>
-
-  <section class="wrap" id="method">
-    <h2>Method Update</h2>
-    <figure>
-      <!-- inline:infrastructure (from figures/infrastructure.svg by ~/inline_svg_figures.py; edit the SVG, then re-run) -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 332" class="figsvg fig-infrastructure" role="img" aria-label="Left, self-organized lifecycle: in Agensh 1.0, Agent 1 and Agent 2 persist from task start for the whole task; in Agensh 1.5, old agents finish and the harness launches new agents (Agent 3 and Agent 4) with the same prompt. Right, coordination rationale: in 1.0, agents ask how others can avoid duplicating their work; in 1.5, agents ask how others can better collaborate with their work.">
-<!-- Agensh 1.5 method updates (Agensh 1.5 project page, Figure 5), written by ~/method_figure_web.py: a vector
-     redrawing of the paper draft's figures/infrastructure.pdf with the page's fonts. -->
-<defs>
-<style>.fig-infrastructure text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; fill:#0f172a; }.fig-infrastructure .col { font-size:18px; font-weight:700; }.fig-infrastructure .row { font-size:20px; font-weight:700; }.fig-infrastructure .agent { font-size:13.5px; font-weight:650; }.fig-infrastructure .note { font-size:14px; }.fig-infrastructure .line { fill:none; stroke:#111; stroke-width:1.2; stroke-linecap:round; }.fig-infrastructure .rule { fill:none; stroke:#bfbfbf; stroke-width:1.2; stroke-dasharray:2 3; }
-</style>
-<marker id="infrastructure-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-  <path d="M1 1L9 5L1 9" fill="none" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-</marker>
-</defs>
-
-<!-- Columns and rows -->
-<text class="col" x="268" y="24" text-anchor="middle">Self-organized lifecycle</text>
-<text class="col" x="768" y="24" text-anchor="middle">Coordination rationale</text>
-<path class="rule" d="M526 6V328M8 176H992"/>
-<text class="row" x="10" y="122">Agensh 1.0</text>
-<text class="row" x="10" y="261">Agensh 1.5</text>
-
-<!-- Lifecycle, Agensh 1.0: persistent agents from task start to the end -->
-<text class="note" x="152" y="52" text-anchor="middle">Task start</text>
-<rect x="158" y="60" width="3" height="104" fill="#111"/>
-<rect x="161" y="82" width="279" height="18" rx="9" fill="#c2f1c8"/>
-<text class="agent" x="300.5" y="95.5" text-anchor="middle">Agent 1</text>
-<rect x="161" y="132" width="279" height="18" rx="9" fill="#ccccff"/>
-<text class="agent" x="300.5" y="145.5" text-anchor="middle">Agent 2</text>
-<text class="note" x="414" y="62" text-anchor="middle">persistent agents</text>
-<path class="line" d="M414 67L392 84M414 67L396 134"/>
-<text class="note" x="489" y="111" text-anchor="middle">time</text>
-<path class="line" d="M467 118H509" marker-end="url(#infrastructure-open)"/>
-
-<!-- Lifecycle, Agensh 1.5: agents finish, and the harness launches new ones -->
-<rect x="158" y="196" width="3" height="104" fill="#111"/>
-<rect x="161" y="212" width="147" height="18" rx="9" fill="#c2f1c8"/>
-<text class="agent" x="234.5" y="225.5" text-anchor="middle">Agent 1</text>
-<rect x="310" y="212" width="130" height="18" rx="9" fill="#f2cfee"/>
-<text class="agent" x="375.0" y="225.5" text-anchor="middle">Agent 4</text>
-<rect x="161" y="262" width="119" height="18" rx="9" fill="#ccccff"/>
-<text class="agent" x="220.5" y="275.5" text-anchor="middle">Agent 2</text>
-<rect x="282" y="262" width="158" height="18" rx="9" fill="#c1e5f5"/>
-<text class="agent" x="361.0" y="275.5" text-anchor="middle">Agent 3</text>
-<path class="line" d="M294 310L309 231M290 310L281 281"/>
-<text class="note" x="282" y="326" text-anchor="middle" style="font-size:12.5px">Old agents finish and harness launches new agents with the same prompt.</text>
-<text class="note" x="489" y="248" text-anchor="middle">time</text>
-<path class="line" d="M467 255H509" marker-end="url(#infrastructure-open)"/>
-
-<!-- Coordination, Agensh 1.0: avoid duplicating each other's work -->
-<path d="M876.0 94.0A15.3 15.3 0 0 1 861.5 114.0A26.1 26.1 0 0 1 822.0 128.6A33.6 33.6 0 0 1 768.0 134.0A33.6 33.6 0 0 1 714.0 128.6A26.1 26.1 0 0 1 674.5 114.0A15.3 15.3 0 0 1 660.0 94.0A15.3 15.3 0 0 1 674.5 74.0A26.1 26.1 0 0 1 714.0 59.4A33.6 33.6 0 0 1 768.0 54.0A33.6 33.6 0 0 1 822.0 59.4A26.1 26.1 0 0 1 861.5 74.0A15.3 15.3 0 0 1 876.0 94.0Z" fill="#fff" stroke="#042433" stroke-width="1.3"/>
-<text class="note" x="768" y="82" text-anchor="middle">How can others</text>
-<text class="note" x="768" y="99" text-anchor="middle">avoid duplicating</text>
-<text class="note" x="768" y="116" text-anchor="middle">my work?</text>
-
-<rect x="626" y="150" width="100" height="22" rx="5" fill="#c2f1c8"/>
-<text class="agent" x="676.0" y="165.5" text-anchor="middle">Agent 1</text>
-<rect x="810" y="150" width="100" height="22" rx="5" fill="#ccccff"/>
-<text class="agent" x="860.0" y="165.5" text-anchor="middle">Agent 2</text>
-<path class="line" d="M680 148L690.5 134.3" marker-end="url(#infrastructure-open)"/>
-<path class="line" d="M856 148L845.5 134.3" marker-end="url(#infrastructure-open)"/>
-
-<!-- Coordination, Agensh 1.5: better collaborate with each other's work -->
-<path d="M876.0 236.0A15.3 15.3 0 0 1 861.5 256.0A26.1 26.1 0 0 1 822.0 270.6A33.6 33.6 0 0 1 768.0 276.0A33.6 33.6 0 0 1 714.0 270.6A26.1 26.1 0 0 1 674.5 256.0A15.3 15.3 0 0 1 660.0 236.0A15.3 15.3 0 0 1 674.5 216.0A26.1 26.1 0 0 1 714.0 201.4A33.6 33.6 0 0 1 768.0 196.0A33.6 33.6 0 0 1 822.0 201.4A26.1 26.1 0 0 1 861.5 216.0A15.3 15.3 0 0 1 876.0 236.0Z" fill="#fff" stroke="#042433" stroke-width="1.3"/>
-<text class="note" x="768" y="224" text-anchor="middle">How can others</text>
-<text class="note" x="768" y="241" text-anchor="middle">better collaborate</text>
-<text class="note" x="768" y="258" text-anchor="middle">with my work?</text>
-
-<rect x="538" y="304" width="100" height="22" rx="5" fill="#c2f1c8"/>
-<text class="agent" x="588.0" y="319.5" text-anchor="middle">Agent 1</text>
-<rect x="654" y="304" width="100" height="22" rx="5" fill="#ccccff"/>
-<text class="agent" x="704.0" y="319.5" text-anchor="middle">Agent 2</text>
-<rect x="770" y="304" width="100" height="22" rx="5" fill="#c1e5f5"/>
-<text class="agent" x="820.0" y="319.5" text-anchor="middle">Agent 3</text>
-<rect x="886" y="304" width="100" height="22" rx="5" fill="#f2cfee"/>
-<text class="agent" x="936.0" y="319.5" text-anchor="middle">Agent 4</text>
-<path class="line" d="M600 302L678.8 268.8" marker-end="url(#infrastructure-open)"/>
-<path class="line" d="M710 302L720.0 282.0" marker-end="url(#infrastructure-open)"/>
-<path class="line" d="M818 302L813.4 283.7" marker-end="url(#infrastructure-open)"/>
-<path class="line" d="M930 302L858.0 268.1" marker-end="url(#infrastructure-open)"/>
-</svg>
-<!-- /inline:infrastructure -->
-      <figcaption><b>Figure 5.</b> Agensh 1.5 method updates compared to 1.0. Left: lifecycle update. In 1.0, every agent persists for
-        the whole task; in 1.5, each agent organizes its own lifecycle by deciding when to finish, and the harness then
-        launches a new agent in its place. Right: coordination update. In 1.0, agents coordinate so that others avoid
-        duplicating their work; in 1.5, we expand this scope by allowing agents to send others suggestions based on
-        their own work.</figcaption>
-    </figure>
-    <div class="prose">
-      <h3>Recap: Agensh 1.0</h3>
-      <p><a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> is a self-organized multi-agent organization harness without a central orchestrator.
-        Every agent receives the same prompt and runs the same cooperation loop concurrently and asynchronously. In each
-        iteration of the loop, an agent discovers and claims an unfinished sub-task for the team, takes action on it, and
-        merges the result into the team's progress. The loop runs on a lightweight organization infrastructure with three
-        components: a shared <a href="https://about.gitea.com/" target="_blank" rel="noopener">Gitea</a> workspace, a
-        <a href="https://mattermost.com/" target="_blank" rel="noopener">Mattermost</a> message interface, and a shared
-        context. The harness
-        is built on top of an arbitrary agentic loop for each agent, and it currently supports
-        <a href="https://github.com/github/copilot-cli" target="_blank" rel="noopener">Copilot</a>,
-        <a href="https://github.com/openai/codex" target="_blank" rel="noopener">Codex</a>,
-        <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code</a>, and
-        <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">Pi</a>.</p>
-
-      <h3>Lifecycle Update</h3>
-      <p>In Agensh 1.0, every agent persists for the whole task. It keeps one session from its kickoff to the deadline:
-        an idle detector prompts an agent to continue working, which returns it to the same accumulated context. On
-        long-horizon tasks, we observe that persistent agents tend to remain anchored to their starting point. They mostly
-        make incremental refinements to the area they first claimed, while unfinished work elsewhere, often more critical
-        to the goal, receives less attention.</p>
-      <p>Agensh 1.5 lets each agent organize its own lifecycle. An agent decides when to finish its session. Once it has
-        completed its claimed work or explicitly handed it over to a peer, it commits its code, publishes its durable
-        findings to the shared context, and retires. A new agent with a fresh context then takes its place and starts from
-        the organization's current state, which consists of the integrated work in the shared workspace and the findings
-        accumulated in the shared context. The number of concurrent agents therefore stays constant, while the length of
-        each session is set by the agent's own judgment of when its work is complete.</p>
-      <p>A new agent is not anchored to any earlier contribution. It therefore avoids the incremental refinement that
-        persistent agents fall into. This keeps the organization pursuing the critical unfinished work.</p>
-      <!-- TODO: lifecycle ablation result, with numbers, once the experiment finishes. -->
-
-      <h3>Coordination Update</h3>
-      <p>In Agensh 1.0, each agent is told to focus on the work it has claimed, and coordination mostly keeps agents from
-        duplicating each other's work. We observe that an agent's scope is therefore bounded by its own claims. An agent
-        can learn something essential to the whole project by exploring the shared workspace from its own perspective, but
-        when the area it concerns belongs to a peer, the agent neither changes it nor tells the owner, and the problem
-        remains in the project.</p>
-      <p>Agensh 1.5 expands the scope of coordination with suggestions. An agent may find an improvement to an area it
-        does not own and publish it as a suggestion on the shared context, where every agent sees it. The owner of the
-        area responds: it adopts the suggestion, or it answers the author with the reason it does not. Claim ownership is
-        unchanged, but knowledge now crosses claim boundaries, and each suggestion ends in either a change or a reasoned
-        answer. The rationale of inter-agent organization thus widens from “how can others avoid duplicating my work?” to
-        “how can others better collaborate with my work?”.</p>
     </div>
   </section>
 
