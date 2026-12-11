@@ -177,7 +177,7 @@ footer p { margin:18px 0 0; }
       <a href="#top">Releasing Agensh 1.5, our latest <i>scalable, self-organized</i> multi-agent harness.</a>
       <a class="indent" href="#pareto">Our most exciting finding is that Agensh 1.5 <b>pushes the cost-performance Pareto frontier at scale</b>.</a>
       <a href="#method">We newly support customized Agensh skills and make two major updates based on Agensh 1.0.</a>
-      <a class="indent" href="#comparison">On the hardest tasks of ProgramBench and DeepSWE, Agensh 1.5 outperforms Agensh 1.0 in general.</a></p>
+      <a class="indent" href="#comparison">On the hardest tasks of ProgramBench and DeepSWE, Agensh 1.5 generally outperforms Agensh 1.0.</a></p>
     <!-- TODO: KPI row (as on the Agensh 1.0 page) once the experiments finish. -->
   </section>
 
@@ -207,12 +207,12 @@ footer p { margin:18px 0 0; }
     </figure>
     <div class="prose">
       <p><a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> showed that multi-agent scaling represents a new dimension
-        of test-time scaling. Agensh 1.5 further shows that scaling multi-agent systems advances the cost-performance Pareto frontier.
-        On complex, long-horizon tasks, multi-agent systems are not only stronger and faster but also more economical. Across the
+        of test-time scaling, which scales collective intelligence with parallel compute. Agensh 1.5 further shows that scaling multi-agent systems advances the cost-performance Pareto frontier.
+        On complex, long-horizon tasks, multi-agent systems are faster, stronger, and even more economical. Across the
         five hardest ProgramBench tasks, the multi-agent Pareto frontier generally sits above the single agent, often by a wide
         margin. Averaged over the five tasks, the picture is even clearer: every point on the frontier is a team of at least four
-        agents. Besides scaling up in pursuit of frontier intelligence, we reveal another perspective on multi-agent systems: even
-        at a smaller scale, they are also effective and efficient for long-horizon applications.</p>
+        agents. Besides scaling up in pursuit of frontier intelligence, we show that multi-agent systems are also favorable from a
+        cost-efficiency perspective.</p>
     </div>
   </section>
 
@@ -397,7 +397,9 @@ footer p { margin:18px 0 0; }
         accumulated in the shared context. The number of concurrent agents therefore stays constant, while the length of
         each session is set by the agent's own judgment of when its work is complete.</p>
       <p>A new agent is not anchored to any earlier contribution. It therefore avoids the incremental refinement that
-        persistent agents fall into. This keeps the organization pursuing the critical unfinished work.</p>
+        persistent agents fall into. This keeps the organization pursuing the critical unfinished work. Decoupling each agent's
+        lifecycle from the persistence of the organization demonstrates the value of moving knowledge aggregation from the
+        model's context to the organization's shared context, which further benefits long-horizon scaling.</p>
       <!-- TODO: lifecycle ablation result, with numbers, once the experiment finishes. -->
 
       <h3>Coordination Update</h3>
@@ -565,7 +567,7 @@ footer p { margin:18px 0 0; }
       <p>We extend the classic definition of a skill <a class="cite" href="#ref-skills">[4]</a> to multi-agent organizations: an organization skill is a reusable specification of how to perform a class of
         tasks with multiple agents. It consists of organization-wide agent instructions, scripts, and protocols, together with shared
         and private resources.</p>
-      <p>Users can steer the Agensh 1.5 organization through a trigger-based skill interface. Agent-side event triggers
+      <p>Users can steer the Agensh 1.5 organization through an event-trigger-based skill interface. Agent-side event triggers
         fire on agent activity, including the start or end of an agent session, turn, or tool call. Server-side event
         triggers fire on infrastructure events, such as a merge into the Git main branch, a message delivered on the
         message interface, or a new entry in the shared context. Currently, Agensh 1.5's reusable instructions, hooks, and
@@ -576,12 +578,16 @@ footer p { margin:18px 0 0; }
   <section class="wrap" id="discussion">
     <h2>Discussion</h2>
     <div class="prose">
-      <p>We expect multi-agent systems to become the prevailing workhorse of the post-agentic era. The Agensh project aims to
-        uncover the fundamental design principles of these systems and to bring them into practice. In our view,
-        self-organization is one of the key principles: every agent asynchronously discovers and claims its work, works on
-        it, and merges its progress into the team's work, without a central organizer. Agensh 1.5 extends self-organization
-        to each agent's lifecycle and to how agents collaborate. Agensh 1.5 is a step toward multi-agent organizations for huge
-        long-horizon projects while remaining efficient at scale.</p>
+      <p>Scaling a multi-agent system is a dimension of test-time scaling distinct from scaling a single agent. Single-agent
+        test-time scaling spends more compute within one context, for example through longer reasoning, a higher reasoning
+        effort, or a longer session. Multi-agent scaling spends compute across many contexts that run in parallel and
+        coordinate through the organization's shared workspace, message interface, and shared context.</p>
+      <p>The two dimensions are complementary. Each agent in an Agensh organization can itself apply any single-agent
+        test-time scaling, so the number of agents multiplies the compute each agent spends rather than replacing it. Our
+        experiments reflect this: every agent already runs at a high or xhigh reasoning effort, yet adding agents still
+        advances the cost-performance Pareto frontier (Figure 1). Multi-agent scaling also relaxes two limits that
+        single-agent scaling cannot: one context bounds how much work an agent can hold at once, and one agent makes progress
+        sequentially, whereas an organization distributes the work across contexts and makes progress in parallel.</p>
     </div>
   </section>
 </main>
