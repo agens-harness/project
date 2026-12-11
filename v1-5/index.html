@@ -208,7 +208,7 @@ footer p { margin:18px 0 0; }
     <div class="prose">
       <p><a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> showed that multi-agent scaling represents a new dimension
         of test-time scaling, which scales collective intelligence with parallel compute. Agensh 1.5 further shows that scaling multi-agent systems advances the cost-performance Pareto frontier.
-        On complex, long-horizon tasks, multi-agent systems are faster, stronger, and even more economical. Across the
+        On complex long-horizon tasks, multi-agent systems are faster, stronger, and even more economical. Across the
         five hardest ProgramBench tasks, the multi-agent Pareto frontier generally sits above the single agent, often by a wide
         margin. Averaged over the five tasks, the picture is even clearer: every point on the frontier is a team of at least four
         agents. Besides scaling up in pursuit of frontier intelligence, we show that multi-agent systems are also favorable from a
@@ -384,7 +384,7 @@ footer p { margin:18px 0 0; }
         <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code</a>, and
         <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">Pi</a>.</p>
 
-      <h3>Lifecycle Update</h3>
+      <h3>New: Self-Organized Lifecycle</h3>
       <p>In Agensh 1.0, every agent persists for the whole task. It keeps one session from its kickoff to the deadline:
         an idle detector prompts an agent to continue working, which returns it to the same accumulated context. On
         long-horizon tasks, we observe that persistent agents tend to remain anchored to their starting point. They mostly
@@ -396,13 +396,12 @@ footer p { margin:18px 0 0; }
         the organization's current state, which consists of the integrated work in the shared workspace and the findings
         accumulated in the shared context. The number of concurrent agents therefore stays constant, while the length of
         each session is set by the agent's own judgment of when its work is complete.</p>
-      <p>A new agent is not anchored to any earlier contribution. It therefore avoids the incremental refinement that
-        persistent agents fall into. This keeps the organization pursuing the critical unfinished work. Decoupling each agent's
-        lifecycle from the persistence of the organization demonstrates the value of moving knowledge aggregation from the
-        model's context to the organization's shared context, which further benefits long-horizon scaling.</p>
+      <p>A new agent is not anchored to its earlier contribution. It therefore avoids the incremental refinement that
+        persistent agents fall into. The idea of moving history and knowledge from agent context to organization state keeps the
+        organization pursuing the critical unfinished work, which further benefits long-horizon scaling.</p>
       <!-- TODO: lifecycle ablation result, with numbers, once the experiment finishes. -->
 
-      <h3>Coordination Update</h3>
+      <h3>New: Peer Co-Organization</h3>
       <p>In Agensh 1.0, each agent is told to focus on the work it has claimed, and coordination mostly keeps agents from
         duplicating each other's work. We observe that an agent's scope is therefore bounded by its own claims. An agent
         can learn something essential to the whole project by exploring the shared workspace from its own perspective, but
@@ -413,7 +412,8 @@ footer p { margin:18px 0 0; }
         area responds: it adopts the suggestion, or it answers the author with the reason it does not. Claim ownership is
         unchanged, but knowledge now crosses claim boundaries, and each suggestion ends in either a change or a reasoned
         answer. The rationale of inter-agent organization thus widens from “how can others avoid duplicating my work?” to
-        “how can others better collaborate with my work?”.</p>
+        “how can others better collaborate with my work?”, extending self-organization to peer
+        co-organization.</p>
     </div>
   </section>
 
@@ -578,16 +578,14 @@ footer p { margin:18px 0 0; }
   <section class="wrap" id="discussion">
     <h2>Discussion</h2>
     <div class="prose">
-      <p>Scaling a multi-agent system is a dimension of test-time scaling distinct from scaling a single agent. Single-agent
-        test-time scaling spends more compute within one context, for example through longer reasoning, a higher reasoning
-        effort, or a longer session. Multi-agent scaling spends compute across many contexts that run in parallel and
-        coordinate through the organization's shared workspace, message interface, and shared context.</p>
-      <p>The two dimensions are complementary. Each agent in an Agensh organization can itself apply any single-agent
-        test-time scaling, so the number of agents multiplies the compute each agent spends rather than replacing it. Our
-        experiments reflect this: every agent already runs at a high or xhigh reasoning effort, yet adding agents still
-        advances the cost-performance Pareto frontier (Figure 1). Multi-agent scaling also relaxes two limits that
-        single-agent scaling cannot: one context bounds how much work an agent can hold at once, and one agent makes progress
-        sequentially, whereas an organization distributes the work across contexts and makes progress in parallel.</p>
+      <p>Scaling multi-agent systems is a dimension of test-time scaling orthogonal to single-agent test-time scaling, with
+        advantages of its own. <a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> showed that, at scale, it
+        reduces the latency to reach a given level of performance; Agensh 1.5 shows that this gain does not come at the expense of
+        cost-efficiency.</p>
+      <p>We believe multi-agent intelligence will become the prevailing form of future intelligence, and we hope to make it
+        available to everyone. Safety and alignment remain research topics of the highest priority, while effectiveness and
+        efficiency matter to every user. The Agensh 1 series marks our initial exploration of next-generation intelligence,
+        and we hope it provides a starting point and a platform for future research.</p>
     </div>
   </section>
 </main>
