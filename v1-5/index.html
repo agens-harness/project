@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence</title>
-<meta name="description" content="Agensh 1.5 is our latest scalable, self-organized multi-agent harness. It pushes the cost-performance Pareto frontier at scale, supports customized Agensh skills, and makes two major updates to Agensh 1.0: a self-organized agent lifecycle and a revised rationale for agent coordination.">
+<meta name="description" content="Agensh 1.5 is our latest scalable, self-organized multi-agent harness. It pushes the cost-performance Pareto frontier at scale and makes two major updates to Agensh 1.0: a self-organized agent lifecycle and a revised rationale for agent coordination.">
 <meta property="og:title" content="Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence">
 <meta property="og:description" content="Our latest scalable, self-organized multi-agent harness, pushing the cost-performance Pareto frontier at scale.">
 <meta property="og:image" content="figures/infrastructure.svg">
@@ -177,7 +177,7 @@ footer p { margin:18px 0 0; }
     <p class="lead lead-lines">
       <a href="#top">Releasing Agensh 1.5, our latest <i>scalable, self-organized</i> multi-agent harness.</a>
       <a class="indent" href="#pareto">Our most exciting finding is that Agensh 1.5 <b>pushes the cost-performance Pareto frontier at scale</b>.</a>
-      <a href="#method">We newly support customized Agensh skills and make two major updates based on Agensh 1.0.</a>
+      <a href="#method">We make two major updates based on Agensh 1.0.</a>
       <a class="indent" href="#comparison">On the hardest tasks of ProgramBench and DeepSWE, Agensh 1.5 generally outperforms Agensh 1.0.</a></p>
     <!-- TODO: KPI row (as on the Agensh 1.0 page) once the experiments finish. -->
   </section>
@@ -283,7 +283,9 @@ footer p { margin:18px 0 0; }
   </section>
 
   <section class="wrap" id="method">
-    <h2>Method Update</h2>
+    <div class="prose">
+      <p>Next, we briefly introduce the Agensh 1.5 method updates.</p>
+    </div>
     <figure>
       <!-- inline:infrastructure (from figures/infrastructure.svg by ~/inline_svg_figures.py; edit the SVG, then re-run) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 332" class="figsvg fig-infrastructure" role="img" aria-label="Left, self-organized lifecycle: in Agensh 1.0, Agent 1 and Agent 2 persist from task start for the whole task; in Agensh 1.5, old agents finish and the harness launches new agents (Agent 3 and Agent 4) with the same prompt. Right, coordination rationale: in 1.0, agents ask how others can avoid duplicating their work; in 1.5, agents ask how others can better collaborate with their work.">
@@ -385,7 +387,7 @@ footer p { margin:18px 0 0; }
         <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">Claude Code</a>, and
         <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">Pi</a>.</p>
 
-      <h3>New: Self-Organized Lifecycle</h3>
+      <h3>Agensh 1.5 Self-Organized Lifecycle</h3>
       <p>In Agensh 1.0, every agent persists for the whole task. It keeps one session from its kickoff to the deadline:
         an idle detector prompts an agent to continue working, which returns it to the same accumulated context. On
         long-horizon tasks, we observe that persistent agents tend to remain anchored to their starting point. They mostly
@@ -402,7 +404,7 @@ footer p { margin:18px 0 0; }
         organization pursuing the critical unfinished work, which further benefits long-horizon scaling.</p>
       <!-- TODO: lifecycle ablation result, with numbers, once the experiment finishes. -->
 
-      <h3>New: Peer Co-Organization via Suggestions</h3>
+      <h3>Peer Co-Organization via Suggestions</h3>
       <p>In Agensh 1.0, each agent is told to focus on the work it has claimed, and coordination mostly keeps agents from
         duplicating each other's work. We observe that an agent's scope is therefore bounded by its own claims. An agent
         can learn something essential to the whole project by exploring the shared workspace from its own perspective, but
@@ -415,178 +417,6 @@ footer p { margin:18px 0 0; }
         answer. The rationale of inter-agent organization thus widens from “how can others avoid duplicating my work?” to
         “how can others better collaborate with my work?”, extending self-organization to peer
         co-organization.</p>
-    </div>
-  </section>
-
-  <section class="wrap" id="skills">
-    <h2>Skills: Customizing Your Own Agensh</h2>
-    <figure>
-      <!-- inline:skills (from figures/skills.svg by ~/inline_svg_figures.py; edit the SVG, then re-run) -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1316 334" class="figsvg fig-skills" role="img" aria-label="Agent-side events (session start or end, turn start or end, tool call start or end) and server-side events (for example, a merge into Git main, a message delivered, or a new shared-context entry) trigger an organization skill, which can combine organization-wide instructions, a programmatic function, and an additional custom agent. The organization skill&#x27;s output goes to the agents&#x27; context and to their infrastructure, the Agensh core infrastructure: the shared workspace, message interface, and shared context. The agents, each with its own agent skills, are connected to one another and to that infrastructure.">
-<!-- Organization skills (Agensh 1.5 project page, Figure 5), written by ~/skills_figure_web.py. -->
-<defs>
-<style>.fig-skills text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; fill:#0f172a; }.fig-skills .title { font-size:20px; font-weight:700; }.fig-skills .item { font-size:15px; }.fig-skills .label { font-size:15px; font-weight:600; }.fig-skills .skill { font-size:13.5px; font-weight:600; }.fig-skills .wire { fill:none; stroke:#1f2a44; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }.fig-skills .edge { font-size:15px; font-style:italic; fill:#334155; }.fig-skills .dash { fill:none; stroke:#1f2a44; stroke-width:1.6; stroke-dasharray:4 3.5; }
-</style>
-<marker id="skills-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-  <path d="M0 1L9 5L0 9z" fill="#1f2a44"/>
-</marker>
-<symbol id="skills-i-play" viewBox="0 0 24 24"><path fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 5.5v13l10.5-6.5z"/></symbol>
-<symbol id="skills-i-cycle" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.9"/><path d="M4.5 12a7.5 7.5 0 0 1 13.2-4.9"/><path d="M18.3 3.4v4.1h-4.1"/><path d="M5.7 20.6v-4.1h4.1"/></g></symbol>
-<symbol id="skills-i-wrench" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 3.4a5.6 5.6 0 0 0-5.3 7.4l-5.6 5.6a2.05 2.05 0 0 0 2.9 2.9l5.6-5.6a5.6 5.6 0 0 0 7.4-5.3l-3.2 3.2-2.4-.6-.6-2.4z"/></g></symbol>
-<symbol id="skills-i-branch" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="5" r="2.2"/><circle cx="6.5" cy="19" r="2.2"/><circle cx="17.5" cy="7" r="2.2"/><path d="M6.5 7.2v9.6"/><path d="M17.5 9.2c0 4.6-7.4 3.8-10.1 7.8"/></g></symbol>
-<symbol id="skills-i-mail" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7.2l8.4 6 8.4-6"/></g></symbol>
-<symbol id="skills-i-doc" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8.2l4.3 4.3V21H6z"/><path d="M14 3v4.5h4.5"/><path d="M8.8 12h6.4M8.8 15h6.4M8.8 18h4.2"/></g></symbol>
-<symbol id="skills-i-code" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 7.2L3.5 12l4.7 4.8"/><path d="M15.8 7.2l4.7 4.8-4.7 4.8"/><path d="M13.4 4.8l-2.8 14.4"/></g></symbol>
-<symbol id="skills-i-robot" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11.5" rx="3.6"/><path d="M12 8V5.4"/><circle cx="12" cy="4" r="1.4"/><path d="M4.5 11.8H3v4.2h1.5M19.5 11.8H21v4.2h-1.5"/><circle fill="#1f2a44" stroke="none" cx="9.4" cy="13.8" r="1.25"/><circle fill="#1f2a44" stroke="none" cx="14.6" cy="13.8" r="1.25"/></g></symbol>
-<symbol id="skills-i-folder" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18.5V5.8A1.3 1.3 0 0 1 4.8 4.5h4l2 2.2h7.4a1.3 1.3 0 0 1 1.3 1.3V9.5"/><path d="M3.5 18.5l2.6-8.2a1.3 1.3 0 0 1 1.2-.8h13.2a1 1 0 0 1 1 1.3l-2.4 7.7z"/></g></symbol>
-<symbol id="skills-i-chat" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-1 0-2-.15-2.9-.4L5 20l1-3.6C4.4 15 3.5 13.2 3.5 11.2 3.5 7.2 7.3 4 12 4z"/><circle fill="#1f2a44" stroke="none" cx="8.6" cy="11.2" r="1.1"/><circle fill="#1f2a44" stroke="none" cx="12" cy="11.2" r="1.1"/><circle fill="#1f2a44" stroke="none" cx="15.4" cy="11.2" r="1.1"/></g></symbol>
-<symbol id="skills-i-instr" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3.6c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v.9"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></g></symbol>
-<symbol id="skills-i-db" viewBox="0 0 24 24"><g fill="none" stroke="#1f2a44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.6" rx="7.5" ry="2.8"/><path d="M4.5 5.6v12.8c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.6"/><path d="M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></g></symbol>
-</defs>
-
-<!-- Events -->
-<rect x="59" y="14" width="350" height="144" rx="12" fill="#eef3fd" stroke="#9fbbe9" stroke-width="1.5"/>
-<text class="title" x="75" y="41">Agent-side events</text>
-<rect x="71" y="52" width="326" height="29" rx="8" fill="#fff" stroke="#c9ccd6" stroke-width="1.2"/>
-<use href="#skills-i-play" xlink:href="#skills-i-play" x="86" y="55" width="23" height="23"/>
-<text class="item" x="123" y="71.5">Session start / end</text>
-<rect x="71" y="86" width="326" height="29" rx="8" fill="#fff" stroke="#c9ccd6" stroke-width="1.2"/>
-<use href="#skills-i-cycle" xlink:href="#skills-i-cycle" x="86" y="89" width="23" height="23"/>
-<text class="item" x="123" y="105.5">Turn start / end</text>
-<rect x="71" y="120" width="326" height="29" rx="8" fill="#fff" stroke="#c9ccd6" stroke-width="1.2"/>
-<use href="#skills-i-wrench" xlink:href="#skills-i-wrench" x="86" y="123" width="23" height="23"/>
-<text class="item" x="123" y="139.5">Tool call start / end</text>
-<rect x="59" y="170" width="350" height="144" rx="12" fill="#ebf7f0" stroke="#9fd1b5" stroke-width="1.5"/>
-<text class="title" x="75" y="197">Server-side events <tspan font-style="italic" font-weight="400">e.g.</tspan></text>
-<rect x="71" y="208" width="326" height="29" rx="8" fill="#fff" stroke="#c9ccd6" stroke-width="1.2"/>
-<use href="#skills-i-branch" xlink:href="#skills-i-branch" x="86" y="211" width="23" height="23"/>
-<text class="item" x="123" y="227.5">Merge into Git main</text>
-<rect x="71" y="242" width="326" height="29" rx="8" fill="#fff" stroke="#c9ccd6" stroke-width="1.2"/>
-<use href="#skills-i-mail" xlink:href="#skills-i-mail" x="86" y="245" width="23" height="23"/>
-<text class="item" x="123" y="261.5">Message delivered</text>
-<rect x="71" y="276" width="326" height="29" rx="8" fill="#fff" stroke="#c9ccd6" stroke-width="1.2"/>
-<use href="#skills-i-doc" xlink:href="#skills-i-doc" x="86" y="279" width="23" height="23"/>
-<text class="item" x="123" y="295.5">New shared-context entry</text>
-
-<!-- Both kinds of event trigger the organization skill -->
-<path class="wire" d="M409 95H421a8 8 0 0 1 8 8V163a8 8 0 0 0 8 8H523" marker-end="url(#skills-head)"/>
-<path class="wire" d="M409 246H421a8 8 0 0 0 8-8V179a8 8 0 0 1 8-8"/>
-<text class="edge" x="481.5" y="162" text-anchor="middle">trigger</text>
-
-<!-- Organization skill: organization-wide instructions, a programmatic function, an additional custom agent -->
-<rect x="526" y="42" width="264" height="258" rx="14" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.6"/>
-<text class="title" x="658" y="73" text-anchor="middle" style="font-size:21px">Organization skill</text>
-<rect x="541" y="86" width="234" height="58" rx="9" fill="#fff" stroke="#cdc3ec" stroke-width="1.2"/>
-<use href="#skills-i-instr" xlink:href="#skills-i-instr" x="554" y="98" width="34" height="34"/>
-<text class="label" x="600" y="111">Organization-wide</text>
-<text class="label" x="600" y="131">instruction</text>
-<rect x="541" y="152" width="234" height="58" rx="9" fill="#fff" stroke="#cdc3ec" stroke-width="1.2"/>
-<use href="#skills-i-code" xlink:href="#skills-i-code" x="554" y="164" width="34" height="34"/>
-<text class="label" x="600" y="177">Programmatic</text>
-<text class="label" x="600" y="197">function</text>
-<rect x="541" y="218" width="234" height="58" rx="9" fill="#fff" stroke="#cdc3ec" stroke-width="1.2"/>
-<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="554" y="230" width="34" height="34"/>
-<text class="label" x="600" y="243">Additional</text>
-<text class="label" x="600" y="263">custom agent</text>
-
-
-<!-- The output splits: to the agents' context (up, into the first agent) and to their infrastructure (down) -->
-<path class="wire" d="M790 171H852"/>
-<text class="edge" x="821" y="162" text-anchor="middle">output</text>
-<path class="wire" d="M852 171V139a8 8 0 0 1 8-8H948" marker-end="url(#skills-head)"/>
-<text class="edge" x="900" y="123" text-anchor="middle">to context</text>
-<path class="wire" d="M852 171V226a8 8 0 0 0 8 8H934" marker-end="url(#skills-head)"/>
-<text class="edge" x="900" y="226" text-anchor="middle">to infra</text>
-
-<!-- Agents, connected to one another and to the infrastructure -->
-<rect x="964" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
-<text class="skill" x="994" y="23" text-anchor="middle">Agent</text>
-<text class="skill" x="994" y="39" text-anchor="middle">skill</text>
-<path class="dash" d="M994 48V70.5"/>
-<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="973" y="68" width="42" height="42"/>
-<rect x="954" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="994" y="135.5" text-anchor="middle">Agent</text>
-<rect x="1082" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
-<text class="skill" x="1112" y="23" text-anchor="middle">Agent</text>
-<text class="skill" x="1112" y="39" text-anchor="middle">skill</text>
-<path class="dash" d="M1112 48V70.5"/>
-<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="1091" y="68" width="42" height="42"/>
-<rect x="1072" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="1112" y="135.5" text-anchor="middle">Agent</text>
-<rect x="1200" y="8" width="60" height="38" rx="7" fill="#f4f0fd" stroke="#b29ee6" stroke-width="1.3"/>
-<text class="skill" x="1230" y="23" text-anchor="middle">Agent</text>
-<text class="skill" x="1230" y="39" text-anchor="middle">skill</text>
-<path class="dash" d="M1230 48V70.5"/>
-<use href="#skills-i-robot" xlink:href="#skills-i-robot" x="1209" y="68" width="42" height="42"/>
-<rect x="1190" y="117" width="80" height="27" rx="8" fill="#dde9fb" stroke="#9fbbe9" stroke-width="1.3"/>
-<text class="label" x="1230" y="135.5" text-anchor="middle">Agent</text>
-<text x="1288" y="134" text-anchor="middle" style="font-size:20px; font-weight:700">…</text>
-<path class="dash" d="M1022 90H1084" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M1140 90H1202" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M994 152V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M1112 152V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-<path class="dash" d="M1230 152V184" marker-start="url(#skills-head)" marker-end="url(#skills-head)"/>
-
-<!-- Agensh core infrastructure -->
-<rect x="940" y="191" width="108" height="86" rx="11" fill="#e4f4e9" stroke="#2f7a4f" stroke-width="1.8"/>
-<use href="#skills-i-folder" xlink:href="#skills-i-folder" x="978" y="198" width="32" height="32"/>
-<text class="label" x="994" y="248" text-anchor="middle">Shared</text>
-<text class="label" x="994" y="267" text-anchor="middle">workspace</text>
-<rect x="1058" y="191" width="108" height="86" rx="11" fill="#e4f4e9" stroke="#2f7a4f" stroke-width="1.8"/>
-<use href="#skills-i-chat" xlink:href="#skills-i-chat" x="1096" y="198" width="32" height="32"/>
-<text class="label" x="1112" y="248" text-anchor="middle">Message</text>
-<text class="label" x="1112" y="267" text-anchor="middle">interface</text>
-<rect x="1176" y="191" width="108" height="86" rx="11" fill="#e4f4e9" stroke="#2f7a4f" stroke-width="1.8"/>
-<use href="#skills-i-db" xlink:href="#skills-i-db" x="1214" y="198" width="32" height="32"/>
-<text class="label" x="1230" y="248" text-anchor="middle">Shared</text>
-<text class="label" x="1230" y="267" text-anchor="middle">context</text>
-<path class="wire" d="M994 277V302H1230V277M1112 277V302"/>
-<text class="label" x="1112" y="324" text-anchor="middle">Agensh core infrastructure</text>
-</svg>
-<!-- /inline:skills -->
-      <figcaption><b>Figure 5.</b> Organization skills. Agent-side events and server-side events trigger an organization skill,
-        which can combine organization-wide instructions, programmatic functions, and additional custom agents; its output goes
-        to the agents' context and to their infrastructure: the shared workspace,
-        message interface, and shared context.</figcaption>
-    </figure>
-    <figure>
-      <table class="compare">
-        <thead>
-          <tr><th scope="col"></th><th scope="col">Agent skill <a class="cite" href="#ref-skills">[4]</a> <a class="cite" href="#ref-claude-code-skills">[5]</a></th><th scope="col">Organization skill (Agensh 1.5)</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Scope</th><td>One agent</td><td>A multi-agent organization</td></tr>
-          <tr><th scope="row">Components</th><td>Agent instructions, scripts, resources</td><td>Organization-wide agent instructions, scripts, protocols</td></tr>
-          <tr><th scope="row">Triggered by</th><td>The agent or the user</td><td>Organization-wide agent or infrastructure events, or the user</td></tr>
-          <tr><th scope="row">Executables</th><td>Programmatic function</td><td>Programmatic function or additional custom agent</td></tr>
-          <tr><th scope="row">Output to</th><td>The agent's context</td><td>Agents' context and infrastructure</td></tr>
-        </tbody>
-      </table>
-      <figcaption><b>Table 1.</b> Comparing organization skills with agent skills.</figcaption>
-    </figure>
-    <div class="prose">
-      <p>We extend the classic definition of a skill <a class="cite" href="#ref-skills">[4]</a> to multi-agent organizations: an organization skill is a reusable specification of how to perform a class of
-        tasks with multiple agents. It consists of organization-wide agent instructions, scripts, and protocols, together with shared
-        and private resources.</p>
-      <p>Users can steer the Agensh 1.5 organization through an event-trigger-based skill interface. Agent-side event triggers
-        fire on agent activity, including the start or end of an agent session, turn, or tool call. Server-side event
-        triggers fire on infrastructure events, such as a merge into the Git main branch, a message delivered on the
-        message interface, or a new entry in the shared context. Currently, Agensh 1.5's reusable instructions, hooks, and
-        helper functions are expressed as skill functions.</p>
-    </div>
-  </section>
-
-  <section class="wrap" id="discussion">
-    <h2>Discussion</h2>
-    <div class="prose">
-      <p>Scaling multi-agent systems is a dimension of test-time scaling orthogonal to single-agent test-time scaling, with
-        advantages of its own. <a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> showed that, at scale, it
-        reduces the latency to reach a given level of performance; Agensh 1.5 shows that this gain does not come at the expense of
-        cost-efficiency.</p>
-      <p>We believe multi-agent intelligence will become the prevailing form of future intelligence, and we hope to make it
-        available to everyone. Safety and alignment are research topics of top priority, while effectiveness and
-        efficiency are concerns shared by every user. The Agensh 1 series marks our initial exploration of next-generation intelligence,
-        and we hope it provides a starting point as well as a platform for future research.</p>
     </div>
   </section>
 </main>
@@ -605,12 +435,6 @@ footer p { margin:18px 0 0; }
     <li id="ref-deepswe">Wenqi Huang, Charley Lee, Leonard Tng, and Serena Ge.
       <a href="https://arxiv.org/abs/2607.07946" target="_blank" rel="noopener">DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</a>.
       arXiv preprint arXiv:2607.07946, 2026.</li>
-    <li id="ref-skills">Anthropic.
-      <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Equipping agents for the real world with Agent Skills</a>.
-      Anthropic Engineering Blog, 2025.</li>
-    <li id="ref-claude-code-skills">Anthropic.
-      <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Extend Claude with skills</a>.
-      Claude Code documentation, 2026.</li>
   </ol>
 </section>
 
