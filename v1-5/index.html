@@ -229,15 +229,17 @@ footer p { margin:18px 0 0; }
         <button class="replay-btn" type="button" aria-label="Replay Figure 2 animation">↻ Replay</button>
       </div>
       <div class="panel" role="tabpanel" id="panel-pb16-opus" aria-labelledby="tab-pb16-opus" hidden>
-        <img src="figures/pb16-opus.svg?v=7357c9455276" data-src="figures/pb16-opus-animated.svg?v=99437aca96e0" data-js="figures/pb16-opus-animated.js?v=da5f66078bd1" data-figure="pb16-opus" alt="Mean test-pass rate over the five hardest ProgramBench tasks at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5. From 1h to 6h, Agensh 1.5 reaches 30.9%, 64.1%, 70.6%, 73.0%, 75.0%, and 75.7%, and Agensh 1.0 reaches 46.6%, 65.8%, 68.0%, 70.4%, 71.4%, and 75.0%." width="900" height="389" loading="lazy">
+        <img src="figures/pb16-opus.svg?v=8becad9ca953" data-src="figures/pb16-opus-animated.svg?v=e3382bdd5986" data-js="figures/pb16-opus-animated.js?v=fa6371329628" data-figure="pb16-opus" alt="Mean test-pass rate over the five hardest ProgramBench tasks against the mean token budget spent per task (log scale), at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5. From 1h to 6h, Agensh 1.5 reaches 30.9%, 64.1%, 70.6%, 73.0%, 75.0%, and 75.7% at $273, $793, $1,156, $1,472, $1,848, and $2,140 per task; Agensh 1.0 reaches 46.6%, 65.8%, 68.0%, 70.4%, 71.4%, and 75.0% at $377, $932, $1,368, $1,761, $2,163, and $2,542 per task." width="900" height="389" loading="lazy">
       </div>
       <div class="panel" role="tabpanel" id="panel-pb16-gpt" aria-labelledby="tab-pb16-gpt">
-        <img src="figures/pb16-gpt.svg?v=a89a731847e2" data-src="figures/pb16-gpt-animated.svg?v=6323682c6b8b" data-js="figures/pb16-gpt-animated.js?v=52bbdf353ff5" data-figure="pb16-gpt" alt="Mean test-pass rate over the five hardest ProgramBench tasks at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with GPT 6.1 Sol. From 1h to 6h, Agensh 1.5 reaches 38.0%, 42.8%, 49.1%, 51.4%, 52.4%, and 53.1%, and Agensh 1.0 reaches 38.1%, 41.8%, 42.5%, 43.4%, 43.7%, and 43.9%." width="900" height="389">
+        <img src="figures/pb16-gpt.svg?v=fb3c615e2f84" data-src="figures/pb16-gpt-animated.svg?v=cdd06e9bb9a0" data-js="figures/pb16-gpt-animated.js?v=ae572e686718" data-figure="pb16-gpt" alt="Mean test-pass rate over the five hardest ProgramBench tasks against the mean token budget spent per task (log scale), at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with GPT 6.1 Sol. From 1h to 6h, Agensh 1.5 reaches 38.0%, 42.8%, 49.1%, 51.4%, 52.4%, and 53.1% at $94, $205, $322, $443, $566, and $670 per task; Agensh 1.0 reaches 38.1%, 41.8%, 42.5%, 43.4%, 43.7%, and 43.9% at $73, $141, $206, $275, $343, and $408 per task." width="900" height="389">
       </div>
       <figcaption><b>Figure 2.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a>
-        tasks with 16 agents over a 6h run. We report the mean test-pass rate at each hour. With GPT 6.1 Sol, Agensh 1.5 leads
-        from the second hour and finishes at 53.1% against 43.9%. With Claude Opus 5.5, Agensh 1.0 starts faster, and Agensh 1.5
-        leads from the third hour, finishing at 75.7% against 75.0%.</figcaption>
+        tasks with 16 agents over a 6h run. Each dot marks the mean test-pass rate and the mean token budget spent per task at
+        each hour. With GPT 6.1 Sol, Agensh 1.5 spends more per hour, but at the same token budget it reaches higher pass rates
+        from about $200 per task on, finishing at 53.1% against 43.9%. With Claude Opus 5.5, Agensh 1.5 spends less at every hour;
+        Agensh 1.0 starts faster, but from the third hour on Agensh 1.5 reaches higher pass rates at lower cost, finishing at 75.7%
+        ($2,140 per task) against 75.0% ($2,542).</figcaption>
     </figure>
     <figure class="anim-figure">
       <div class="fig-head">
