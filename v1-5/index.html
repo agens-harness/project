@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier through Multi-Agent Intelligence</title>
+<title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence</title>
 <meta name="description" content="Agensh 1.5 is our latest scalable, self-organized multi-agent harness. It pushes the cost-performance Pareto frontier at scale, supports customized Agensh skills, and makes two major updates to Agensh 1.0: a self-organized agent lifecycle and a revised rationale for agent coordination.">
-<meta property="og:title" content="Agensh 1.5: Advancing the Cost-Performance Pareto Frontier through Multi-Agent Intelligence">
+<meta property="og:title" content="Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence">
 <meta property="og:description" content="Our latest scalable, self-organized multi-agent harness, pushing the cost-performance Pareto frontier at scale.">
 <meta property="og:image" content="figures/infrastructure.svg">
 <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -156,7 +156,7 @@ footer p { margin:18px 0 0; }
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>
   Agensh 1.0</a>
 <header class="hero wrap" id="top">
-  <h1><span class="name">Agensh 1.5</span>: Advancing the <span class="nowrap">Cost-Performance</span> Pareto Frontier through <span class="nowrap">Multi-Agent</span> Intelligence</h1>
+  <h1><span class="name">Agensh 1.5</span>: Advancing the <span class="nowrap">Cost-Performance</span> Pareto Frontier with <span class="nowrap">Multi-Agent</span> Intelligence</h1>
   <p class="authors">
     <span>Ting Song<sup>*</sup></span> <span>Zhihao Zhan<sup>*</sup></span> <span>Li Dong<sup>†</sup></span> <span>Shundi Wu</span> <span>Maoquan Wang</span> <span>Hanze Dong</span><br>
     <span>Xinxing Xu</span> <span>Shaohan Huang</span> <span>Rao Fu</span> <span>Shengyu Fu</span> <span>Yan Xia<sup>†</sup></span> <span>Furu Wei<sup>†</sup></span>
@@ -205,6 +205,15 @@ footer p { margin:18px 0 0; }
         at each one-sixth agent-hour checkpoint (every 16h for 1 agent, 8h for 2, 4h for 4, 2h for 8, 1h for 16 agents). The golden curve is the cost-performance Pareto frontier derived from these checkpoints,
         and most dots on it come from multi-agent teams.</figcaption>
     </figure>
+    <div class="prose">
+      <p><a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> showed that multi-agent scaling represents a new dimension
+        of test-time scaling. Agensh 1.5 further shows that scaling multi-agent systems advances the cost-performance Pareto frontier.
+        On complex, long-horizon tasks, multi-agent systems are not only stronger and faster but also more economical. Across the
+        five hardest ProgramBench tasks, the multi-agent Pareto frontier generally sits above the single agent, often by a wide
+        margin. Averaged over the five tasks, the picture is even clearer: every point on the frontier is a team of at least four
+        agents. Besides scaling up in pursuit of frontier intelligence, multi-agent systems open up another opportunity: even
+        at their smallest scale, they are an effective choice for everyday challenges.</p>
+    </div>
   </section>
 
   <section class="wrap" id="comparison">
@@ -603,7 +612,7 @@ footer p { margin:18px 0 0; }
 <section class="wrap" id="citation">
   <h2>Citation</h2>
 <pre>@misc{song2026agensh15,
-  title        = {Agensh 1.5: Advancing the Cost-Performance Pareto Frontier through
+  title        = {Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with
                   Multi-Agent Intelligence},
   author       = {Song, Ting and Zhan, Zhihao and Dong, Li and Wu, Shundi and Wang, Maoquan and
                   Dong, Hanze and Xu, Xinxing and Huang, Shaohan and Fu, Rao and Fu, Shengyu and
