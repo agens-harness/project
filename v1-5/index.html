@@ -18,7 +18,7 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
   --page:#fbfbf9; --surface:#fff; --ink:#111; --ink-2:#4a4944; --muted:#77756f;
-  --border:rgba(17,17,17,.12); --accent:#256abf;
+  --border:rgba(17,17,17,.12); --accent:#256abf; --code:#f6f6f3;
 }
 * { box-sizing:border-box; }
 /* The page never scrolls sideways (the opening sentences slide in from beyond the edges). */
@@ -45,11 +45,23 @@ h1 .name { color:var(--accent); white-space:nowrap; }
 @media (max-width:640px) { header.hero { padding-top:80px; } }
 /* A section's one-sentence finding: serif italic under a rule, on one line where the window allows (it may be wider than .wrap). */
 .statement { width:max-content; max-width:calc(100vw - 32px); position:relative; left:50%; transform:translateX(-50%);
-  margin:0 0 30px; padding:12px 24px 0; border-top:1px solid rgba(17,17,17,.25); color:var(--ink-2);
+  margin:0 0 56px; padding:12px 24px 0; border-top:1px solid rgba(17,17,17,.25); color:var(--ink-2);
   font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:19px; line-height:1.45; text-align:center; text-wrap:balance; }
+/* The method section's title, in a statement's font, between a rule above and one below, with a section title's room
+   around it. */
+.statement.title { padding:12px 24px; border-bottom:1px solid rgba(17,17,17,.25); margin:64px 0 56px; }
 .nowrap { white-space:nowrap; }
+/* The release line before the references: centred, in the font of a section's statement (serif italic, larger than
+   the text), with room around it. */
+.release { padding:40px 0 0; }   /* the References title below brings its own room */
+.release p { margin:0; text-align:center; font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:19px;
+  line-height:1.45; color:var(--ink-2); overflow-wrap:anywhere; }
 section { padding:36px 0; }
-h2 { font-size:26px; letter-spacing:-.02em; margin:0 0 14px; text-align:center; }
+/* A section's title. Sections have no vertical padding (.wrap), so its top margin is the room after the section before. */
+h2 { font-size:26px; letter-spacing:-.02em; margin:64px 0 40px; text-align:center; }
+/* A title with a statement under it: the two (and the rule between) are one title, so they stay close, and the room
+   comes after the statement (the user's request, 2026-12-14). */
+h2:has(+ .statement) { margin-bottom:14px; }
 .lead { font-size:18px; text-align:center; color:var(--ink-2); max-width:820px; margin:0 auto 28px; }
 /* One left-aligned sentence per line, every other one indented; the block is centered and may be wider than .wrap.
    Each sentence links to its section: it carries a bar on the side it enters from and lifts into a card on hover.
@@ -61,7 +73,7 @@ h2 { font-size:26px; letter-spacing:-.02em; margin:0 0 14px; text-align:center; 
   border-left:3px solid rgba(17,17,17,.3); border-radius:0 8px 8px 0;
   transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease;
   animation:enter-left .8s cubic-bezier(.2,.7,.2,1) backwards; }
-.lead-lines a.indent { width:auto; margin-left:2em; border-left:0; border-right:3px solid rgba(17,17,17,.3);
+.lead-lines a.indent { width:auto; margin-left:2.67em; border-left:0; border-right:3px solid rgba(17,17,17,.3);
   border-radius:8px 0 0 8px; animation-name:enter-right; }
 .lead-lines a:last-child { margin-bottom:0; }
 /* Clicks and taps draw no focus ring or tap highlight (browsers may tint these with the system accent color);
@@ -78,30 +90,44 @@ h2 { font-size:26px; letter-spacing:-.02em; margin:0 0 14px; text-align:center; 
 @keyframes enter-right { from { opacity:0; transform:translateX(3em); } }
 @media (prefers-reduced-motion: reduce) { .lead-lines a { animation:none; } }
 @media (max-width:1080px) { .lead-lines { width:auto; max-width:820px; left:auto; transform:none; margin-left:auto; margin-right:auto; } }
-@media (max-width:640px) { .lead-lines a.indent { margin-left:1em; } }
-figure { margin:0 auto 34px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:clamp(12px,2.4vw,26px); }
+@media (max-width:640px) { .lead-lines a.indent { margin-left:1.33em; } }
+figure { margin:0 auto 40px; }   /* no card around a figure (the user's request, 2026-12-14) */
 figure img { display:block; width:100%; height:auto; margin:auto; }
 figure img[hidden] { display:none; }
-/* Figures 4 and 5 are inline SVG (see inline_svg_figures.py), so that their text can be selected. */
+/* Figure 5 is inline SVG (see inline_svg_figures.py), so that its text can be selected. */
 svg.figsvg { display:block; width:100%; height:auto; margin:auto; }
-/* An animated figure's header: tabs choose the panel shown (one per model and effort); Replay replays it. */
-.fig-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px; }
+/* An animated figure's header: tabs choose the panel shown (one per model and effort); Replay replays it. The chart
+   follows right under it (the user's request, 2026-12-14). */
+.fig-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:0; }
 .tabs { display:flex; flex-wrap:wrap; gap:8px; }
 .tab { border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:999px; padding:6px 14px;
   font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
 .tab:hover { color:var(--ink); border-color:rgba(17,17,17,.3); }
 .tab[aria-selected="true"] { background:#111; border-color:#111; color:#fff; }
 @media (max-width:640px) { .tabs { gap:6px; } .tab { font-size:12px; padding:5px 9px; } }
-.replay-btn { margin-left:auto; border:1px solid var(--border); background:var(--surface);
+.replay-btn,.copy-btn { border:1px solid var(--border); background:var(--surface);
   color:var(--ink-2); border-radius:999px; padding:4px 12px; font:inherit; font-size:13px; cursor:pointer; }
-.replay-btn:hover,.replay-btn:focus-visible { color:#fff; background:var(--accent); border-color:var(--accent); }
+.replay-btn { margin-left:auto; background:none; }   /* an outline only, no white fill (the user's request, 2026-12-14) */
+.replay-btn:hover,.replay-btn:focus-visible,.copy-btn:hover,.copy-btn:focus-visible { color:#fff; background:var(--accent); border-color:var(--accent); }
+/* Figure 4: two animated figures side by side in one card, each with its own tabs and Replay, over one caption;
+   stacked on narrow screens. Each spans two rows of the card's grid (a subgrid), its tabs and its chart, so that the
+   charts line up even where one row of tabs wraps; the tabs are a little smaller here, so that they seldom do. */
+.pair { display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(14px,2.6vw,30px); align-items:start; }
+.pair > .anim-figure { display:grid; grid-template-rows:subgrid; grid-row:span 2; }
+.pair > figcaption, .pair > details { grid-column:1 / -1; }
+.pair .fig-head { align-self:start; }
+.pair .tab { font-size:12.5px; padding:5px 10px; }
+.pair .replay-btn { font-size:12.5px; padding:4px 10px; }
+@media (max-width:760px) { .pair { grid-template-columns:1fr; } .pair > .anim-figure + .anim-figure { margin-top:22px; } }
 /* A played figure is its animated SVG, inline. Once the animation ends, hovering a curve dims the others and names it;
    hovering a dot also gives its value. Transparent hit shapes (.hits) sit over the curves and dots. */
 .panel { position:relative; }
 svg.agf { display:block; width:100%; height:auto; margin:auto; }
+/* A figure swapped in for the other theme (see page.js) shows its finished state at once. */
+svg.agf.still * { animation:none !important; }
 svg.agf [data-s] { transition:opacity .2s; }
 svg.agf .dim { opacity:.12; }
-/* Figure 1: a hovered curve's faded (off-frontier) dots take their full colour, --c0, back, and its vanished lines
+/* Figures 1 to 3: a hovered curve's faded (off-frontier) dots take their full colour, --c0, back, and its vanished lines
    return; the lines stay gone when another curve dims them. Where the hovered curve runs along the golden frontier
    curve, the gold gives way (class give), so the curve's colour shows. */
 svg.agf .hot.settle-fill use { fill:var(--c0) !important; }
@@ -142,14 +168,20 @@ figcaption b { color:var(--ink); }
 .prose h3 { font-size:19px; letter-spacing:-.01em; margin:30px 0 8px; }
 .prose h3:first-child { margin-top:0; }
 .prose p { color:var(--ink-2); font-size:16.5px; margin:0 0 14px; }
-pre { max-width:820px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; overflow:auto; font-size:13px; line-height:1.5; }
+/* The citation, in a code box that scrolls past five lines, with a Copy button at its top right (see page.js),
+   clear of the scroll bar; the button keeps its place as the text scrolls under it. */
+.code-box { position:relative; max-width:820px; margin:0 auto; }
+pre { margin:0; max-height:120px; background:var(--code); border:1px solid var(--border); border-radius:12px;
+  padding:16px 20px; overflow:auto; font-size:13px; line-height:1.5;
+  scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 30%, transparent) transparent; }
+.copy-btn { position:absolute; top:10px; right:20px; display:inline-flex; align-items:center; gap:5px; }
+.copy-btn svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.4; }
 footer { color:var(--muted); font-size:13px; text-align:center; padding:28px 0 40px; }
 /* Numbered references, cited in the text as [n] links. */
 .refs { max-width:820px; margin:0 auto; padding:0; list-style:none; counter-reset:ref; color:var(--ink-2); font-size:14.5px; }
 .refs li { counter-increment:ref; position:relative; padding-left:2.4em; margin:0 0 10px; }
 .refs li::before { content:"[" counter(ref) "]"; position:absolute; left:0; color:var(--muted); }
 .cite { text-decoration:none; }
-footer p { margin:18px 0 0; }
 </style>
 </head>
 <body>
@@ -176,8 +208,8 @@ footer p { margin:18px 0 0; }
   <section class="wrap" id="intro">
     <p class="lead lead-lines">
       <a href="#top">Releasing Agensh 1.5, our latest <i>scalable, self-organized</i> multi-agent harness.</a>
-      <a class="indent" href="#pareto">Our most exciting finding is that Agensh 1.5 <b>pushes the cost-performance Pareto frontier at scale</b>.</a>
-      <a href="#method">Two major updates based on Agensh 1.0: self-organized lifecycle and peer co-organization via suggestions.</a>
+      <a class="indent" href="../">Previously, Agensh 1.0 showed that scaling the number of agents is a new dimension of test-time scaling.</a>
+      <a href="#pareto">In Agensh 1.5, we further show that <b>multi-agent intelligence advances the cost-performance Pareto frontier</b>.</a>
       <a class="indent" href="#comparison">On the hardest tasks of ProgramBench and DeepSWE, Agensh 1.5 generally outperforms Agensh 1.0.</a></p>
     <!-- TODO: KPI row (as on the Agensh 1.0 page) once the experiments finish. -->
   </section>
@@ -187,72 +219,82 @@ footer p { margin:18px 0 0; }
     <p class="statement">Under a controlled budget, Agensh 1.5 improves the cost-performance Pareto frontier with multi-agent intelligence.</p>
     <figure class="anim-figure">
       <div class="fig-head">
-        <div class="tabs" role="tablist" aria-label="Model and reasoning effort">
-          <button class="tab" type="button" role="tab" id="tab-opus" aria-controls="panel-opus" aria-selected="false" tabindex="-1">Claude Opus 5.5 (xhigh)</button>
-          <button class="tab" type="button" role="tab" id="tab-gpt" aria-controls="panel-gpt" aria-selected="true">GPT 6.1 Sol (high)</button>
-        </div>
         <button class="replay-btn" type="button" aria-label="Replay Figure 1 animation">↻ Replay</button>
       </div>
-      <div class="panel" role="tabpanel" id="panel-opus" aria-labelledby="tab-opus" hidden>
-        <img src="figures/pareto-opus.svg?v=abf5c5925959" data-src="figures/pareto-opus-animated.svg?v=1ead96ee1b72" data-js="figures/pareto-opus-animated.js?v=d236a87d8b2f" data-figure="pareto-opus" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A golden curve, labelled multiple agents, connects the dots on each panel's cost-performance Pareto frontier, and the area under it and to its right is shaded light gray; the single-agent curve stays drawn and labelled in gray, and the other dots off the frontier are faded." width="900" height="533" loading="lazy">
+      <div class="panel">
+        <img src="figures/pareto-shared.svg?v=e05dc749ea53" data-src="figures/pareto-shared-animated.svg?v=4b4aa452bf14" data-js="figures/pareto-shared-animated.js?v=c49985b6f898" data-dark-static="figures/pareto-shared-dark.svg?v=801302c7de3e" data-dark-src="figures/pareto-shared-dark-animated.svg?v=08ca9c6d342a" data-dark-js="figures/pareto-shared-dark-animated.js?v=1a9db4012982" data-figure="pareto-shared" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with Claude Opus 5.5 (tiny Claude logos) and GPT 6.1 Sol (tiny OpenAI logos), 1 and 16 agents each, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. In each, a green curve, labelled 16 agents, connects the Pareto frontier of the 16-agent checkpoints from both models, over a light gray curve, labelled 1 agent, through the Pareto frontier of the single-agent checkpoints, with the area under it and to its right shaded light gray; each dot keeps its model's color, and the dots off both curves are faded." width="900" height="496" loading="lazy">
       </div>
-      <div class="panel" role="tabpanel" id="panel-gpt" aria-labelledby="tab-gpt">
-        <img src="figures/pareto-gpt.svg?v=8f405bad4ff5" data-src="figures/pareto-gpt-animated.svg?v=bdfe7e604665" data-js="figures/pareto-gpt-animated.js?v=74b2a7839a89" data-figure="pareto-gpt" alt="Six panels of test-pass rate against token budget (log scale) for Agensh 1.5 with GPT 6.1 Sol and 1, 2, 4, 8, and 16 agents, at each sixth of a 96 agent-hour budget: the mean over the five hardest ProgramBench tasks, then FFmpeg, gromacs, pandoc, PHP-src, and ctags. A golden curve, labelled multiple agents, connects the dots on each panel's cost-performance Pareto frontier, and the area under it and to its right is shaded light gray; the single-agent curve stays drawn and labelled in gray, and the other dots off the frontier are faded." width="900" height="533">
+      <figcaption><b>Figure 1.</b> 16 agents performance (green), compared with single agent cost-performance Pareto frontier (gray), calculated
+        from token budget and test-pass rate on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a> tasks, with
+        Claude Opus 5.5 and GPT 6.1 Sol agents.</figcaption>
+    </figure>
+    <figure class="anim-figure">
+      <div class="fig-head">
+        <button class="replay-btn" type="button" aria-label="Replay Figure 2 animation">↻ Replay</button>
       </div>
-      <figcaption><b>Figure 1.</b> Test-pass rate against token budget on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a> tasks (<code>FFmpeg</code>,
-        <code>gromacs</code>, <code>pandoc</code>, <code>PHP-src</code>, <code>ctags</code>), for teams of 1 to 16 agents. Multi-agent
-        teams generally improve the cost-performance Pareto frontier compared to a single agent. Every team
-        gets the same 96 agent-hours (1 agent for 96h, 2 for 48h, 4 for 24h, 8 for 12h, 16 for 6h); each dot marks the token budget spent
-        at each one-sixth agent-hour checkpoint (every 16h for 1 agent, 8h for 2, 4h for 4, 2h for 8, 1h for 16 agents). The golden curve is the cost-performance Pareto frontier derived from these checkpoints,
-        and most dots on it come from multi-agent teams.</figcaption>
+      <div class="panel">
+        <img src="figures/pareto-mean.svg?v=668032c6a3e7" data-src="figures/pareto-mean-animated.svg?v=4606eadef78a" data-js="figures/pareto-mean-animated.js?v=fbb9061a32e2" data-dark-static="figures/pareto-mean-dark.svg?v=ecce4306d5c2" data-dark-src="figures/pareto-mean-dark-animated.svg?v=a8b153ebef54" data-dark-js="figures/pareto-mean-dark-animated.js?v=06f7e2dd164b" data-figure="pareto-mean" alt="Two panels of mean test-pass rate over the five hardest ProgramBench tasks against token budget for Agensh 1.5 with 1 and 16 agents, at each sixth of a 96 agent-hour budget: GPT 6.1 Sol on the left, Claude Opus 5.5 on the right. In each, a green curve, labelled 16 agents, connects the model's Pareto frontier of its 16-agent checkpoints, over a light gray curve, labelled 1 agent, through its single agent's checkpoints; the other 16-agent dots are faded." width="900" height="310" loading="lazy">
+      </div>
+      <figcaption><b>Figure 2.</b> 16 agents average performance by model, compared with single agent cost-performance Pareto frontier.</figcaption>
     </figure>
     <div class="prose">
       <p><a href="../">Agensh 1.0</a> <a class="cite" href="#ref-agensh">[1]</a> showed that multi-agent scaling represents a new dimension
-        of test-time scaling, which scales collective intelligence with parallel compute. Agensh 1.5 further shows that scaling multi-agent systems advances the cost-performance Pareto frontier.
-        On complex long-horizon tasks, multi-agent systems are faster, stronger, and even more economical. Across the
-        five hardest ProgramBench tasks, the multi-agent Pareto frontier generally sits above the single agent, often by a wide
-        margin. Averaged over the five tasks, the picture is even clearer: every point on the frontier is a team of at least four
-        agents. Besides scaling up in pursuit of frontier intelligence, we show that multi-agent systems are also favorable from a
-        cost-efficiency perspective.</p>
+        of test-time scaling, which scales collective intelligence with parallel compute. <b>Agensh 1.5 further shows that scaling multi-agent
+        systems pushes the cost-performance Pareto frontier at scale.</b> On complex long-horizon tasks, multi-agent systems are faster, stronger, and
+        even more economical.</p>
+      <p>We evaluate on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a> tasks (<code>FFmpeg</code>,
+        <code>gromacs</code>, <code>pandoc</code>, <code>PHP-src</code>, <code>ctags</code>) with Claude Opus 5.5 (xhigh, Claude Code
+        harness) and GPT 6.1 Sol (high, Codex harness), each running a single agent or a team of 16 agents. Every run gets the same 96 agent-hours (1 agent for 96h,
+        16 agents for 6h), and we calculate the cost-performance Pareto frontiers based on the test-pass rate and the token budget spent at each one-sixth agent-hour checkpoint (every 16h for
+        1 agent, 1h for 16 agents).</p>
+      <p>Across the five hardest ProgramBench tasks, the multi-agent Pareto frontier generally sits above the single agent, often by a wide
+        margin. Averaged over the five tasks, the picture is even clearer: apart from the single agent's first checkpoints, every point on the
+        frontier is a team of 16 agents. While pushing frontier intelligence, multi-agent systems lower both the time and cost of reaching a given performance.</p>
     </div>
+    <figure class="anim-figure">
+      <div class="fig-head">
+        <button class="replay-btn" type="button" aria-label="Replay Figure 3 animation">↻ Replay</button>
+      </div>
+      <div class="panel">
+        <img src="figures/pareto-time.svg?v=1fbd7361511c" data-src="figures/pareto-time-animated.svg?v=25f65e7b922e" data-js="figures/pareto-time-animated.js?v=8feb8acbaa71" data-dark-static="figures/pareto-time-dark.svg?v=98599aa8b024" data-dark-src="figures/pareto-time-dark-animated.svg?v=c5ce788530ff" data-dark-js="figures/pareto-time-dark-animated.js?v=4b80302fe307" data-figure="pareto-time" alt="Two panels of mean test-pass rate over the five hardest ProgramBench tasks against wall time (hours, linear scale) for Agensh 1.5 with 1 and 16 agents, at each sixth of a 96 agent-hour budget: GPT 6.1 Sol on the left, Claude Opus 5.5 on the right. In each, a green curve, labelled 16 agents, connects the model's time-performance Pareto frontier of its 16-agent checkpoints, from 1 to 6 hours, left of a gray curve, labelled 1 agent, through its single agent's checkpoints, from 16 to 96 hours, with the area under it shaded." width="900" height="310" loading="lazy">
+      </div>
+      <figcaption><b>Figure 3.</b> 16 agents average performance by model, compared with single agent time-performance Pareto frontier.</figcaption>
+    </figure>
   </section>
 
   <section class="wrap" id="comparison">
     <h2>Comparing Agensh 1.5 and Agensh 1.0</h2>
     <p class="statement">Agensh 1.5 generally improves performance.</p>
-    <figure class="anim-figure">
-      <div class="fig-head">
-        <div class="tabs" role="tablist" aria-label="Model and reasoning effort">
-          <button class="tab" type="button" role="tab" id="tab-pb16-opus" aria-controls="panel-pb16-opus" aria-selected="false" tabindex="-1">Claude Opus 5.5 (xhigh)</button>
-          <button class="tab" type="button" role="tab" id="tab-pb16-gpt" aria-controls="panel-pb16-gpt" aria-selected="true">GPT 6.1 Sol (high)</button>
+    <figure class="pair">
+      <div class="anim-figure">
+        <div class="fig-head">
+          <div class="tabs" role="tablist" aria-label="Model and reasoning effort">
+            <button class="tab" type="button" role="tab" id="tab-pb16-opus" aria-controls="panel-pb16-opus" aria-selected="false" tabindex="-1">Claude Opus 5.5 (xhigh)</button>
+            <button class="tab" type="button" role="tab" id="tab-pb16-gpt" aria-controls="panel-pb16-gpt" aria-selected="true">GPT 6.1 Sol (high)</button>
+          </div>
+          <button class="replay-btn" type="button" aria-label="Replay the ProgramBench animation of Figure 4">↻ Replay</button>
         </div>
-        <button class="replay-btn" type="button" aria-label="Replay Figure 2 animation">↻ Replay</button>
-      </div>
-      <div class="panel" role="tabpanel" id="panel-pb16-opus" aria-labelledby="tab-pb16-opus" hidden>
-        <img src="figures/pb16-opus.svg?v=8becad9ca953" data-src="figures/pb16-opus-animated.svg?v=e3382bdd5986" data-js="figures/pb16-opus-animated.js?v=fa6371329628" data-figure="pb16-opus" alt="Mean test-pass rate over the five hardest ProgramBench tasks against the mean token budget spent per task (log scale), at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5. From 1h to 6h, Agensh 1.5 reaches 30.9%, 64.1%, 70.6%, 73.0%, 75.0%, and 75.7% at $273, $793, $1,156, $1,472, $1,848, and $2,140 per task; Agensh 1.0 reaches 46.6%, 65.8%, 68.0%, 70.4%, 71.4%, and 75.0% at $377, $932, $1,368, $1,761, $2,163, and $2,542 per task." width="900" height="389" loading="lazy">
-      </div>
-      <div class="panel" role="tabpanel" id="panel-pb16-gpt" aria-labelledby="tab-pb16-gpt">
-        <img src="figures/pb16-gpt.svg?v=fb3c615e2f84" data-src="figures/pb16-gpt-animated.svg?v=cdd06e9bb9a0" data-js="figures/pb16-gpt-animated.js?v=ae572e686718" data-figure="pb16-gpt" alt="Mean test-pass rate over the five hardest ProgramBench tasks against the mean token budget spent per task (log scale), at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with GPT 6.1 Sol. From 1h to 6h, Agensh 1.5 reaches 38.0%, 42.8%, 49.1%, 51.4%, 52.4%, and 53.1% at $94, $205, $322, $443, $566, and $670 per task; Agensh 1.0 reaches 38.1%, 41.8%, 42.5%, 43.4%, 43.7%, and 43.9% at $73, $141, $206, $275, $343, and $408 per task." width="900" height="389">
-      </div>
-      <figcaption><b>Figure 2.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the five hardest ProgramBench <a class="cite" href="#ref-programbench">[2]</a>
-        tasks with 16 agents over a 6h run. Each dot marks the mean test-pass rate and the mean token budget spent per task at
-        each hour. With GPT 6.1 Sol, Agensh 1.5 spends more per hour, but at the same token budget it reaches higher pass rates
-        from about $200 per task on, finishing at 53.1% against 43.9%. With Claude Opus 5.5, Agensh 1.5 spends less at every hour;
-        Agensh 1.0 starts faster, but from the third hour on Agensh 1.5 reaches higher pass rates at lower cost, finishing at 75.7%
-        ($2,140 per task) against 75.0% ($2,542).</figcaption>
-    </figure>
-    <figure class="anim-figure">
-      <div class="fig-head">
-        <div class="tabs" role="tablist" aria-label="Model and reasoning effort">
-          <button class="tab" type="button" role="tab" id="tab-deepswe-opus" aria-controls="panel-deepswe-opus" aria-selected="true">Claude Opus 5.5 (xhigh)</button>
+        <div class="panel" role="tabpanel" id="panel-pb16-opus" aria-labelledby="tab-pb16-opus" hidden>
+          <img src="figures/pb16-opus.svg?v=005079e9534c" data-src="figures/pb16-opus-animated.svg?v=b6b0c6833bab" data-js="figures/pb16-opus-animated.js?v=ec47a128590a" data-dark-static="figures/pb16-opus-dark.svg?v=58b81570f695" data-dark-src="figures/pb16-opus-dark-animated.svg?v=9cab28af2dda" data-dark-js="figures/pb16-opus-dark-animated.js?v=412fb4c0576c" data-figure="pb16-opus" alt="Mean test-pass rate over the five hardest ProgramBench tasks against the mean token budget spent per task (log scale), at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5. From 1h to 6h, Agensh 1.5 reaches 30.9%, 64.1%, 70.6%, 73.0%, 75.0%, and 75.7% at $273, $793, $1,156, $1,472, $1,848, and $2,140 per task; Agensh 1.0 reaches 46.6%, 65.8%, 68.0%, 70.4%, 71.4%, and 75.0% at $377, $932, $1,368, $1,761, $2,163, and $2,542 per task." width="450" height="389" loading="lazy">
         </div>
-        <button class="replay-btn" type="button" aria-label="Replay Figure 3 animation">↻ Replay</button>
+        <div class="panel" role="tabpanel" id="panel-pb16-gpt" aria-labelledby="tab-pb16-gpt">
+          <img src="figures/pb16-gpt.svg?v=5f62297e1966" data-src="figures/pb16-gpt-animated.svg?v=7cbf80366fbe" data-js="figures/pb16-gpt-animated.js?v=b33bebcecf0d" data-dark-static="figures/pb16-gpt-dark.svg?v=50c3d9870e59" data-dark-src="figures/pb16-gpt-dark-animated.svg?v=79121e60b222" data-dark-js="figures/pb16-gpt-dark-animated.js?v=a567437ce246" data-figure="pb16-gpt" alt="Mean test-pass rate over the five hardest ProgramBench tasks against the mean token budget spent per task (log scale), at each hour of a 6h run with 16 agents, for Agensh 1.5 and Agensh 1.0 with GPT 6.1 Sol. From 1h to 6h, Agensh 1.5 reaches 38.0%, 42.8%, 49.1%, 51.4%, 52.4%, and 53.1% at $94, $205, $322, $443, $566, and $670 per task; Agensh 1.0 reaches 38.1%, 41.8%, 42.5%, 43.4%, 43.7%, and 43.9% at $73, $141, $206, $275, $343, and $408 per task." width="450" height="389">
+        </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel-deepswe-opus" aria-labelledby="tab-deepswe-opus">
-        <img src="figures/deepswe.svg?v=b83b1b516a76" data-src="figures/deepswe-animated.svg?v=c063a8dcbc1c" data-js="figures/deepswe-animated.js?v=fb9957183b6b" data-figure="deepswe" alt="Pass rate over the 20 hardest DeepSWE tasks against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5 and 1, 2, 4, and 8 agents. Agensh 1.5 reaches 31.7%, 35.0%, 36.7%, and 43.3% at $10.54, $22.28, $41.70, and $72.39 per task; Agensh 1.0 reaches 26.7%, 35.0%, 28.3%, and 33.3% at $7.86, $14.94, $30.37, and $62.99 per task." width="900" height="389" loading="lazy">
+      <div class="anim-figure">
+        <div class="fig-head">
+          <div class="tabs" role="tablist" aria-label="Model and reasoning effort">
+            <button class="tab" type="button" role="tab" id="tab-deepswe-opus" aria-controls="panel-deepswe-opus" aria-selected="true">Claude Opus 5.5 (xhigh)</button>
+          </div>
+          <button class="replay-btn" type="button" aria-label="Replay the DeepSWE animation of Figure 4">↻ Replay</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-deepswe-opus" aria-labelledby="tab-deepswe-opus">
+          <img src="figures/deepswe.svg?v=97385b8e681f" data-src="figures/deepswe-animated.svg?v=7c071e8fce01" data-js="figures/deepswe-animated.js?v=6115b769d713" data-dark-static="figures/deepswe-dark.svg?v=a1b4deb631eb" data-dark-src="figures/deepswe-dark-animated.svg?v=0e53b87eae40" data-dark-js="figures/deepswe-dark-animated.js?v=835cdb9b88db" data-figure="deepswe" alt="Pass rate over the 20 hardest DeepSWE tasks against token budget (log scale) for Agensh 1.5 and Agensh 1.0 with Claude Opus 5.5 and 1, 2, 4, and 8 agents. Agensh 1.5 reaches 31.7%, 35.0%, 36.7%, and 43.3% at $10.54, $22.28, $41.70, and $72.39 per task; Agensh 1.0 reaches 26.7%, 35.0%, 28.3%, and 33.3% at $7.86, $14.94, $30.37, and $62.99 per task." width="450" height="389" loading="lazy">
+        </div>
       </div>
-      <figcaption><b>Figure 3.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the 20 hardest DeepSWE <a class="cite" href="#ref-deepswe">[3]</a>
-        tasks with a fixed 1.5h time. We report performance and token budget averaged over 3 seeds for each version on each task.</figcaption>
+      <figcaption><b>Figure 4.</b> Agensh 1.5 generally outperforms Agensh 1.0 on the five hardest ProgramBench
+        <a class="cite" href="#ref-programbench">[2]</a> tasks and the 20 hardest DeepSWE <a class="cite" href="#ref-deepswe">[3]</a>
+        tasks.</figcaption>
       <details class="tasks">
         <summary>The 20 hardest DeepSWE tasks</summary>
         <ul>
@@ -279,14 +321,22 @@ footer p { margin:18px 0 0; }
         </ul>
       </details>
     </figure>
+    <div class="prose">
+      <p><b>Agensh 1.5 generally outperforms Agensh 1.0 on both ProgramBench and DeepSWE.</b> On the
+        five hardest ProgramBench tasks, both versions run 16 agents for 6h with Claude Opus 5.5 (xhigh, Claude Code harness) or GPT 6.1 Sol
+        (high, Codex harness), and each dot marks the mean test-pass rate and the mean token budget spent per task at each hour. With GPT 6.1 Sol, at the same token budget Agensh 1.5 reaches higher pass rates starting from $200. With Claude Opus 5.5, Agensh 1.0 starts faster, but from the third hour
+        on Agensh 1.5 reaches higher pass rates at lower cost, finishing at 75.7% ($2,140 per task) against 75.0% ($2,542). On the 20 hardest
+        DeepSWE tasks, both versions run 1, 2, 4, and 8 agents for a fixed 1.5h with Claude Opus 5.5 (xhigh, Claude Code harness), and we
+        report the pass rate and token budget averaged over 3 seeds: Agensh 1.5 performs better than Agensh 1.0 with larger team sizes, reaching 43.3% against 33.3% with 8 agents, indicating a better scaling of the multi-agent system.</p>
+    </div>
   </section>
 
   <section class="wrap" id="method">
-    <p class="statement">Agensh 1.5 Method</p>
+    <p class="statement title">Agensh 1.5 Method</p>
     <figure>
       <!-- inline:infrastructure (from figures/infrastructure.svg by ~/inline_svg_figures.py; edit the SVG, then re-run) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 332" class="figsvg fig-infrastructure" role="img" aria-label="Left, self-organized lifecycle: in Agensh 1.0, Agent 1 and Agent 2 persist from task start for the whole task; in Agensh 1.5, old agents finish and the harness launches new agents (Agent 3 and Agent 4) with the same prompt. Right, coordination rationale: in 1.0, agents ask how others can avoid duplicating their work; in 1.5, agents ask how others can better collaborate with their work.">
-<!-- Agensh 1.5 method updates (Agensh 1.5 project page, Figure 4), written by ~/method_figure_web.py: a vector
+<!-- Agensh 1.5 method updates (Agensh 1.5 project page, Figure 5), written by ~/method_figure_web.py: a vector
      redrawing of the paper draft's figures/infrastructure.pdf with the page's fonts. -->
 <defs>
 <style>.fig-infrastructure text { font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; fill:#0f172a; }.fig-infrastructure .col { font-size:18px; font-weight:700; }.fig-infrastructure .row { font-size:20px; font-weight:700; }.fig-infrastructure .agent { font-size:13.5px; font-weight:650; }.fig-infrastructure .note { font-size:14px; }.fig-infrastructure .line { fill:none; stroke:#111; stroke-width:1.2; stroke-linecap:round; }.fig-infrastructure .rule { fill:none; stroke:#bfbfbf; stroke-width:1.2; stroke-dasharray:2 3; }
@@ -363,7 +413,7 @@ footer p { margin:18px 0 0; }
 <path class="line" d="M930 302L858.0 268.1" marker-end="url(#infrastructure-open)"/>
 </svg>
 <!-- /inline:infrastructure -->
-      <figcaption><b>Figure 4.</b> Agensh 1.5 method updates compared to 1.0. Left: lifecycle update. In 1.0, every agent persists for
+      <figcaption><b>Figure 5.</b> Agensh 1.5 method updates compared to 1.0. Left: lifecycle update. In 1.0, every agent persists for
         the whole task; in 1.5, each agent organizes its own lifecycle by deciding when to finish, and the harness then
         launches a new agent in its place. Right: coordination update. In 1.0, agents coordinate so that others avoid
         duplicating their work; in 1.5, we expand this scope by allowing agents to send others suggestions based on
@@ -390,7 +440,7 @@ footer p { margin:18px 0 0; }
         long-horizon tasks, we observe that persistent agents tend to remain anchored to their starting point. They mostly
         make incremental refinements to the area they first claimed, while unfinished work elsewhere, often more critical
         to the goal, receives less attention.</p>
-      <p>Agensh 1.5 lets each agent organize its own lifecycle. An agent decides when to finish its session. Once it has
+      <p><i>Agensh 1.5 lets each agent organize its own lifecycle.</i> An agent decides when to finish its session. Once it has
         completed its claimed work or explicitly handed it over to a peer, it commits its code, publishes its durable
         findings to the shared context, and retires. A new agent with a fresh context then takes its place and starts from
         the organization's current state, which consists of the integrated work in the shared workspace and the findings
@@ -407,7 +457,7 @@ footer p { margin:18px 0 0; }
         can learn something essential to the whole project by exploring the shared workspace from its own perspective, but
         when the area it concerns belongs to a peer, the agent neither changes it nor tells the owner, and the problem
         remains in the project.</p>
-      <p>Agensh 1.5 expands the scope of coordination with suggestions. An agent may find an improvement to an area it
+      <p><i>Agensh 1.5 expands the scope of coordination with suggestions.</i> An agent may find an improvement to an area it
         does not own and publish it as a suggestion on the shared context, where every agent sees it. The owner of the
         area responds: it adopts the suggestion, or it answers the author with the reason it does not. Claim ownership is
         unchanged, but knowledge now crosses claim boundaries, and each suggestion ends in either a change or a reasoned
@@ -415,6 +465,9 @@ footer p { margin:18px 0 0; }
         “how can others better collaborate with my work?”, extending self-organization to peer
         co-organization.</p>
     </div>
+  </section>
+  <section class="wrap release" id="release">
+    <p>Agensh 1.5 is now released at: <a href="https://github.com/microsoft/Agensh" target="_blank" rel="noopener">https://github.com/microsoft/Agensh</a></p>
   </section>
 </main>
 
@@ -437,6 +490,8 @@ footer p { margin:18px 0 0; }
 
 <section class="wrap" id="citation">
   <h2>Citation</h2>
+  <div class="code-box">
+    <button class="copy-btn" type="button" aria-label="Copy the citation"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1.5"/><path d="M10.5 5.5V3.5a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg><span aria-live="polite">Copy</span></button>
 <pre>@misc{song2026agensh15,
   title        = {Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with
                   Multi-Agent Intelligence},
@@ -454,14 +509,14 @@ footer p { margin:18px 0 0; }
   journal = {arXiv preprint arXiv:2609.26781},
   year    = {2026}
 }</pre>
+  </div>
 </section>
 <footer>
   <a class="btn" href="#top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 8h-5v8H9v-8H4z"/></svg>
     Back to top</a>
-  <p>Microsoft Research &amp; Code|AI · <a href="https://github.com/microsoft/Agensh">github.com/microsoft/Agensh</a></p>
 </footer>
 
-<script src="page.js?v=e5f5c3024fa7"></script>
+<script src="page.js?v=e43e6717ceb9"></script>
 </body>
 </html>
